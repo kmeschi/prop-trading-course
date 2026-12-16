@@ -682,6 +682,26 @@ var L = [
   ],
   task:"Find one backtest or strategy claim you have seen. Go through the question list and write down which questions it answers and which it leaves blank. How many are blank?",
   links:[]
+},
+{ s:2, t:"Losing streaks and how many trades you need", min:15,
+  goal:"Expect losing streaks as normal, and know how many trades you need before your win rate means anything.",
+  secs:[
+   {h:"Losing streaks are normal", p:["Say you win 80 percent of your trades, so you lose 20 percent. It feels like you should rarely lose three in a row. Over 100 trades, you will, nearly half the time.","These are the chances of at least one losing streak of each length somewhere in 100 trades, when each trade loses 20 percent of the time and trades are independent:"], ul:["3 in a row: about 47 percent","4 in a row: about 12 percent","5 in a row: about 2.4 percent","6 in a row: about 0.5 percent","If you lose 50 percent of the time instead, a streak of 5 or more shows up in most 100-trade stretches."]},
+   {h:"What to do with that", ul:["Plan for a streak before it happens, so it feels like a budgeted cost and not a sign the strategy broke.","Size so that five losses in a row would hurt but would not change how you trade or breach your daily limit or drawdown.","Trades opened in the same market event are not independent. Ten trades on a news spike can lose together like one big trade. Count them as one."]},
+   {h:"How many trades before you trust your win rate", p:["A win rate measured on a few trades is mostly noise. The error in a measured win rate **p** after **n** independent trades is the **standard error**:","**SE = square root of ( p x (1 - p) / n )**","A rough 95 percent range is **p plus or minus 1.96 x SE**."]},
+   {h:"What it looks like at an 80 percent measured win rate", ul:["After 25 trades: the honest range is about 64 to 96 percent.","After 50 trades: about 69 to 91 percent.","After 100 trades: about 72 to 88 percent.","After 400 trades: about 76 to 84 percent."]},
+   {h:"Why the range matters", p:["Suppose a trade only pays off if you win more than 78 percent of the time. After 100 trades at 80 percent, your range runs from 72 to 88. You cannot yet tell whether you have an edge. Even after 400 trades, the bottom of the range is 76, still under 78.","A trader with a small sample is guessing. That is why the course asks for 50, then 100, then 200 journaled trades before it treats a number as real."]},
+   {h:"A worked example from selling options", p:["A seller of a put spread risks 391 dollars to collect 109. The break-even win rate is 391 divided by 500, which is 78.2 percent. A trader who measures 80 percent on 100 trades has an honest range that includes losing money. Sizing as if the edge might be zero is the safe move until the sample grows.","This example is from options, but the math is the same for any trade with a fixed risk and reward, including futures."]},
+   {h:"Rules to keep", ul:["Log every trade. Count trades from the same market event as one.","Report your win rate with its range, not as one number.","Size as if the edge might be zero until the range sits clearly above your break-even.","A good-looking win rate on a small sample is a reason to keep testing, not to size up."]}
+  ],
+  quiz:[
+   {q:"You win 80 percent of trades. How likely is at least one 3-loss streak in 100 trades?", o:["Almost never","About 47 percent","About 5 percent","Exactly 20 percent"], a:1, why:"Streaks cluster more than intuition suggests, so plan for them."},
+   {q:"Ten trades open during the same news spike. How should you count them for risk?", o:["As ten independent trades","As roughly one trade, since they move together","Ignore them","As zero"], a:1, why:"Related trades lose together, so they behave like one position."},
+   {q:"After 100 trades at an 80 percent win rate, the honest range is about...", o:["79 to 81 percent","72 to 88 percent","50 to 100 percent","80 percent exactly"], a:1, why:"The standard error at 100 trades is about 4 points, so the 95 percent range is about plus or minus 8."},
+   {q:"Your break-even win rate is 78 percent and you measured 80 percent over 100 trades. What is fair to say?", o:["You have a proven edge","You cannot tell yet, because the range includes 78 and below","The strategy is broken","Double your size"], a:1, why:"The range overlaps break-even, so the sample is too small to decide."}
+  ],
+  task:"Take your journal. Count your trades and compute your win rate. Then compute the standard error and the 95 percent range. Does the range sit clearly above your break-even win rate? Write down how many more trades you need before it would.",
+  links:[]
 }
 ];
 
