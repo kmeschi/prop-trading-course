@@ -663,6 +663,25 @@ var L = [
   ],
   task:"Open the Lab tab. Tap Fill example and Run. Then replace the win rates with numbers from your journal and note the ranges. Which take-profits keep working across the range?",
   links:[]
+},
+{ s:2, t:"Reading a backtest that looks too good", min:15,
+  goal:"Spot the common reasons a published backtest overstates what you could earn, and ask the right questions before you trust one.",
+  secs:[
+   {h:"Why this matters", p:["Sellers, books and videos love to show a long backtest with a big number on it. Some are honest. Many are not, and even honest ones can mislead. You do not need to be a statistician to catch the main problems. You need a short list of questions."]},
+   {h:"A real-world example", p:["A published study of an opening range breakout looked at 84 futures markets over about 100 years. It used one rule: enter when price moves a set distance from the open, no stop, hold to the next open. To its credit it showed the edge shrinking over time and said the results were before costs.","It is still a good teaching case, because it shows several warning signs at once. Treat it as an example of how to read a study, not as a strategy to trade."]},
+   {h:"The warning signs", ul:["**Before costs.** A result that ignores commissions and slippage is not what you would have earned. For a strategy that trades often, costs can erase the whole edge.","**Fills that are too perfect.** If the test assumes you always got the exact stop price, even on gap days, the numbers are inflated. A very high Sharpe ratio, such as 6, is a red flag. Real traders almost never earn that.","**Data that cannot answer the question.** Daily bars show open, high, low and close. They do not show which came first. A rule like whichever side trades first needs finer data, or a stated guess.","**A rule picked after looking.** If the author tried other settings first and kept the best one, the test has already seen the answer. Ask whether the rule was fixed before the data was checked.","**No stop, big overnight gaps.** Ask for the worst single trade and the worst losing stretch, not just the average.","**Averages that hide the shape.** An average of yearly results can look better than the whole-period result. Ask which one is being shown.","**Missing tables.** If the numbers are not shown, you cannot check them."]},
+   {h:"A decay is good news and bad news", p:["The study showed the edge falling across decades. That is honest and useful. It also means the recent, smaller number is the one that matters for you. Then subtract costs. If what is left is close to zero, there is nothing to trade."]},
+   {h:"Will it fit a prop account?", p:["Even a real edge may not fit. Many firms have a daily loss limit, a trailing drawdown and rules on holding overnight. A no-stop, hold-overnight rule can break these in one bad gap. Put the rule through the Lab with the firm's actual limits before you believe it works there."]},
+   {h:"Your question list", ul:["Is it before or after costs and slippage?","How were the fills assumed?","Was the rule fixed before testing?","What is the worst loss and the worst losing stretch?","Is the recent period still positive after costs?","Could I follow it inside a prop firm's rules?","Can I see the full numbers?"]}
+  ],
+  quiz:[
+   {q:"A backtest shows a Sharpe ratio of 6. What should you think first?", o:["Great, trade it now","It is probably too good, so check fills and costs","Sharpe does not matter","It must be from a famous author"], a:1, why:"Very high figures usually mean idealized fills, missing costs, or both."},
+   {q:"Why is a result before costs not enough?", o:["Costs are tiny","Costs can erase a small edge, especially with many trades","Firms pay your costs","Costs only matter for stocks"], a:1, why:"If the edge is small, costs can take all of it."},
+   {q:"The author tried several settings and published the best. What is the problem?", o:["None, best is best","The test has already seen the answer, so it will likely look worse going forward","Settings do not matter","It makes the test shorter"], a:1, why:"Choosing after looking builds hindsight into the result."},
+   {q:"Why check a rule against a prop firm's limits?", o:["Firms ignore losses","A real edge can still break a daily loss limit, trailing drawdown or overnight rule","It is only for fun","Limits help the strategy"], a:1, why:"Fit with the account rules decides whether you can use it."}
+  ],
+  task:"Find one backtest or strategy claim you have seen. Go through the question list and write down which questions it answers and which it leaves blank. How many are blank?",
+  links:[]
 }
 ];
 
