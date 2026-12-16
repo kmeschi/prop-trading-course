@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prop trading mastery course</title>
+<meta name="claude:search" content="A self-paced mobile mastery course on prop firm trading: 26 in-depth lessons in five stages, with quizzes, practice tasks, a challenge simulator Lab, flashcards, linked free resources, a glossary and mastery checkpoints. Progress and notes are saved between visits. Also described as a trading curriculum or study guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --card:#ffffff; --ink:#14202b; --muted:#56646f; --line:#d5dce2;
+  --accent:#0f7b5f; --accent-ink:#ffffff; --risk:#b3392f; --soft:#e2efe9; --soft-risk:#f6e3e0;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1720; --card:#17222d; --ink:#e8edf1; --muted:#9aa8b4; --line:#27343f;
+  --accent:#3fc29b; --accent-ink:#06231b; --risk:#f08a7e; --soft:#14332b; --soft-risk:#3a1f1c; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1720; --card:#17222d; --ink:#e8edf1; --muted:#9aa8b4; --line:#27343f;
+  --accent:#3fc29b; --accent-ink:#06231b; --risk:#f08a7e; --soft:#14332b; --soft-risk:#3a1f1c; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+button,textarea,input{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top-in{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:600;font-size:16px;background:none;border:0;padding:8px 0;cursor:pointer;text-align:left}
+.count{font-family:var(--f-num);font-size:13px;color:var(--muted);white-space:nowrap}
+.bar{height:4px;background:var(--line)}
+.bar > i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+main{max-width:680px;margin:0 auto;padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs-in{max-width:680px;margin:0 auto;display:flex}
+.tab{flex:1;min-height:56px;background:none;border:0;cursor:pointer;font-size:13px;color:var(--muted);font-weight:500}
+.tab[aria-current="page"]{color:var(--accent);font-weight:600;box-shadow:inset 0 3px 0 var(--accent)}
+</style>
+<header class="top">
+  <div class="top-in">
+    <button class="brand" id="home-btn" type="button">Prop trading mastery</button>
+    <span class="count" id="count">0 of 22 done</span>
+  </div>
+  <div class="bar"><i id="bar-fill"></i></div>
+</header>
+<main id="app"></main>
+<nav class="tabs" aria-label="Sections"><div class="tabs-in">
+  <button class="tab" data-go="" type="button">Course</button>
+  <button class="tab" data-go="review" type="button">Review</button>
+  <button class="tab" data-go="lab" type="button">Lab</button>
+  <button class="tab" data-go="gates" type="button">Gates</button>
+  <button class="tab" data-go="resources" type="button">Links</button>
+  <button class="tab" data-go="glossary" type="button">Terms</button>
+</div></nav>
+
+<style>
+.hero h1{font-size:26px;margin-bottom:8px}
+.hero p{color:var(--muted);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.block-title{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:28px 0 2px;font-weight:600}
+.block-sub{font-size:14px;color:var(--muted);margin:0 0 8px}
+.row{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 14px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;text-align:left}
+.num{font-family:var(--f-num);font-weight:600;width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:13px}
+.row.done .num{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:600}
+.row .t span{font-size:14px;color:var(--muted)}
+.disc{font-size:13px;color:var(--muted);margin-top:30px}
+.page-h{font-size:24px;margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 16px}
+</style>
+<style>
+.back{background:none;border:0;padding:10px 0;color:var(--muted);cursor:pointer;min-height:44px}
+.lesson h1{font-size:26px;margin:4px 0 4px}
+.meta{font-family:var(--f-num);font-size:13px;color:var(--muted);margin-bottom:12px}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:15px}
+.sec{margin:24px 0}
+.sec h2{font-size:19px;margin-bottom:6px}
+.sec p{margin:0 0 10px}
+.sec ul{margin:0 0 10px;padding-left:20px}
+.sec li{margin-bottom:6px}
+.sec strong{font-weight:600}
+.callout{background:var(--soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px;margin:12px 0}
+.callout.risk{background:var(--soft-risk);border-left-color:var(--risk)}
+.num-ex{font-family:var(--f-num);font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:26px 0}
+.panel h2{font-size:18px;margin-bottom:12px}
+.q{margin-bottom:20px}
+.q p{font-weight:500;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:12px;background:transparent;cursor:pointer}
+.opt.right{border-color:var(--accent);background:var(--soft)}
+.opt.wrong{border-color:var(--risk);background:var(--soft-risk)}
+.why{font-size:15px;color:var(--muted);margin:6px 2px 0}
+.score{font-family:var(--f-num);font-size:14px;color:var(--muted)}
+.task p{margin:0 0 12px}
+.nav{display:flex;gap:10px;margin-top:20px}
+.nav .btn{flex:1}
+.notes{width:100%;min-height:110px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical}
+.res{display:block;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-decoration:none;color:var(--ink)}
+.res b{display:block;color:var(--accent);font-weight:600}
+.res span{font-size:14px;color:var(--muted)}
+.gate{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.box{flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;font-weight:700;margin-top:1px}
+.gate.on .box{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.gate small{display:block;color:var(--muted);font-size:13px}
+.search{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:12px}
+.term{padding:12px 0;border-bottom:1px solid var(--line)}
+.term b{display:block}
+.term span{color:var(--muted);font-size:15px}
+</style>
+
+<style>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+.fld input,.fld select{width:100%;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.rowg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns .btn{flex:1 1 140px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.rcard.good{border-color:var(--accent);border-width:2px}
+.rcard ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.big{font-family:var(--f-num);font-size:24px;font-weight:600}
+.msg{margin-top:10px;font-size:15px}
+.tab{font-size:12px}
+</style>
+<script>
+var STAGES = [
+ {n:1, t:"Stage 1 · Foundations", s:"Weeks 0 to 4. Know the game, the rules and the tools."},
+ {n:2, t:"Stage 2 · Risk and math", s:"Weeks 5 to 8. Learn what makes a strategy survive."},
+ {n:3, t:"Stage 3 · Simulator and mind", s:"Weeks 9 to 14. Trade a challenge's rules without real fees."},
+ {n:4, t:"Stage 4 · The business", s:"Choosing a firm, the real economics, funded rules."},
+ {n:5, t:"Stage 5 · Mastery", s:"Month 4 and beyond. Practice, review, and prove it."}
+];
+
+var L = [
+/* ---------- STAGE 1 ---------- */
+{ s:1, t:"Pick your lane and know the odds", min:15,
+  goal:"Choose one market, set a fee cap, and see the business model clearly.",
+  secs:[
+   {h:"What a prop firm actually sells", p:["A prop firm sells you an **evaluation** (a challenge) for a fee. Hit the profit target without breaking the loss rules and you get a funded account. Today these are usually simulated accounts, and you keep a share of profits, often advertised at 80 to 90 percent.","The firm earns mainly from fees. Some firms also profit when traders lose in the sim, because there is no real market exposure behind it. That is why the odds matter."]},
+   {h:"The odds, with caveats", p:["One dataset covering more than 300,000 accounts from 10 firms found about **7 percent** of participants ever received a payout, and the average withdrawal was about 4 percent of the funded account size. Other firm-reported numbers put pass rates at 5 to 14 percent.","These come from trade press and from firms themselves. Nobody audits them. Use them as a rough range, not a promise."], call:"Plan as if you will lose the challenge fees. If you profit, it is a bonus. If you treat fees as the cost of the education, you can think clearly.", risk:true},
+   {h:"Firms fail too", p:["Industry estimates say 80 to 100 firms shut down between 2024 and 2026. My Forex Funds was shut down by the CFTC in 2023, and that case was later dismissed, which shows how messy the legal ground is. Some large US firms have reportedly moved toward CFTC registration, but most funded-trader programs are still not registered. Treat a firm's survival as a risk you check, not a given."]},
+   {h:"Futures or forex", p:["**Futures** trade on a central exchange (CME Group lists the major US index contracts). Prices and volume are public, and contracts are standardized. **Forex** trades currency pairs through brokers, with no single exchange, so prices differ slightly by broker.","Pick one. A beginner who knows one market well beats one who skims four. Your tracker works for either."]},
+   {h:"Set your fee cap", p:["Write down the most you will spend on challenge fees, including resets and retries, before you stop. Put it in your tracker's Firm Check tab. A cap you set while calm protects you from the third retry you buy while angry."]}
+  ],
+  quiz:[
+   {q:"Where does most of a typical prop firm's revenue come from?", o:["Its own trading profits","Selling challenges","Bank interest","Selling market data"], a:1, why:"Fees from challenges are the core business for most firms."},
+   {q:"In the 300,000 account dataset, about what share ever got a payout?", o:["50 percent","25 percent","7 percent","1 percent"], a:2, why:"About 7 percent, with average withdrawals near 4 percent of account size."},
+   {q:"Why set a fee cap before buying?", o:["To get a discount","So a calm decision limits what an angry one can spend","Firms require it","It improves your pass rate"], a:1, why:"Retries are where small fees quietly become large totals."},
+   {q:"Which statement about pass-rate statistics is most accurate?", o:["They are audited by regulators","They are rough, firm-reported or partial-dataset figures","They are identical across firms","They only count simulated profits"], a:1, why:"No independent audit exists, so treat them as a range."}
+  ],
+  task:"Open the tracker's Firm Check tab. Type your fee cap. Choose futures or forex and write one sentence on why.",
+  links:[
+   {t:"Trade press: prop industry payout statistics", u:"https://www.financemagnates.com/forex/prop-firm-e8-markets-warns-retail-traders-off-cfd-brokers-as-industry-leans-harder-on-educational-labels/", n:"Source of the 300,000 account figure, plus regulatory context."},
+   {t:"CFTC Learn and Protect", u:"https://www.cftc.gov/LearnAndProtect", n:"The US futures regulator's customer education and fraud warnings."},
+   {t:"NFA BASIC lookup", u:"https://www.nfa.futures.org/basicnet", n:"Check whether a firm or person is registered and any discipline history."}
+  ]
+},
+{ s:1, t:"How a challenge grades you", min:15,
+  goal:"Read any firm's rules and know exactly how you can fail.",
+  secs:[
+   {h:"The core numbers", p:["Every challenge has a **profit target**, a **max drawdown** and usually a **daily loss limit**. A common 50K shape is a 3,000 target and a 2,000 max drawdown. Rules differ widely, so read each firm's own page."]},
+   {h:"Three drawdown types", ul:["**Static:** the floor never moves. Start 50,000 with a 2,000 limit and the floor stays at 48,000.","**End-of-day trailing:** the floor rises with your highest end-of-day balance.","**Intraday trailing:** the floor rises with your highest balance at any moment, including open profit. Strictest."]},
+   {h:"Worked example of a trailing floor", ex:"Start 50,000  limit 2,000  floor 48,000\nDay 1 closes 51,500  floor becomes 49,500\nDay 2 you are up 600 intraday (52,100)\n  intraday trailing: floor jumps to 50,100\n  end-of-day trailing: floor stays 49,500 until close\nLosing 1,000 from a high of 52,100 would breach intraday", p:["Many firms stop the trailing once the floor reaches the starting balance. Some do not. This single rule changes how you should manage open winners."]},
+   {h:"Other rules that fail people", ul:["**Daily loss limit:** hit it and you are out, or locked for the day.","**Consistency rule:** one day cannot be too large a share of total profit. Percentages vary by firm.","**Minimum trading days** before you can pass.","**News and holding rules:** some firms ban trades around releases or require holding trades for a minimum time.","**Max contracts**, and scaling rules on funded accounts.","**Resets, inactivity, and time limits.**"]},
+   {h:"Realized vs unrealized", p:["Check whether the daily loss limit counts open (floating) losses. Many do. A trade that goes against you can end your day before you close it."]}
+  ],
+  quiz:[
+   {q:"Which drawdown type is strictest?", o:["Static","End-of-day trailing","Intraday trailing","They are identical"], a:2, why:"Intraday trailing follows your peak balance including unrealized profit."},
+   {q:"50,000 start, 2,000 end-of-day trailing, you close at 51,500. Floor?", o:["48,000","49,500","50,000","51,500"], a:1, why:"2,000 below the highest close: 51,500 minus 2,000."},
+   {q:"What does a consistency rule limit?", o:["How many trades you take","How much of your profit can come from one day","Your win rate","Your contract size"], a:1, why:"It prevents one lucky day from being most of your total."},
+   {q:"A daily limit counts open losses. You are down past it on an open trade. What happens?", o:["Nothing until you close","You can breach without closing","The limit resets","The firm pays you"], a:1, why:"Floating losses can breach rules at many firms."}
+  ],
+  task:"On Firm Check, enter the drawdown type and daily loss limit for each firm, copied from the firm's own rules page. If you cannot find a rule in writing, mark it as a red flag.",
+  links:[
+   {t:"CME: Things to know before trading futures", u:"https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures", n:"How a futures order moves through the system."}
+  ]
+},
+{ s:1, t:"Futures mechanics", min:20,
+  goal:"Read a futures contract spec and compute tick, point and dollar risk.",
+  secs:[
+   {h:"What a futures contract is", p:["A futures contract is a standardized agreement on an exchange. For index futures you never take delivery. You trade the price, and the contract settles in cash. Prop traders use the **E-mini** and **Micro E-mini** contracts on the S&P 500 and Nasdaq-100."]},
+   {h:"Tick, point, dollars", ex:"Contract  Tick   Tick $   Point $\nNQ        0.25   $5.00    $20\nMNQ       0.25   $0.50    $2\nES        0.25   $12.50   $50\nMES       0.25   $1.25    $5", p:["A **tick** is the smallest price step. A **point** is a whole number of index points. Always compute your risk in dollars before you click: stop distance in points times dollars per point times contracts."]},
+   {h:"Contract months and rollover", p:["Equity index futures have quarterly months: March (H), June (M), September (U), December (Z). Each expires on the third Friday of its month. Volume moves to the next contract about a week before. Platforms usually show the front month by default, so check you are in the one with volume. Trading the expiring contract after the roll gives wide spreads and bad fills."]},
+   {h:"Hours", p:["Index futures trade almost around the clock, with a short daily break. The regular stock-market session is 9:30 a.m. to 4:00 p.m. Eastern. Liquidity is thickest around the stock open and thin overnight."]},
+   {h:"Margin on prop accounts", p:["On a real futures account, margin is the money held against a position. Prop sim accounts usually replace it with their own max-contracts rule. Read it: contract limits often scale with account size and sometimes with profit."], call:"Always size in micros first. A micro lets you practice real procedure with one tenth the dollar risk of the standard contract.", risk:false}
+  ],
+  quiz:[
+   {q:"What is one point on NQ worth per contract?", o:["$2","$5","$20","$50"], a:2, why:"NQ is $20 per point. MNQ is $2 per point."},
+   {q:"MES tick value?", o:["$0.50","$1.25","$5.00","$12.50"], a:1, why:"MES is $5 per point and moves in 0.25 ticks, so $1.25."},
+   {q:"Which months do equity index futures cover?", o:["Every month","March, June, September, December","January and July","Only December"], a:1, why:"Quarterly cycle: H, M, U, Z."},
+   {q:"You hold 3 MNQ with a 20-point stop. Dollar risk?", o:["$40","$60","$120","$1,200"], a:2, why:"20 points times $2 times 3 contracts equals $120."}
+  ],
+  task:"Open your simulator. Find the NQ or MNQ contract spec. Write the tick size, tick value, point value and the current front month in your notes below.",
+  links:[
+   {t:"CME Introduction to Futures (free)", u:"https://www.cmegroup.com/education/courses/introduction-to-futures", n:"Contract specs, tick movements, margin, expiration and settlement."},
+   {t:"CME Master the Trade: Futures (free)", u:"https://www.cmegroup.com/education/courses/master-the-trade-futures", n:"Interactive course with a practice simulator."},
+   {t:"CME education hub", u:"https://www.cmegroup.com/edu", n:"Free online courses across futures and options."}
+  ]
+},
+{ s:1, t:"Forex mechanics", min:15,
+  goal:"Price a forex trade in pips and lots, and know what changes versus futures.",
+  secs:[
+   {h:"Pairs and quotes", p:["A currency pair like EUR/USD tells you how many dollars one euro costs. You buy the pair if you think the first currency will rise against the second."]},
+   {h:"Pips and lots", ex:"EUR/USD  1 pip = 0.0001\nStandard lot 100,000 units  = $10 per pip\nMini lot     10,000 units   = $1 per pip\nMicro lot     1,000 units   = $0.10 per pip\nYen pairs: 1 pip = 0.01", p:["Risk in dollars = stop in pips times pip value times lots. Do it for every trade."]},
+   {h:"Spread and sessions", p:["Forex has no central exchange, so each broker quotes its own **spread** (the gap between buy and sell). Spreads widen at rollover and around news. Activity peaks when London and New York overlap, and it is much quieter late in the US evening."]},
+   {h:"What differs from futures", ul:["No single public tape. Volume data is partial.","Prop firms often run forex on CFD-style accounts. Ask what the account actually is.","Spreads and swap charges matter more for slower trades.","Weekend gap risk exists if you hold over the weekend."]}
+  ],
+  quiz:[
+   {q:"One pip on a standard lot of EUR/USD?", o:["$0.10","$1","$10","$100"], a:2, why:"100,000 units times 0.0001 is about $10."},
+   {q:"You risk 20 pips on 3 mini lots (about $1 per pip each). Risk?", o:["$20","$60","$200","$600"], a:1, why:"20 pips times $1 times 3 equals $60."},
+   {q:"Why do forex spreads differ between brokers?", o:["Regulators set them","No single exchange sets one price","They never differ","Only by account size"], a:1, why:"Brokers quote their own prices."},
+   {q:"A yen pair pip is usually...", o:["0.0001","0.01","0.1","1.0"], a:1, why:"Yen pairs have two decimal places."}
+  ],
+  task:"If you chose forex, open your simulator and place one micro lot trade. Compute the dollar value of a 10-pip move before and after. If you chose futures, do the same exercise on one MNQ.",
+  links:[
+   {t:"BabyPips School of Pipsology (free)", u:"https://www.babypips.com/learn/forex", n:"The most-used free forex course. Start at Preschool and Kindergarten."},
+   {t:"CFTC: eight things to know before trading forex", u:"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CustomerAdvisory_MustKnowForex.html", n:"Regulator's plain list of risks and red flags."}
+  ]
+},
+{ s:1, t:"Orders, fills and trading costs", min:15,
+  goal:"Use the right order for each job and count every cost.",
+  secs:[
+   {h:"The four orders", ul:["**Market:** fills now at the best price. Fast. Price can move on you.","**Limit:** fills only at your price or better. May never fill.","**Stop:** becomes a market order once your trigger prints.","**Stop-limit:** becomes a limit order once triggered."]},
+   {h:"Which protects you", p:["A plain **stop** gets you out but can fill worse than your trigger when price jumps. That gap is **slippage**. A stop-limit avoids the bad fill but can leave you in the trade. For your protective exit, most traders use a plain stop."], call:"A stop-limit as your only safety exit can fail exactly when you need it.", risk:true},
+   {h:"Brackets", p:["A **bracket** (OCO) order attaches your stop and target to the entry. When one fills the other cancels. Enter with both, every time."]},
+   {h:"Where each order sits", ul:["Buy limit below price, buy stop above price.","Sell limit above price, sell stop below price."]},
+   {h:"Count the costs", ex:"Per round turn (illustrative)\nCommission and fees  $1.50 (MNQ)\nSlippage             1 tick x2 = $1.00\nTotal                $2.50\nOn a 20-pt stop (MNQ $40 risk) = 0.06R", p:["Costs are a tax on every trade. The tighter your stops, the larger the tax in R. Your journal should record fees so your average R is honest."]}
+  ],
+  quiz:[
+   {q:"You want to buy only if price breaks above a level. Which order?", o:["Buy limit","Buy stop","Sell stop","Market"], a:1, why:"Buy stops sit above price and trigger on a breakout."},
+   {q:"Main risk of using a stop-limit as your safety exit?", o:["It always fills","It may not fill, leaving you in the trade","It costs more","It cancels itself"], a:1, why:"If price gaps past your limit, there is no fill."},
+   {q:"What is slippage?", o:["A type of order","A fill worse than your trigger or expected price","A session name","A monthly fee"], a:1, why:"It is worst when price moves fast."},
+   {q:"Why do costs matter more with tight stops?", o:["They do not","Fixed costs are a larger fraction of a small risk","Brokers raise fees","Spreads vanish"], a:1, why:"A fixed $2.50 is a bigger share of a $20 risk than a $200 risk."}
+  ],
+  task:"In the simulator, place a market, limit, stop and bracket order. Look at each fill. Write down the actual commission per round turn your platform charges.",
+  links:[
+   {t:"NinjaTrader free futures simulator", u:"https://ninjatrader.com/platform/simulation/", n:"Free sim with live data trial, then delayed data."},
+   {t:"Tradovate simulated trading", u:"https://info.tradovate.com/simulated-trading", n:"Practice account with a $50K balance and market replay."},
+   {t:"TradingView", u:"https://www.tradingview.com/", n:"Charting site with a free paper-trading account."}
+  ]
+},
+{ s:1, t:"Reading price: structure, sessions, liquidity", min:20,
+  goal:"Describe a chart in rules, not feelings.",
+  secs:[
+   {h:"Candles", p:["A candle shows **open, high, low, close**. The body is open to close. Wicks show how far price went and returned. Long wicks mean rejection. Large bodies mean one side was in control."]},
+   {h:"Structure", p:["Price moves in swings. Higher highs and higher lows is an uptrend. Lower highs and lower lows is a downtrend. A **break of structure** happens when price closes beyond the last swing point. Different traders define swings differently, so write your own definition and use it the same way every time."]},
+   {h:"Sessions", p:["Trading has personalities. Roughly: Asia is quieter, London opens around 3 a.m. Eastern, and New York cash opens at 9:30 a.m. Eastern. Most index futures volume comes in the first and last hours of the New York session. Pick one window to trade and master its behavior."]},
+   {h:"Liquidity and spread", p:["Liquidity means how easily you can trade without moving price. It is thickest at the stock open and thinner at lunch and overnight. Thin markets give worse fills."]},
+   {h:"Fair price", p:["Many traders anchor to a reference such as the session open, prior day's close or the volume-weighted average price (VWAP). The idea is simple: price above the reference favors buyers, below favors sellers, and stretched moves often snap back. Test that idea instead of assuming it."]}
+  ],
+  quiz:[
+   {q:"What does a candle's body show?", o:["The highest price","Open to close","The spread","The volume"], a:1, why:"Wicks show the extremes. Body is open to close."},
+   {q:"New York cash stock session opens at?", o:["8:30 a.m. ET","9:30 a.m. ET","4:00 p.m. ET","Midnight ET"], a:1, why:"The regular session runs 9:30 a.m. to 4:00 p.m. Eastern."},
+   {q:"What is a break of structure?", o:["A broken platform","Price closing beyond the last swing high or low","A news release","A gap in data"], a:1, why:"Definitions vary, so write yours down."},
+   {q:"When are fills usually worst?", o:["Thick liquidity at the open","Thin liquidity and fast moves","Lunch in London","Never"], a:1, why:"Thin books and fast price move cause slippage."}
+  ],
+  task:"Pick one market and one session. For three days, spend 20 minutes marking swing highs and lows. Write your one-sentence definition of a break of structure in your notes.",
+  links:[
+   {t:"BabyPips: Kindergarten and Elementary", u:"https://www.babypips.com/learn/forex", n:"Candlesticks, support and resistance, and trend basics."},
+   {t:"TradingView", u:"https://www.tradingview.com/", n:"Use the replay tool to scroll back and practice marking structure."}
+  ]
+},
+{ s:1, t:"Write your one-page strategy", min:25,
+  goal:"Produce a written, testable plan that fits one page.",
+  secs:[
+   {h:"The page", ul:["Market and timeframe.","Session window you trade.","Entry trigger, in words another person could follow.","Stop rule and target rule.","Risk per trade in dollars.","Daily stop: how many losses or dollars ends your day.","Days you do not trade, such as major news days.","What counts as a rule break."]},
+   {h:"Rules, not reads", p:["A rule is something that gives the same answer when two people look at the same chart. 'Looks strong' is not a rule. 'A candle closes above the prior swing high' is."]},
+   {h:"Keep it small", p:["One market, one window, one or two setups. Complexity feels smart and tests badly."]},
+   {h:"A sample skeleton", ex:"Market: MNQ, 1-minute chart\nWindow: 9:30 to 11:00 ET\nSetup: after the first 5-minute bar closes, enter on a\n  close beyond its high or low in the same direction\nStop: other side of the entry candle, max 25 points\nTarget: 1.5R\nRisk: $50 per trade\nDay ends: 3 losses or +$150\nSkip: major scheduled news mornings", call:"This is a format example, not a tested strategy. Do not trade it. Write your own and test it.", risk:true}
+  ],
+  quiz:[
+   {q:"Which belongs on the page?", o:["A motivational quote","A daily stop rule","A prediction of next month","A friend's name"], a:1, why:"A daily stop is a rule you can check."},
+   {q:"Which is a real rule?", o:["Buy when it looks strong","Enter when a candle closes above the prior swing high","Trade when I feel good","Skip bad days"], a:1, why:"It gives the same answer to anyone."},
+   {q:"Why one market and one window?", o:["Brokers require it","Complexity hides mistakes and tests poorly","It is cheaper","More signals"], a:1, why:"Simple rules are easier to test and follow."},
+   {q:"What if your idea will not fit on a page?", o:["Use a smaller font","It is not yet a strategy","Add more indicators","Use two pages"], a:1, why:"If you cannot write it down, you cannot test it."}
+  ],
+  task:"Write your one-page strategy in your notes below or in a notes app. This is your Week 4 deliverable. Do not trade it for money.",
+  links:[
+   {t:"CME: building a trade plan (education hub)", u:"https://www.cmegroup.com/edu", n:"Search the hub for the free Building a Trade Plan course."}
+  ]
+},
+
+/* ---------- STAGE 2 ---------- */
+{ s:2, t:"R multiples and break-even", min:15,
+  goal:"Measure every trade in R and know the win rate you need.",
+  secs:[
+   {h:"1R", p:["**1R** is the amount you risk on a trade. Risk $100 and lose it all: -1R. Make $250: +2.5R. Counting in R compares trades of different sizes and lets you add them up fairly."]},
+   {h:"Break-even win rate", ex:"win rate needed = risk / (risk + reward)\n1:1 needs 50%\n1:2 needs 33%\n1:3 needs 25%\n25-pt stop, 38-pt target: 25/63 = 40%", p:["That is before costs. After costs, you need a little more."]},
+   {h:"Why big targets are not a free lunch", p:["Wider targets win less often. They also take longer to hit, which gives a trailing drawdown more time to catch you. The right target depends on your entries, and you find it by testing."]},
+   {h:"Costs in R", p:["If costs are 0.06R per trade and your edge is +0.10R, costs eat more than half of your edge. Track costs honestly."]}
+  ],
+  quiz:[
+   {q:"You risk $150 and lose it all. In R?", o:["-1R","-150R","+1R","0R"], a:0, why:"Losing exactly the risk is -1R."},
+   {q:"At 1:2 reward to risk, break-even win rate?", o:["25%","33%","50%","75%"], a:1, why:"1 divided by 3 is about 33%."},
+   {q:"25-point stop, 38-point target: break-even win rate before costs?", o:["20%","40%","60%","80%"], a:1, why:"25 divided by 63 is about 40%."},
+   {q:"Costs are 0.06R and edge is 0.10R. What is left?", o:["0.16R","0.04R","0.60R","Nothing"], a:1, why:"0.10 minus 0.06 leaves 0.04R."}
+  ],
+  task:"Add up what your one-page strategy needs to break even: its stop, its target, and its win rate needed. Write the three numbers in your notes.",
+  links:[]
+},
+{ s:2, t:"Expectancy, variance and losing streaks", min:20,
+  goal:"Understand why a good strategy still has ugly stretches.",
+  secs:[
+   {h:"Expectancy", ex:"E = win% x avg win  -  loss% x avg loss (in R)\n40% wins, +2R avg win, -1R avg loss\nE = 0.40 x 2 - 0.60 x 1 = +0.20R per trade", p:["Positive expectancy means an average profit per trade. It says nothing about how it will feel."]},
+   {h:"Losing streaks are normal", ex:"P(n losses in a row) = (1 - win rate)^n\n40% win rate\n5 in a row:  0.6^5 = 7.8%\n8 in a row:  0.6^8 = 1.7%\nExpected longest streak over 100 trades: about 7", p:["A strategy with a real edge can still lose 6 or 7 in a row in a normal month. Your risk per trade must survive that. This is why the daily loss limit and your trade size are one decision, not two."]},
+   {h:"Small samples lie", ex:"50 trades, true win rate 40%\nstandard error = sqrt(0.4 x 0.6 / 50) = 6.9 pts\n95% range: roughly 26% to 54%", p:["After 50 trades you cannot tell a 30 percent strategy from a 50 percent strategy. Treat early results as a hint. Use more trades to build confidence."]},
+   {h:"Win rate alone is not the story", p:["70 percent wins with small winners and big losers can lose money. Always look at win rate and average win and average loss together."]}
+  ],
+  quiz:[
+   {q:"40% wins, +2R wins, -1R losses. Expectancy?", o:["-0.2R","0R","+0.2R","+0.8R"], a:2, why:"0.40 x 2 = 0.80, minus 0.60 gives +0.20R."},
+   {q:"Chance of 5 losses in a row at 40% win rate?", o:["About 1%","About 8%","About 25%","About 50%"], a:1, why:"0.6 to the 5th is about 7.8%."},
+   {q:"Why does 50 trades prove little?", o:["Journals are unreliable","Random noise is large at small sample sizes","Brokers hide data","Fewer than 100 is illegal"], a:1, why:"The statistical range is wide."},
+   {q:"A 70% win rate means...", o:["You are profitable","Nothing alone, check average win and loss","You should raise size","Costs are zero"], a:1, why:"Small wins with large losses can lose money."}
+  ],
+  task:"Take your strategy's expected win rate and R. Compute its expectancy. Then compute the chance of 5 losses in a row. Check that 5 losses fit inside your daily loss limit.",
+  links:[]
+},
+{ s:2, t:"Position sizing and the drawdown budget", min:20,
+  goal:"Size every trade from your stop, and from your drawdown.",
+  secs:[
+   {h:"Size backward from the stop", ex:"Risk per trade: $200\nStop: 20 points on MNQ ($2 per point)\nContracts = 200 / (20 x 2) = 5", p:["Never pick contracts first. Pick dollars, then the stop distance from your setup, then solve for contracts."]},
+   {h:"Think in drawdown budget", p:["Your max drawdown is the money you are allowed to lose before the account is gone. On a 2,000 drawdown, risking $200 a trade means 10 straight losses ends you. Add the daily limit and fewer losses can end your day."], ex:"Max drawdown 2,000  daily limit 1,000\nRisk $100/trade: 10 losses to end the account, 10 to hit daily\nRisk $250/trade: 8 to end the account, 4 to hit daily\nWith a 7-loss streak possible, $250 is too big"},
+   {h:"A heuristic, not a law", p:["Many teachers suggest risking only a small slice of your drawdown per trade, such as 5 to 10 percent. Your own number comes from your streak math and your rules. Test it in the simulator."], call:"This is an education example, not personal advice on how much to risk.", risk:false},
+   {h:"Do not size by feeling", ul:["No doubling after a loss.","No shrinking after a win because you feel lucky or scared.","Same risk each trade until your journal says otherwise."]},
+   {h:"Scaling in and out", p:["If you add to a winner or take partial profits, define the rule before the trade and count the full position risk in R. Beginners should avoid scaling until the base plan is stable."]}
+  ],
+  quiz:[
+   {q:"Risk $200, stop 20 points, MNQ $2 per point. Contracts?", o:["2","5","10","20"], a:1, why:"200 / 40 = 5."},
+   {q:"2,000 drawdown, $250 risk per trade. Losses to end the account?", o:["4","8","10","20"], a:1, why:"2,000 / 250 = 8."},
+   {q:"After a loss, you should...", o:["Double size","Keep planned size","Remove the stop","Skip the journal"], a:1, why:"Fixed risk keeps results honest and the account alive."},
+   {q:"A 7-loss streak is possible. Daily limit is $1,000. Which risk fits best?", o:["$250","$400","$100","$500"], a:2, why:"7 losses at $100 is $700, inside the limit."}
+  ],
+  task:"Write your risk per trade in dollars. Verify that a 6-loss streak fits inside both your drawdown and your daily loss limit.",
+  links:[]
+},
+{ s:2, t:"The journal system", min:20,
+  goal:"Build a record that turns trades into improvement.",
+  secs:[
+   {h:"What to log", ul:["Date, instrument, direction, setup name.","Risk in dollars, result in dollars. R is computed.","Entry and exit prices.","Why you took it, one sentence.","Followed rules? yes or no.","One lesson. If none, say none."], p:["Use the tracker's Journal tab. It already has these columns."]},
+   {h:"Screenshots", p:["Take a chart screenshot at entry and at exit. Name files by date and trade number. A picture shows what the notes forget."]},
+   {h:"Log the rule breaks first", p:["Winners are easy to log. The breaks are where your money leaks. Flag every one honestly. The Scorecard counts them."]},
+   {h:"Review cadence", ul:["**Daily, 5 minutes:** log all trades. Rate your discipline 1 to 5.","**Weekly, 30 minutes:** group trades by setup, time and rule break. Find one pattern.","**Every 25 trades:** compute win rate, average R and expectancy. Change at most one rule."]},
+   {h:"Judge decisions, not outcomes", p:["A rule-following loss is a good trade. A rule-breaking win is a bad habit that paid you once."]}
+  ],
+  quiz:[
+   {q:"Which logged field helps you improve most?", o:["Weather","Whether you followed your rules","Number of followers","Mood emoji"], a:1, why:"Rule breaks are where the leak is."},
+   {q:"A rule-following trade loses. It was...", o:["A bad trade","A good trade with a normal loss","A reason to change strategy now","A journal error"], a:1, why:"Losses are part of any edge."},
+   {q:"How many rules should you change per review?", o:["As many as needed","At most one","All of them","None ever"], a:1, why:"Change one thing so you can see its effect."},
+   {q:"Why take screenshots?", o:["For social media","Notes forget what the chart looked like","Brokers require them","To avoid the journal"], a:1, why:"A picture preserves context."}
+  ],
+  task:"Create a folder for trade screenshots. Log your first 10 simulator trades in the Journal tab, with screenshots.",
+  links:[]
+},
+{ s:2, t:"Testing: backtests, overfitting and forward tests", min:20,
+  goal:"Test an idea without fooling yourself.",
+  secs:[
+   {h:"Manual backtest", p:["Scroll a chart back in time one candle at a time, using TradingView's replay or your platform's market replay, and take only trades your written rules allow. Log them like real trades. Aim for 100 or more before you judge."]},
+   {h:"Overfitting", p:["If you tweak rules until the past looks great, you have fit noise. Signs: many parameters, rules that only make sense in hindsight, and a result that falls apart on dates you did not use to design the rules."]},
+   {h:"Split your data", ul:["**Design period:** the dates where you built the rules.","**Test period:** different dates, never used to tune. Run once.","**Forward test:** new trades in the simulator after the rules are frozen."]},
+   {h:"Include costs and slippage", p:["Backtests are always rosier than live. Subtract realistic costs on every trade and a tick or two of slippage."]},
+   {h:"Different regimes", p:["Check calm weeks, trending weeks, choppy weeks and event weeks. A strategy that only works in one regime needs a rule for when to stand aside."]}
+  ],
+  quiz:[
+   {q:"What is overfitting?", o:["Using too many contracts","Tuning rules until they fit past noise","Trading too much","Using a big monitor"], a:1, why:"The rules describe the past, not a repeatable edge."},
+   {q:"Why keep a separate test period?", o:["To save time","To check rules on data you did not tune on","Required by law","Brokers need it"], a:1, why:"It gives an honest check."},
+   {q:"Minimum rough backtest size before judging?", o:["5 trades","20 trades","100 or more","1,000 required"], a:2, why:"Small samples are noisy."},
+   {q:"Backtests compared with live trading usually...", o:["Look worse","Look better","Match exactly","Are illegal"], a:1, why:"Costs, slippage and emotion are missing."}
+  ],
+  task:"Manually backtest your one-page strategy on 30 sessions from a period you will not use again. Log each trade. Do not change the rules halfway.",
+  links:[
+   {t:"TradingView", u:"https://www.tradingview.com/", n:"Bar replay lets you step through history candle by candle."},
+   {t:"NinjaTrader market replay and simulation", u:"https://ninjatrader.com/platform/simulation/", n:"Playback connection and simulated data for practice."}
+  ]
+},
+
+/* ---------- STAGE 3 ---------- */
+{ s:3, t:"Replicating a challenge in the simulator", min:20,
+  goal:"Run 30 clean days under real challenge rules.",
+  secs:[
+   {h:"Set it up like the real thing", ul:["Same starting balance, drawdown type and daily limit as the firm you are considering.","Same contract limit.","Same trading window.","Enter the numbers at the top of the Sim Days tab."]},
+   {h:"Rules of the simulator month", ul:["When your daily limit hits, you stop.","Take your planned setups only.","Skip scheduled high-impact news.","Fill in a Sim Days row every trading day."]},
+   {h:"Why 30 trading days", p:["Thirty trading days is about six weeks. Challenges often take longer than people expect. Your Plan tab includes two buffer weeks for this reason."]},
+   {h:"The simulator is easier than reality", p:["Fills are cleaner, there are no real fees on the line, and few people feel fear when the money is fake. Your sim discipline is a ceiling, not a floor."]},
+   {h:"What to do when you fail", p:["Treat a breach as data. Log what happened, reset the sim to day 1 and keep the count. Count how many resets you needed. That count is your honest estimate of how many paid attempts you would buy."]}
+  ],
+  quiz:[
+   {q:"Daily loss limit hits at 10:15. You...", o:["Trade smaller","Stop for the day","Wait an hour and resume","Change markets"], a:1, why:"Stopping is the skill being tested."},
+   {q:"Why does the sim overstate real performance?", o:["Fake charts","No money pressure and cleaner fills","It is illegal","No drawdown"], a:1, why:"Emotion and fills are the hard part."},
+   {q:"How many resets you needed in the sim estimates...", o:["Your IQ","How many paid attempts you might buy","Nothing","Platform quality"], a:1, why:"It is a rough preview of cost to pass."},
+   {q:"About how long is 30 trading days?", o:["One week","Two weeks","About six weeks","Six months"], a:2, why:"Roughly five trading days per week."}
+  ],
+  task:"Fill in the starting balance, max drawdown and daily loss limit at the top of Sim Days. Log your first five days.",
+  links:[
+   {t:"NinjaTrader simulator", u:"https://ninjatrader.com/platform/simulation/", n:"Create a sim account with your chosen balance."},
+   {t:"Tradovate simulated trading", u:"https://info.tradovate.com/simulated-trading", n:"Adjustable practice balance and market replay."}
+  ]
+},
+{ s:3, t:"News and event risk", min:15,
+  goal:"Know exactly when scheduled events hit and decide in advance.",
+  secs:[
+   {h:"Why events matter", p:["Scheduled releases move price fast. Spreads widen, fills slip, and stops can jump. A rule that works on a normal morning can fail on a release morning."]},
+   {h:"The ones to know", ul:["**Employment Situation (jobs report)**, usually first Friday, 8:30 a.m. Eastern.","**Consumer Price Index (CPI)**, monthly, 8:30 a.m. Eastern.","**Producer Price Index (PPI)**, monthly, 8:30 a.m. Eastern.","**FOMC rate decisions**, usually 2:00 p.m. Eastern, with press conference after.","**Retail sales, GDP, jobless claims**, and others. Some firms list restricted events."]},
+   {h:"Build a calendar habit", p:["Every Sunday, open the official calendars and write the week's events into your plan. Mark the days you will skip or trade small."], call:"Check the exact date and time each week. Government release schedules can be revised.", risk:false},
+   {h:"Restrictions", p:["Some prop firms restrict trading a few minutes around high-impact events. Read yours. Holding a position through a release may be allowed or banned."]},
+   {h:"Your policy", p:["Decide before the week starts: skip, trade smaller, or stand aside until a set time after the event. The plan in this course says skip until you have a large clean sample."]}
+  ],
+  quiz:[
+   {q:"What time do CPI and the jobs report usually release?", o:["8:30 a.m. ET","4:00 p.m. ET","Midnight ET","Random"], a:0, why:"Both are normally 8:30 a.m. Eastern."},
+   {q:"When should you decide your news policy?", o:["After the release","Before the week starts","During the move","Never"], a:1, why:"Decide calm, not mid-move."},
+   {q:"What often widens around events?", o:["Your stop","Spreads and slippage","Margin forms","The calendar"], a:1, why:"Liquidity thins and prices jump."},
+   {q:"Where should you verify release dates?", o:["A friend's post","The official agency calendars","Any forum","Your memory"], a:1, why:"Official calendars are the source of truth."}
+  ],
+  task:"Open the BLS calendar and the Federal Reserve calendar. Add the next four weeks of events to your notes. Mark which days you will skip.",
+  links:[
+   {t:"BLS release calendar (2027)", u:"https://www.bls.gov/schedule/2027/home.htm", n:"Official dates and times for jobs, CPI, PPI and more."},
+   {t:"BLS CPI release schedule", u:"https://www.bls.gov/schedule/news_release/cpi.htm", n:"CPI dates by month, with Outlook and Apple calendar subscription."},
+   {t:"Federal Reserve FOMC calendar", u:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", n:"Meeting dates for rate decisions."},
+   {t:"BabyPips economic calendar", u:"https://www.babypips.com/", n:"Free calendar and market-hours tools, via the site's menu."}
+  ]
+},
+{ s:3, t:"Psychology and routine", min:20,
+  goal:"Build a routine that protects your decisions.",
+  secs:[
+   {h:"The common enemies", ul:["**Revenge trading:** trading to win back a loss.","**FOMO:** entering because price already moved.","**Overconfidence:** raising size after a streak of wins.","**Hesitation:** skipping valid setups after a loss.","**Moving stops** to avoid being wrong."]},
+   {h:"If-then rules", p:["Write responses ahead of time. If I take 3 losses, I close the platform. If I miss a setup, I wait for the next one. A rule you write while calm beats a decision you make while angry."]},
+   {h:"Pre-session routine", ul:["Check the calendar.","Review your one-page strategy.","Write your daily max loss.","Check your state: sleep, stress, distractions. Skip or trade small if you are off."]},
+   {h:"Post-session routine", ul:["Log every trade.","Rate your discipline 1 to 5.","Write one sentence on what you will repeat or fix.","Close the platform."]},
+   {h:"Process goals", p:["Your goal each day is following your rules, not hitting a dollar amount. Dollar goals pull you into forcing trades."]},
+   {h:"Reading", p:["Classic books on the mental side include Trading in the Zone by Mark Douglas and Market Wizards by Jack Schwager. They are my suggestions from general knowledge. Check reviews and your library before you buy."]}
+  ],
+  quiz:[
+   {q:"What is revenge trading?", o:["Trading with a friend","Trading to win back a loss rather than by your rules","Trading at night","Using a stop"], a:1, why:"It replaces your rules with emotion."},
+   {q:"Best time to write if-then rules?", o:["After a loss","Before the session while calm","During a drawdown","Never"], a:1, why:"Pre-committed rules survive bad moods."},
+   {q:"A good daily goal is...", o:["Make $500","Follow your rules","Win every trade","Trade as much as possible"], a:1, why:"Process goals prevent forced trades."},
+   {q:"You slept badly and feel on edge. Sensible choice?", o:["Trade double","Skip or trade much smaller","Remove stops","Switch markets"], a:1, why:"Your state affects your decisions."}
+  ],
+  task:"Write your pre-session and post-session checklists in your notes. Add three if-then rules. Follow them for five sim days.",
+  links:[]
+},
+{ s:3, t:"Reading your results honestly", min:20,
+  goal:"Decide from your numbers, not from your mood.",
+  secs:[
+   {h:"The core stats", ul:["Number of trades.","Win rate.","Average win and average loss in R.","Expectancy in R.","Largest losing streak.","Rule-break count.","Max drawdown in your sim."]},
+   {h:"How uncertain is your average R", ex:"Strategy: 40% wins, +2R / -1R\nStandard deviation per trade about 1.5R\nSE of average R after 50 trades = 1.5 / sqrt(50) = 0.21R\n95% range around +0.20R: about -0.2R to +0.6R", p:["At 50 trades you cannot separate a small edge from zero. At 200 trades the SE is about 0.1R. More trades narrow the range."]},
+   {h:"Equity curve shape", p:["Look at drawdown depth and recovery time, not only the final balance. A strategy that needs a 40 percent recovery from every dip will not survive a trailing drawdown."]},
+   {h:"Segment your trades", p:["Split by setup, time of day, day of week and rule-following. The best signal often is: your rule-following trades make money, your rule-breaking trades lose it. Then the fix is discipline, not a new strategy."]},
+   {h:"When to change the strategy", p:["Change a rule only after at least 25 trades with a clear pattern, and change one thing at a time. Then restart the count of trades for that version."]}
+  ],
+  quiz:[
+   {q:"Strategy SD of 1.5R per trade, 100 trades. SE of average R?", o:["0.015R","0.15R","1.5R","15R"], a:1, why:"1.5 / sqrt(100) = 0.15."},
+   {q:"Your rule-following trades profit and breaks lose. The fix is...", o:["A new strategy","Better discipline","Bigger size","More indicators"], a:1, why:"The edge is fine. Execution leaks."},
+   {q:"When change a rule?", o:["After one loss","After 25+ trades show a clear pattern","Every Friday","Daily"], a:1, why:"Small samples mislead."},
+   {q:"Besides final balance, what matters?", o:["Logo","Drawdown depth and recovery","Platform color","Win streak of friends"], a:1, why:"Trailing rules punish deep dips."}
+  ],
+  task:"After your 50th logged trade, open the Scorecard. Write your win rate, average R, rule-break count and longest losing streak in your notes.",
+  links:[]
+},
+
+/* ---------- STAGE 4 ---------- */
+{ s:4, t:"Choosing a firm: due diligence", min:25,
+  goal:"Run a repeatable checklist before paying any firm.",
+  secs:[
+   {h:"Where the rules live", p:["Read the firm's own rules page and terms, not a reseller or affiliate review. Save a dated copy (screenshot or PDF). Rules change, and you want proof of what you agreed to."]},
+   {h:"Checklist", ul:["Written drawdown type, daily limit, consistency rule, news rule.","Payout rules: minimum days, minimum profit, split, wait time, and fees.","Payout proof: dated screenshots or third-party verification, not testimonials alone.","Corporate details: legal entity, country, address, how long operating.","Who holds the data feed and platform: a known futures broker or platform.","Support: real contact, written answers, response times.","History: any rule changes, mass account closures, payout delays.","Regulatory status: registered, or not, and what the firm says about it."]},
+   {h:"Look up regulation", p:["Check NFA's BASIC database for any named firm or associate. Most funded-trader programs are not registered as commodity pool operators or advisors, because the accounts are simulated. That is not proof of fraud, but it means fewer protections for you."]},
+   {h:"Affiliate noise", p:["Many review sites earn money when you buy through their link, including some firms' own blogs. Treat glowing reviews with the same suspicion you would any ad. Look for traders who showed payouts and complaints."]},
+   {h:"Red flags", ul:["Rules that change without notice.","Payout rules that are vague or only show up after you pass.","Pressure sales, countdown timers, unrealistic discounts.","No named company or location.","Support only by chat apps."], call:"Never send a firm anything you would not send a stranger: IDs only when needed for payout, and only through their documented secure process.", risk:true}
+  ],
+  quiz:[
+   {q:"Where should you read the rules?", o:["A reseller's review","The firm's own page, saved with a date","A video thumbnail","A friend's memory"], a:1, why:"Rules change. Keep proof."},
+   {q:"What does the NFA BASIC database show?", o:["Stock prices","Registration and discipline for firms and people","Chart patterns","Tax advice"], a:1, why:"It is a lookup for registered entities."},
+   {q:"Most funded-trader programs are...", o:["All CFTC-regulated","Mostly not registered as commodity pool operators","Banks","Insured"], a:1, why:"Because accounts are simulated, many avoid registration."},
+   {q:"Why distrust affiliate reviews?", o:["They are always false","Reviewers can earn when you buy","They are illegal","They are short"], a:1, why:"Incentives shape what they say."}
+  ],
+  task:"Run your top two firms through the checklist and record results in the Firm Check tab. Save dated copies of their rules pages.",
+  links:[
+   {t:"NFA BASIC lookup", u:"https://www.nfa.futures.org/basicnet", n:"Registration and disciplinary history."},
+   {t:"CFTC Learn and Protect", u:"https://www.cftc.gov/LearnAndProtect", n:"Advisories on fraud, fees and internet hype."},
+   {t:"CFTC forex advisory", u:"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CustomerAdvisory_MustKnowForex.html", n:"Red flags that apply to many trading offers."},
+   {t:"Trade press on the prop industry", u:"https://www.financemagnates.com/forex/prop-firm-e8-markets-warns-retail-traders-off-cfd-brokers-as-industry-leans-harder-on-educational-labels/", n:"Context on labels, regulation and payout statistics."}
+  ]
+},
+{ s:4, t:"The economics of getting funded", min:20,
+  goal:"Compute what a funded account really costs, and what it might pay.",
+  secs:[
+   {h:"Cost per funded account", ex:"cost per funded account = fee / pass rate\n$150 fee, 14% pass rate: 150 / 0.14 = $1,071\n$150 fee, 25% pass rate: 150 / 0.25 = $600", p:["Add resets, data fees and monthly platform costs. Use your own sim pass rate, discounted, not a hopeful guess."]},
+   {h:"Expected payout, using industry averages", ex:"Illustrative: 50K account\n7% ever get paid, average payout about 4% of size = $2,000\nExpected payout per challenge bought = 0.07 x 2,000 = $140\nCompare with a fee near that size", p:["On these averages the typical buyer is near break-even to negative, and the winners are paid by the losers. Your goal is to be on the right side of the average. That requires a tested edge and discipline, not hope."]},
+   {h:"Payout friction", ul:["Minimum winning days or profit before a withdrawal.","Profit split, sometimes tiered.","Buffer or cushion requirements.","Wait times and processing fees.","Some payouts reset your drawdown floor."]},
+   {h:"Taxes", p:["Payouts are income to you and may be taxed. Rules depend on your situation, how the firm reports it, and whether you count as a trader or an employee. Talk to a CPA before you earn the first dollar. IRS Publication 550 covers investment income and expenses in general terms."]},
+   {h:"Multiple accounts", p:["Some traders open many accounts to spread risk. It multiplies fees, requires strict rules from the firm, and some firms ban copy trading across accounts. Read the policy. Start with one account."]}
+  ],
+  quiz:[
+   {q:"$200 fee, 20% pass rate. Cost per funded account?", o:["$40","$200","$1,000","$2,000"], a:2, why:"200 / 0.20 = 1,000."},
+   {q:"If 7% get paid an average $2,000, expected payout per buyer?", o:["$20","$140","$700","$2,000"], a:1, why:"0.07 x 2,000 = 140."},
+   {q:"Where should you use pass rate numbers from?", o:["Firm ads","Your own sim results, discounted","Random guesses","A friend's brag"], a:1, why:"Your data beats claims."},
+   {q:"Who should you talk to about payout taxes?", o:["A forum","A CPA","The firm's chat","Nobody"], a:1, why:"Tax treatment depends on your situation."}
+  ],
+  task:"In Firm Check, fill the pass rate column using your own sim results (reduce it by a third to be conservative). Read the cost-per-funded-account column.",
+  links:[
+   {t:"IRS Publication 550", u:"https://www.irs.gov/publications/p550", n:"General IRS guide to investment income and expenses. Not advice for your situation."}
+  ]
+},
+{ s:4, t:"The funded phase", min:20,
+  goal:"Plan for what changes after you pass.",
+  secs:[
+   {h:"What changes", ul:["Payout rules now apply, such as winning-day counts and profit minimums.","Some firms apply a stricter drawdown or lower daily limit.","A consistency rule can make a big day a problem.","Your psychology shifts. Real payouts feel different."]},
+   {h:"Protect the account", p:["The first goal on a funded account is survive to the first payout. Keep the same size and rules you used to pass. Do not scale up because you feel richer."]},
+   {h:"Payout plan", ex:"Before trading day 1, write:\nFirst payout target: $___ after ___ winning days\nWhen I take it: as soon as allowed\nWhat I do with it: ___", p:["Withdrawing early, when rules allow, turns a paper win into money. Know whether withdrawals reset your cushion."]},
+   {h:"When an account blows", p:["Do a 15-minute post-mortem the same day: what rule did I break, what did I see, what changes. Then wait 24 hours before buying anything. Never replace a blown account the same day."]},
+   {h:"Stay inside your fee cap", p:["Your fee cap from lesson 1 still applies. Hitting it means stop and review, not raise the cap."]}
+  ],
+  quiz:[
+   {q:"First goal on a funded account?", o:["Maximum size","Reach the first payout alive","Trade more","Test new ideas"], a:1, why:"Survival first."},
+   {q:"After a blown account, wait before buying again?", o:["No","At least 24 hours","One minute","Until payday only"], a:1, why:"Cooling off prevents revenge buying."},
+   {q:"Should you scale up size right after funding?", o:["Yes","No, keep the size that passed","Double it","Triple it"], a:1, why:"The edge was proven at that size."},
+   {q:"If you hit your fee cap, you...", o:["Raise it","Stop and review","Ignore it","Borrow"], a:1, why:"The cap exists to force a review."}
+  ],
+  task:"Write your first payout plan and your blown-account protocol in your notes.",
+  links:[]
+},
+
+/* ---------- STAGE 5 ---------- */
+{ s:5, t:"Deliberate practice: how mastery is built", min:20,
+  goal:"Turn hours at the screen into measurable improvement.",
+  secs:[
+   {h:"Hours are not skill", p:["Watching charts for 1,000 hours without feedback teaches little. Mastery comes from practice with a clear target, quick feedback and correction."]},
+   {h:"Your practice loop", ul:["**Pick one skill** (for example: entering only on a closed candle, or stopping at three losses).","**Practice it in isolation** with replay on 20 to 30 examples.","**Measure it** (how often did I follow it exactly?).","**Fix** the biggest leak.","**Repeat** until it is automatic, then move on."]},
+   {h:"Weekly review (30 minutes)", ul:["Rule breaks and why.","Best trade and worst trade, in process terms.","One change for next week.","Time at the screen versus time reviewing. Aim for at least 1 hour of review per 5 of trading."]},
+   {h:"Monthly review (1 hour)", ul:["Expectancy and drawdown for the month.","Segments: setup, time, news days.","Update your one-page strategy only if the data says so. Keep a version history."]},
+   {h:"Levels of skill", ul:["**L1:** you can follow your rules for a full day.","**L2:** you follow them for 30 days.","**L3:** you also keep positive expectancy over 200 trades.","**L4:** you pass a real challenge on a plan you tested.","**L5:** you take payouts across several months and adapt as markets change."]},
+   {h:"Reading", p:["Fooled by Randomness by Nassim Taleb and Trade Your Way to Financial Freedom by Van Tharp are often recommended on probability and expectancy. Titles are from my general knowledge. Check reviews and your library."]}
+  ],
+  quiz:[
+   {q:"What turns practice into improvement?", o:["More hours alone","Clear target, feedback and correction","Fancier indicators","A bigger screen"], a:1, why:"Deliberate practice has feedback."},
+   {q:"How often should you do the full review?", o:["Never","Weekly short, monthly long","Yearly","After wins only"], a:1, why:"A regular cadence catches leaks."},
+   {q:"How many rules should one review change?", o:["Many","At most one","None ever","All"], a:1, why:"One change keeps cause and effect clear."},
+   {q:"L3 requires...", o:["One win","Positive expectancy across 200 trades","A big win","A funded account"], a:1, why:"Larger samples build trust."}
+  ],
+  task:"Choose your first practice skill. Write the target and how you will measure it. Practice it for 20 replay examples.",
+  links:[
+   {t:"TradingView replay", u:"https://www.tradingview.com/", n:"Replay history to practice a single skill many times."},
+   {t:"CME education hub", u:"https://www.cmegroup.com/edu", n:"More free courses once the basics are solid."}
+  ]
+},
+{ s:5, t:"Judging strategies you see online", min:20,
+  goal:"Separate a testable method from a sales pitch.",
+  secs:[
+   {h:"Seven questions", ul:["Can the rules be written down in plain words, with no 'it depends on feel'?","Is there proof such as broker statements or payout records, and who verified it?","What is being sold: a course, mentorship, signal group, affiliate links?","What did the result cost? Payouts minus fees and failed accounts.","Does it need many accounts to work, or does one account survive?","What is the reported pass rate or win rate, over how many trades?","What happens in the worst month?"]},
+   {h:"Apply it to the video you liked", p:["The 1-minute Nasdaq method from the video has real, writable parts: trade the first 90 minutes of a session, anchor to the session open as fair price, use a continuation setup and a reversion setup, stop after three losses in a row. Those can be tested.","Other parts are claims: $1.8 million in payouts with roughly 45 accounts and a large reported cost, an eval that is mostly expected to fail, trading around news days, and stops he described as close to random. Comments also reported losses and one weak backtest. I could not verify any of it."]},
+   {h:"What to borrow", ul:["Cost per funded account thinking.","A hard stop after three losses.","Mechanical, written setups.","Judging the process by pass rate, not by one equity curve."]},
+   {h:"What to test before trusting", p:["Write his two setups as rules. Backtest 100 trades by hand on a different period. Run 50 forward sim trades with costs. Skip news days. If expectancy is not positive after costs, drop it. No matter how convincing the presenter is."], call:"A strategy that worked for one person with many accounts may not work for one account with a trailing drawdown. Test on your own constraints.", risk:true}
+  ],
+  quiz:[
+   {q:"Which question matters most before copying a strategy?", o:["Does he have a nice setup","Can it be written as rules and tested on one account","How many subscribers","How loud is he"], a:1, why:"Rules and your constraints decide."},
+   {q:"What is the real result of a payout claim?", o:["Total payouts","Payouts minus all fees and failed accounts","Followers","Account count"], a:1, why:"Revenue is not profit."},
+   {q:"What should you do with a promising idea?", o:["Trade it live now","Write rules, backtest, forward test, then decide","Wait for a friend","Buy the course"], a:1, why:"Evidence before money."},
+   {q:"If expectancy is not positive after costs...", o:["Trade bigger","Drop or rework it","Ignore costs","Skip testing"], a:1, why:"Costs decide survival."}
+  ],
+  task:"Write the two setups from the video as exact rules in a notes page. Then run 30 manual backtest sessions using your Journal's Setup column to compare Continuation and Reversion.",
+  links:[
+   {t:"CFTC: beware internet hype", u:"https://www.cftc.gov/LearnAndProtect", n:"Search the site for the advisory on trading based on internet hype."}
+  ]
+},
+{ s:5, t:"Mastery gates and your 12-month roadmap", min:20,
+  goal:"Know exactly what to prove before spending real money, and what to do after.",
+  secs:[
+   {h:"The gates", p:["Your Gates tab lists clear checkpoints. Tick each one only when you can show the evidence. Do not buy a challenge before the Stage 1 to 3 gates are met."]},
+   {h:"A 12-month shape", ul:["**Months 1 to 3:** Stage 1 and 2. Rules, math, one-page strategy, 50 journaled trades.","**Months 3 to 4:** Stage 3. 30 clean sim days, news policy, discipline routine.","**Months 4 to 5:** Stage 4. Firm due diligence, one challenge inside the fee cap.","**Months 5 to 8:** Funded phase or retry. Journal everything.","**Months 8 to 12:** Review the full year. Decide whether to scale, change markets, or stop."]},
+   {h:"Quit rules", p:["Write conditions that end the project: your fee cap is spent, or 12 months pass without positive expectancy over 200 trades. A good exit rule keeps a hobby from becoming a drain."]},
+   {h:"Success looks like", p:["Success can mean a payout. It also counts as success to learn what the odds are, to test honestly, and to stop with a loss you chose in advance."]}
+  ],
+  quiz:[
+   {q:"When should you buy a challenge?", o:["Now","After the Stage 1 to 3 gates are met","On a sale","Before the sim"], a:1, why:"Gates protect your fee cap."},
+   {q:"What is a quit rule?", o:["A rule to quit your job","A pre-set condition that ends the project","A broker fee","A chart pattern"], a:1, why:"It limits damage."},
+   {q:"What should be true before a gate is ticked?", o:["Feeling ready","Evidence you can show","A friend agrees","A good week"], a:1, why:"Evidence beats mood."},
+   {q:"Months 8 to 12 are for...", o:["Quitting always","Reviewing the full year and deciding next steps","Doubling size","Changing firms weekly"], a:1, why:"Decide from data."}
+  ],
+  task:"Open the Gates tab. Tick what you can already prove. Write your quit rules in the notes.",
+  links:[]
+},
+{ s:2, t:"Where an edge comes from, and how to test for one", min:25,
+  goal:"Understand what an edge is, where a small trader might find one, and how to test for it without fooling yourself.",
+  secs:[
+   {h:"What an edge is (and is not)", p:["An **edge** is a positive expectancy, after all costs, that still holds on trades you did not use to design the rules. It is not a high win rate, a pattern you can see in hindsight, or a feeling.","Be honest about the market: it is competitive, and costs come out of every trade. Nobody, including this course, can hand you an edge. A course can show where edges tend to come from and how to test whether you have one."]},
+   {h:"Where a small trader's edge might come from", ul:["**Session structure:** liquidity and volatility are not even through the day. Some windows, such as the first hour after the stock open or the reaction after a scheduled release, behave in repeatable ways. They are crowded and they drift, so test them.","**Selection:** take only the conditions where your setup has worked, and stand aside in chop. Skipping bad conditions avoids losing trades, which is a real edge.","**Payoff shape:** stop and target placement and cutting losers change how an edge shows up (win rate versus size). They do not turn random entries into a profitable system.","**Lower costs:** fewer trades, liquid contracts, sensible order types, micros while learning. Costs are the part of the equation you control.","**Fewer errors:** most beginners lose in ways that are not the market's fault, such as moving stops, oversizing and revenge trades. Removing your own errors is often the first edge you can actually build.","**What you do not have:** speed, private information and huge capital. Do not compete there."]},
+   {h:"Why edges fade", p:["Once many people trade the same pattern, it weakens. Markets also change character. Treat any edge as rented, and recheck it every month."]},
+   {h:"A 1 percent edge: how big is it really?", ex:"At 1:1 payoffs, 1 point of win rate = 0.02R per trade (51% vs 50%)\nCosts (illustrative): 0.04R per trade\nNet: -0.02R. The edge is gone.\n\nTrades needed to see a 0.02R edge (SD about 1R per trade):\nSE = 1 / sqrt(n). Need 2 x SE <= 0.02, so n = 10,000\nA 0.10R edge needs about 400 trades. A 0.20R edge, about 100.", p:["A 1 percent edge is big only for someone who trades huge volume, has near-zero costs and can prove it. A casino lives on a small edge because it takes millions of bets. A solo trader taking a few hundred trades a year cannot tell a 1 percent edge from luck, and costs can erase it."]},
+   {h:"What a tiny edge does inside a challenge", ex:"My simulation: 1:1 trades, 1R = $100, target +30R ($3,000),\nstatic drawdown 20R ($2,000), cap of 400 trades\nNo edge, no costs:          13% reach the target\n+0.02R edge, no costs:       23%\n+0.02R edge, 0.04R costs:     7%  (net -0.02R)\nNo edge, 0.04R costs:         3%\n+0.10R edge, 0.04R costs:    50%", p:["This is a simple model I ran, so read it as an illustration, not a forecast. Two lessons: passing once does not prove an edge, because luck passes some challenges. And costs can turn a small edge into a loser, while a real edge of 0.10R after costs changes the odds a lot."], call:"One passed challenge says little about your edge. Two hundred or more logged trades after costs says far more.", risk:true},
+   {h:"How to test for an edge", ul:["Write the reason: why should this work, and who is on the other side losing to me?","Write exact rules. Backtest 100 or more trades by hand on one period.","Subtract costs and a tick of slippage on every trade.","Run the frozen rules once on new dates you did not design on.","Forward test in the simulator for 100 or more trades.","Nudge the numbers a little, such as a 22-point stop instead of 25. If the result flips, it was noise.","Check calm, trending, choppy and news weeks separately.","Keep logging. Recheck monthly."]},
+   {h:"Red flags of a fake edge", ul:["It only worked in one month or one market.","It needs many tuned numbers.","You cannot say why it should work.","The result vanishes once costs are added.","It depends on perfect fills.","The sample is under 100 trades."]}
+  ],
+  quiz:[
+   {q:"What is an edge?", o:["A high win rate","Positive expectancy after costs that holds on new data","A pattern you can see on past charts","A confident feeling"], a:1, why:"It must survive costs and out-of-sample data."},
+   {q:"Roughly how many trades to see a 0.02R edge (SD 1R) at 2 standard errors?", o:["100","400","2,000","10,000"], a:3, why:"n = (2 x 1 / 0.02)^2 = 10,000."},
+   {q:"A 0.02R gross edge with 0.04R costs leaves...", o:["+0.06R","+0.02R","-0.02R, a losing system","Exactly zero"], a:2, why:"0.02 minus 0.04 is -0.02R."},
+   {q:"Which edge source is realistic for a small trader?", o:["Faster data than institutions","Cutting your own rule-breaking and costs","A secret indicator","Bigger size"], a:1, why:"Errors and costs are the parts you control."}
+  ],
+  task:"In your notes, write your edge hypothesis: why would your setup work, who is on the other side, and what is your cost per trade in R? Then compute how many trades you would need to see your expected edge.",
+  links:[]
+},
+{ s:3, t:"Bias: the market's and your own", min:25,
+  goal:"Separate your market bias from your mind's biases, and build guard rails around both.",
+  secs:[
+   {h:"Two meanings of bias", p:["Traders use the word two ways. **Directional bias** is your working view of which way price is likely to go today. **Cognitive bias** is a built-in mental error that bends your judgment. You need a handle on both."]},
+   {h:"Directional bias: a hypothesis, not a prediction", ul:["Build it from rules: where price sits against the session open and the prior day's high and low, what recent swings say about trend, and what the overnight session did.","Write it as a lean: bullish above X, bearish below Y, neutral in between.","Add an **invalidation level**, the price where your view is wrong.","No bias is a valid answer. Neutral days are for standing aside or trading smaller.","Price confirms or kills the bias. Never marry it."], ex:"Pre-session note (illustrative numbers)\nBias: bullish while above 21,450 (session open)\nInvalid: close below 21,420\nNeutral zone: 21,420 to 21,450 = no trade\nConfidence 1 to 5: 3"},
+   {h:"Mind biases that cost money", ul:["**Confirmation bias:** you notice only evidence that supports your view. Guard: before entering, write what would prove you wrong.","**Loss aversion (disposition effect):** cutting winners fast and holding losers hoping they come back. Guard: set stop and target on a bracket before you enter.","**Gambler's fallacy:** believing a reversal is due after a streak. Your setup has no memory of the last trade. Guard: trade the rule, not the streak.","**Recency and hot hand:** the last few trades feel like the future, and a winning streak feels like skill. Guard: judge in batches of 25 or more and keep size fixed.","**Overconfidence and illusion of control:** feeling sure raises size and cuts checking. Guard: rate confidence before the trade, then compare to results.","**Outcome bias:** judging a decision by how it turned out. Guard: grade process and result separately in the journal.","**Hindsight bias:** after the move it looks obvious. Guard: log your prediction before the trade and keep screenshots.","**Anchoring:** fixating on your entry price or an old high. Guard: ask whether you would enter here, right now.","**Sunk cost:** adding to a loser, or buying another challenge to make it back. Guard: your fee cap and a 24-hour wait.","**Survivorship bias:** you see the payout screenshots, not the many who failed. Guard: ask for pass rates and total spent, not highlights.","**FOMO and herding:** chasing because others are in. Guard: enter only on your written trigger."]},
+   {h:"Build guard rails", p:["Knowing a bias exists does not remove it. Systems catch it for you."], ul:["A pre-trade card: bias, invalidation, confidence, reason.","A checklist before you click.","A journal habit: write the pre-trade prediction and confidence in the Why I took it column.","A weekly check: do your high-confidence trades actually do better?","A pause rule: stop after two or three losses.","Fixed size."]},
+   {h:"Bias in your research", p:["Confirmation bias also hits backtests: you notice the trades that fit your idea. Count every signal, losers included, and write the rules before you look. Survivorship bias hits your sources, too. Ask who is not posting."]}
+  ],
+  quiz:[
+   {q:"You hold a loser hoping it returns and cut a winner early. Which bias?", o:["Anchoring","Loss aversion (disposition effect)","Hindsight","Herding"], a:1, why:"People dislike realizing losses, so they hold them and rush winners."},
+   {q:"Best guard against confirmation bias?", o:["Trade more","Write what would prove you wrong before you enter","Use more indicators","Ignore news"], a:1, why:"It forces you to look for disconfirming evidence."},
+   {q:"You see ten payout screenshots and decide the odds are good. Which bias?", o:["Survivorship bias","Gambler's fallacy","Sunk cost","Anchoring"], a:0, why:"You only see the ones who succeeded."},
+   {q:"A rule-following trade lost, so you call the plan bad. Which bias?", o:["Outcome bias","Hindsight bias","Herding","Overconfidence"], a:0, why:"One result is not the quality of the decision."}
+  ],
+  task:"For the next 30 sim trades, write a pre-trade card in the Journal's Why I took it column: bias, invalidation level, confidence 1 to 5. Afterward compare your average R at confidence 4 to 5 with 1 to 2.",
+  links:[]
+},
+{ s:5, t:"AI as your tracker, companion and mathematician", min:25,
+  goal:"Use AI to log faster, check your math and challenge your thinking, while your own journal stays the source of truth.",
+  secs:[
+   {h:"Three jobs for AI", ul:["**Tracker:** you send a screenshot and the result. It pulls out the date, instrument, direction, entry, exit, size and profit or loss, and returns one journal row.","**Mathematician:** expectancy, break-even win rate, position size, drawdown room, cost per funded account, and challenge simulations, run separately for each firm account.","**Companion and reviewer:** a pre-session checklist, a post-session debrief, a weekly review, and a devil's advocate who argues against your plan."], p:["The market moves fast and so does your day. Handing the bookkeeping and arithmetic to AI leaves your attention for the decisions."]},
+   {h:"A daily workflow", ul:["**Before the session:** send your one-page strategy, the news calendar and your daily limit. Ask for a checklist. You set the bias and invalidation levels.","**During:** after each trade, send the screenshot and one line of result.","**After:** ask for a day table: trades, R, rule breaks, costs. Paste the rows into your Journal tab.","**Weekly:** send the last batch of journal rows and run the Review checklist with it."]},
+   {h:"Prompts you can copy", ex:"TRACKER\nHere is a screenshot of my trade and my notes. Extract date, time,\ninstrument, direction, entry, exit, contracts, stop, target, result in\ndollars and in R, and setup name. Return one row in this order: Date,\nInstrument, Direction, Setup, Risk $, Result $, Entry, Exit, Why,\nFollowed rules (Yes/No), Lesson. If anything is unclear, ask me. Do not guess.\n\nMATH\nUse code for the calculation, not mental math. Show the formula, the inputs\nand the result. Inputs: ...\n\nWEEKLY REVIEW\nHere are my last 50 trades. Using code, compute win rate, average win,\naverage loss, expectancy in R and longest losing streak, then split by setup,\ntime of day and rule-following. List three patterns and say how well the\nsample size supports each.\n\nCHALLENGER\nArgue against my plan. What would prove this setup wrong? Which bias could\nbe affecting my view?\n\nACCOUNT ANALYSIS\nThese are the rules for this firm account: ... Here is my win rate at each\ntake-profit size with the number of trades behind each. Which sizes hold up\nacross a range of win rates? Show assumptions and ranges."},
+   {h:"Backtesting with screenshots", p:["Screenshots from a replay make consistent records. To keep hindsight out, follow this order: freeze your rules, step the replay forward, screenshot each signal before the result shows, decide by your rules, then reveal and screenshot the outcome. Send both. Log every signal, including losers, or you build survivorship bias into the test."]},
+   {h:"Guard rails", ul:["**Your journal is the source of truth.** Check each extracted row against the screenshot before you save it. AI can misread a number.","**Ask for code on every calculation.** Spot-check one result yourself.","**Ask for assumptions and sample sizes** with every answer.","**AI agrees too easily if you let it.** Use the challenger prompt and ask what would change its mind.","**It cannot see the future**, and it only knows the data you give it. It cannot find an edge for you.","**Keep sensitive data out.** Crop screenshots. Do not paste ID numbers, passwords, card or bank numbers, or firm login details.","**Keep your strategy and firm rules in a saved note** so each chat starts from the same facts.","**Important numbers should come from a method you can rerun,** like the Lab tab, not from a one-off chat answer."]},
+   {h:"Test your setup", p:["Take 10 logged trades and recompute their stats by hand. Compare with what the AI gives you. If they differ, find out why before you trust it with 200 trades."]}
+  ],
+  quiz:[
+   {q:"What should be the source of truth for your trades?", o:["Whatever the AI says","Your own journal, checked against the screenshots","Your memory","The firm's dashboard summary"], a:1, why:"AI can misread a screenshot, so you verify before saving."},
+   {q:"Why tell the AI to use code for math?", o:["It runs faster on phones","Mental arithmetic can be wrong and code is repeatable","It is required","It lowers costs"], a:1, why:"Code gives the same answer each time and can be checked."},
+   {q:"Which prompt best fights confirmation bias?", o:["Tell me my plan is great","Argue against my plan and say what would prove it wrong","Summarize my day","Write a motivational note"], a:1, why:"It asks for disconfirming evidence."},
+   {q:"In a screenshot backtest, how do you keep hindsight out?", o:["Look at the result first","Screenshot and decide before the outcome shows","Only log winners","Skip the journal"], a:1, why:"Decide first, reveal second, and log every signal."}
+  ],
+  task:"Send your AI helper one screenshot from your sim along with the TRACKER prompt. Check the row it returns against the screenshot. Then give it your last 20 journal rows, ask for expectancy using code, and recompute one number yourself.",
+  links:[]
+},
+{ s:5, t:"The Challenge Lab: optimizing without fooling yourself", min:20,
+  goal:"Use the Lab tab to compare take-profit sizes for a specific account's rules, and read the result honestly.",
+  secs:[
+   {h:"What the Lab does", p:["The Lab runs a **Monte Carlo simulation**. It replays your account's rules thousands of times. Each trade wins or loses at random, using the win rate you give it. Then it counts how often you pass, how often you breach, and how often you run out of days.","It is a model of your assumptions. It is not a forecast of your future."]},
+   {h:"What to feed it", ul:["The firm's target, max drawdown, drawdown type and daily loss limit, from your Firm Check tab.","Your stop size, dollar risk per trade and cost per trade.","Your **win rate at each take-profit size**, from your own journal or backtest, plus how many trades sit behind each number.","How many trades you take per day and how many days the challenge allows."]},
+   {h:"Why the best target changes by account", ul:["**Wider targets** need fewer winning trades, so they pay fewer costs and fit a time limit better. They also win less often.","**Trailing drawdown** punishes giving back open profit, so it usually favors targets you actually reach.","**A daily loss limit or your own stop rule** changes how many tries you get.","**A time limit** can make a slow, small-target plan fail by running out of days."], ex:"My test (illustrative): 25-pt stop, $100 risk, $3,000 target, $2,000 drawdown,\n2-pt costs, no edge, 300-trade cap\nTake-profit 25: 0.4% pass   50: 5%   100: 16% (static drawdown)\nWith a small real edge: 25: 2%   50: 17%   100: 39%"},
+   {h:"How to read the result", ul:["Look at the **range**, not the middle number. The Lab reruns each row with your win rate a little lower and a little higher, based on how many trades you logged.","If two take-profits have overlapping ranges, you cannot tell them apart. Do not pick on this alone.","Prefer a **zone** that works across the range, not one exact winner.","If a target only wins under a win rate you cannot back with data, the result is wishful.","About 100 or more trades per take-profit size are needed before a win rate means much."], call:"Choosing a target because it won on the same data you tuned on is overfitting. Pick the rule, then forward test it.", risk:true},
+   {h:"Matching targets to accounts", p:["This is the idea from the video: each firm account has different rules, so its best target can differ. Run the Lab once per account with that account's rules. Change one input at a time. Write each result in a table: account, rules, take-profit zone, range."]},
+   {h:"What the Lab leaves out", ul:["Consistency rules and minimum trading days.","News restrictions.","Open profit that comes and goes inside a trade. Intraday trailing is approximated at the trade level.","Streaks and changing market conditions. Each trade is treated as independent.","Slippage that varies, and scaling plans."]}
+  ],
+  quiz:[
+   {q:"What does a Monte Carlo run do here?", o:["Predicts tomorrow's price","Replays your rules thousands of times with random outcomes","Finds a perfect strategy","Reads firm websites"], a:1, why:"It counts how often a set of assumptions passes."},
+   {q:"Two take-profit sizes have heavily overlapping pass ranges. This means...", o:["Pick the higher middle number","You cannot tell them apart from this data","Both are guaranteed","The Lab is broken"], a:1, why:"The difference is within the uncertainty."},
+   {q:"Which input must come from your own data?", o:["The firm's target","Win rate at each take-profit size, with trade counts","The date","The platform name"], a:1, why:"The Lab cannot know how your entries perform."},
+   {q:"Which is NOT modeled in the Lab?", o:["Max drawdown","Daily loss limit","Consistency rule","Take-profit size"], a:2, why:"Consistency rules are left out, so check them separately."}
+  ],
+  task:"Open the Lab tab. Tap Fill example and Run. Then replace the win rates with numbers from your journal and note the ranges. Which take-profits keep working across the range?",
+  links:[]
+}
+];
+
+var GATES = [
+ {s:1, t:"Fee cap written down", d:"In the tracker's Firm Check tab."},
+ {s:1, t:"Explain three drawdown types", d:"Explain them aloud without notes."},
+ {s:1, t:"Compute dollar risk for any trade", d:"Five examples in a row, correct."},
+ {s:1, t:"One-page strategy written", d:"Another trader could follow it."},
+ {s:2, t:"50 journaled trades with R", d:"Scorecard shows 50 or more."},
+ {s:2, t:"Know your break-even win rate", d:"For your stop and target."},
+ {s:2, t:"Sizing rule survives a 6-loss streak", d:"Inside daily limit and drawdown."},
+ {s:3, t:"30 clean simulator days", d:"No breaches, no news-day trades."},
+ {s:3, t:"News calendar habit", d:"Four weeks of events written ahead."},
+ {s:3, t:"Rule breaks under 10 percent of trades", d:"On the Scorecard count."},
+ {s:3, t:"Positive average R over 100 trades", d:"After costs."},
+ {s:4, t:"Two firms checked with the checklist", d:"Dated rules saved."},
+ {s:4, t:"Cost per funded account computed", d:"From your own sim pass rate."},
+ {s:4, t:"Payout plan and blown-account protocol", d:"Written before paying."},
+ {s:5, t:"Quit rules written", d:"Fee cap and 12-month condition."},
+ {s:5, t:"200 trades with positive expectancy", d:"After costs, one frozen rule set."},
+ {s:2, t:"Edge hypothesis written", d:"Why it should work, who is on the other side, cost per trade in R."},
+ {s:3, t:"30 trades with a pre-trade bias card", d:"Bias, invalidation, confidence logged before entry."},
+ {s:5, t:"Ran the Lab on my account rules", d:"Used my own win rates and checked the range."}
+];
+
+var GLOSS = [
+["Account size","The simulated or real balance a challenge starts with, such as 50,000."],
+["Bid and ask","The best price buyers will pay and the best price sellers will accept."],
+["Bracket order","An entry with attached stop and target. One fill cancels the other."],
+["Break of structure","Price closing beyond the last swing high or low. Define it in your own rules."],
+["Challenge or evaluation","The paid test a prop firm gives you to prove you can hit a target within its rules."],
+["Consistency rule","A limit on how much of your total profit can come from one day."],
+["Contract (futures)","A standardized exchange agreement. Index futures settle in cash."],
+["CFTC","The US Commodity Futures Trading Commission, the federal futures regulator."],
+["CPI","Consumer Price Index. A monthly inflation report that moves markets."],
+["Daily loss limit","The most you may lose in one day before the account fails or locks."],
+["Drawdown","Distance from your peak balance. Max drawdown is the limit the firm allows."],
+["E-mini and Micro E-mini","Smaller CME index contracts such as ES, NQ and their micro versions MES and MNQ."],
+["End-of-day trailing","A floor that rises with your highest end-of-day balance."],
+["Expectancy","Average result per trade, in R."],
+["FOMC","The Federal Reserve committee that sets US interest rate policy."],
+["Funded account","The account you receive after passing, with payout rules."],
+["Intraday trailing","A floor that rises with your highest balance at any moment."],
+["Journal","Your record of each trade and what you learned."],
+["Leverage","Controlling a larger position than your cash. Magnifies gains and losses."],
+["Limit order","An order that fills only at your price or better."],
+["Liquidity","How easily you can trade without moving price."],
+["Lot","Forex trade size. Standard 100,000, mini 10,000, micro 1,000 units."],
+["Margin","Money held against a futures position on a real account."],
+["Market order","An order that fills now at the best available price."],
+["NFA","National Futures Association, the industry self-regulator. Offers the BASIC lookup."],
+["NFP","Non-Farm Payrolls, the monthly jobs report."],
+["OCO","One cancels the other. How brackets work."],
+["Overfitting","Tuning rules until they fit past noise instead of a real edge."],
+["Pass rate","Share of challenge buyers who hit the target without breaking rules."],
+["Payout","Money a funded trader withdraws, after the firm's split."],
+["Pip","Standard smallest forex price step, usually 0.0001."],
+["Point","One whole index point in futures. NQ is $20 a point."],
+["PPI","Producer Price Index. Monthly wholesale inflation report."],
+["R multiple","Result divided by the amount you risked."],
+["Revenge trading","Trading to win back a loss, outside your rules."],
+["Rollover (futures)","Moving from the expiring contract to the next one."],
+["Slippage","A fill worse than the price you expected or triggered."],
+["Spread","Gap between bid and ask. A cost on every trade."],
+["Static drawdown","A loss floor that never moves."],
+["Stop order","Becomes a market order when your trigger price prints."],
+["Stop-limit order","Becomes a limit order when your trigger prints. May not fill."],
+["Tick","The smallest price step a contract can move."],
+["VWAP","Volume-weighted average price. A common fair-price reference."],
+["Edge","Positive expectancy after costs that holds on data you did not design on."],
+["Directional bias","Your working lean on which way price goes today. A hypothesis with an invalidation level."],
+["Invalidation level","The price at which your view or setup is wrong."],
+["Confirmation bias","Noticing only evidence that supports what you already believe."],
+["Disposition effect","Selling winners too early and holding losers too long."],
+["Gambler's fallacy","Believing a reversal is due because of a streak."],
+["Outcome bias","Judging a decision by its result instead of its quality."],
+["Hindsight bias","Believing a move was obvious after it happened."],
+["Sunk cost","Spending more to recover what you already spent."],
+["Survivorship bias","Judging odds from the winners you see and ignoring the failures."],
+["Out-of-sample","Data not used to design or tune the rules."],
+["Standard error","A measure of how much an average could move by chance. Shrinks with more trades."],
+["Monte Carlo simulation","Replaying a process many times with random outcomes to see how often each result happens."],
+["Sensitivity check","Rerunning with slightly different inputs to see if the answer holds."]
+];
+
+var RES = [
+ {g:"Free courses", i:[
+  {t:"CME Introduction to Futures", u:"https://www.cmegroup.com/education/courses/introduction-to-futures", n:"Contract specs, ticks, margin, expiration, settlement."},
+  {t:"CME Master the Trade: Futures", u:"https://www.cmegroup.com/education/courses/master-the-trade-futures", n:"Interactive with a practice simulator."},
+  {t:"CME Things to Know Before Trading Futures", u:"https://www.cmegroup.com/education/courses/things-to-know-before-trading-cme-futures", n:"How orders work, from entry to exit."},
+  {t:"CME education hub", u:"https://www.cmegroup.com/edu", n:"Over 60 free online courses."},
+  {t:"BabyPips School of Pipsology", u:"https://www.babypips.com/learn/forex", n:"Free forex course in grade levels with quizzes."}
+ ]},
+ {g:"Practice platforms", i:[
+  {t:"NinjaTrader simulator", u:"https://ninjatrader.com/platform/simulation/", n:"Free futures sim, live-data trial then delayed data."},
+  {t:"Tradovate simulated trading", u:"https://info.tradovate.com/simulated-trading", n:"Free two-week practice account with market replay."},
+  {t:"TradingView", u:"https://www.tradingview.com/", n:"Charts, replay and paper trading."}
+ ]},
+ {g:"Regulators and safety", i:[
+  {t:"CFTC Learn and Protect", u:"https://www.cftc.gov/LearnAndProtect", n:"Customer advisories on fraud and risks."},
+  {t:"CFTC forex advisory", u:"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CustomerAdvisory_MustKnowForex.html", n:"Eight things to know before trading forex."},
+  {t:"NFA BASIC lookup", u:"https://www.nfa.futures.org/basicnet", n:"Registration and discipline search."}
+ ]},
+ {g:"Event calendars", i:[
+  {t:"BLS release calendar 2027", u:"https://www.bls.gov/schedule/2027/home.htm", n:"Jobs, CPI, PPI and more, in Eastern Time."},
+  {t:"BLS CPI schedule", u:"https://www.bls.gov/schedule/news_release/cpi.htm", n:"Monthly CPI release dates."},
+  {t:"Federal Reserve FOMC calendar", u:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", n:"Rate decision meeting dates."}
+ ]},
+ {g:"Industry reading", i:[
+  {t:"Finance Magnates: prop firm payout statistics", u:"https://www.financemagnates.com/forex/prop-firm-e8-markets-warns-retail-traders-off-cfd-brokers-as-industry-leans-harder-on-educational-labels/", n:"Dataset of 300,000 accounts, regulatory context."},
+  {t:"IRS Publication 550", u:"https://www.irs.gov/publications/p550", n:"General investment income and expenses. See a CPA for your case."}
+ ]}
+];
+var BOOKS = "Books I would look up at a library or store (titles from my general knowledge, no links): Trading in the Zone (Mark Douglas), Market Wizards (Jack Schwager), Trade Your Way to Financial Freedom (Van Tharp), Fooled by Randomness (Nassim Taleb).";
+
+
+(function shuffleQuiz(){
+  var seed = 7;
+  function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  for(var i=0;i<L.length;i++){
+    for(var j=0;j<L[i].quiz.length;j++){
+      var Q = L[i].quiz[j], right = Q.o[Q.a], arr = Q.o.slice();
+      for(var k=arr.length-1;k>0;k--){ var r = Math.floor(rnd()*(k+1)); var t = arr[k]; arr[k] = arr[r]; arr[r] = t; }
+      Q.o = arr; Q.a = arr.indexOf(right);
+    }
+  }
+})();
+
+
+var ORDER = L.map(function(_,i){ return i; }).sort(function(a,b){ return (L[a].s - L[b].s) || (a - b); });
+var GORDER = GATES.map(function(_,i){ return i; }).sort(function(a,b){ return (GATES[a].s - GATES[b].s) || (a - b); });
+GLOSS.sort(function(a,b){ return a[0].localeCompare(b[0]); });
+var WEEK = [
+ "Log every trade from this week, with screenshots",
+ "Count rule breaks and name the biggest one",
+ "Compute win rate, average R and expectancy for the week and the running total",
+ "Check the longest losing streak against my daily limit",
+ "Pick my best and worst trade, judged by process not result",
+ "Compare pre-trade confidence with results",
+ "Add up costs (fees and slippage) in R",
+ "Check next week's news calendar and mark skip days",
+ "Update the fee total against my cap",
+ "Rate my discipline 1 to 5 for each day",
+ "Choose one change for next week, or none, and write it down",
+ "Send the week's summary to one person who will ask hard questions"
+];
+var CARDS = [
+ ["Static drawdown?","The loss floor never moves."],
+ ["End-of-day trailing drawdown?","The floor rises with your highest end-of-day balance."],
+ ["Intraday trailing drawdown?","The floor rises with your highest balance at any moment, including open profit. The strictest type."],
+ ["What is one point worth on NQ and MNQ?","$20 on NQ, $2 on MNQ."],
+ ["What is one point worth on ES and MES?","$50 on ES, $5 on MES."],
+ ["NQ tick size and value?","0.25 points, which is $5 per contract."],
+ ["Which months do equity index futures cover, and when do they expire?","March, June, September, December (H, M, U, Z). They expire on the third Friday of the month."],
+ ["One pip on a standard lot of EUR/USD?","About $10."],
+ ["What does 1R mean?","The amount you risk on a trade."],
+ ["Break-even win rate formula?","Risk divided by (risk plus reward)."],
+ ["Break-even win rate at 1:2 risk to reward?","About 33 percent, before costs."],
+ ["Expectancy formula?","Win rate times average win, minus loss rate times average loss, in R."],
+ ["Chance of n losses in a row?","(1 minus win rate) to the power n."],
+ ["Contracts to trade?","Dollar risk divided by (stop in points times dollars per point)."],
+ ["Cost per funded account?","Challenge fee divided by pass rate."],
+ ["Why is a stop-limit risky as a safety exit?","It may not fill, which leaves you in the trade."],
+ ["What is slippage?","A fill worse than the price you expected or triggered."],
+ ["What does a consistency rule limit?","How much of your total profit can come from one day."],
+ ["Standard error of a win rate after n trades?","Square root of (p times (1 minus p) divided by n)."],
+ ["About how many trades to see a 0.02R edge at 2 standard errors, with SD 1R?","About 10,000."],
+ ["What is overfitting?","Tuning rules until they fit past noise instead of a real edge."],
+ ["What does out-of-sample mean?","Testing on data you did not use to design the rules."],
+ ["When should you change a rule?","After 25 or more trades show a clear pattern, and one change at a time."],
+ ["What is revenge trading?","Trading to win back a loss outside your rules."],
+ ["What is outcome bias?","Judging a decision by its result instead of its quality."],
+ ["What is confirmation bias?","Noticing only evidence that supports your view."],
+ ["What is the disposition effect?","Selling winners too early and holding losers too long."],
+ ["What is survivorship bias?","Judging the odds from the winners you see and ignoring those who failed."],
+ ["What is the gambler's fallacy?","Believing a reversal is due because of a streak."],
+ ["What is sunk cost thinking?","Spending more to recover what you already spent."],
+ ["What is a directional bias, and what must it include?","A working lean on today's direction. It needs an invalidation level where the view is wrong."],
+ ["Name realistic sources of edge for a small trader.","Session structure, selection, lower costs and better execution, and fewer of your own errors."],
+ ["What should you verify about a prop firm?","Written rules, payout proof, legal entity, support, history and regulatory status."],
+ ["Why set a fee cap?","So a calm decision limits what an angry one can spend."],
+ ["When do CPI and the jobs report release, and when does the stock market open?","8:30 a.m. Eastern for the reports, 9:30 a.m. Eastern for the stock open."],
+ ["First goal on a funded account?","Survive to the first payout, at the size that passed."],
+ ["Why does 50 trades prove little?","Chance noise is large. A win rate has a range of roughly plus or minus 14 points."],
+ ["What does NFA BASIC show?","Registration and disciplinary history for firms and people."],
+ ["What is a Monte Carlo simulation?","Replaying a process thousands of times with random outcomes to see how often each result happens."],
+ ["What does a sensitivity check do?","Reruns with slightly different inputs to see whether the answer holds."],
+ ["Rule for AI doing math?","Ask it to use code, show inputs and formula, and spot-check one number yourself."]
+];
+
+var LABKEYS = ["tgt","dd","ddtype","cap","dll","stopn","tpd","days","stop","risk","cost","fee"];
+for(var lr=0;lr<5;lr++){ LABKEYS.push("tp"+lr,"wr"+lr,"n"+lr); }
+
+var KEY = "prop-course-v2";
+var state = { done:{}, answers:{}, gates:{}, notes:{}, cards:{}, week:{}, lab:{}, tracker:'', last:null };
+var db = null, docRef = null, dbReady = false, saveTimer = null;
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>"); }
+function $(id){ return document.getElementById(id); }
+
+function cleanState(raw){
+  var out = { done:{}, answers:{}, gates:{}, notes:{}, cards:{}, week:{}, lab:{}, tracker:'', last:null };
+  if(!raw || typeof raw !== "object") return out;
+  var i;
+  for(i=0;i<L.length;i++){
+    if(raw.done && raw.done[i] === true) out.done[i] = true;
+    var a = raw.answers && raw.answers[i];
+    if(Array.isArray(a)){
+      out.answers[i] = [0,1,2,3].map(function(k){ var v = a[k]; return (typeof v === "number" && v >= 0 && v < 4) ? v : null; });
+    }
+    var n = raw.notes && raw.notes[i];
+    if(typeof n === "string" && n) out.notes[i] = n.slice(0,4000);
+  }
+  for(i=0;i<GATES.length;i++){ if(raw.gates && raw.gates[i] === true) out.gates[i] = true; }
+  for(i=0;i<CARDS.length;i++){ if(raw.cards && raw.cards[i] === true) out.cards[i] = true; }
+  for(i=0;i<WEEK.length;i++){ if(raw.week && raw.week[i] === true) out.week[i] = true; }
+  if(typeof raw.tracker === 'string' && raw.tracker.length <= 300 && /^https:\/\/\S+$/.test(raw.tracker)) out.tracker = raw.tracker;
+  if(raw.lab && typeof raw.lab === 'object'){ LABKEYS.forEach(function(k){ var v = raw.lab[k]; if(typeof v === 'string' && v.length <= 12) out.lab[k] = v; }); }
+  if(typeof raw.last === "number" && raw.last >= 0 && raw.last < L.length) out.last = raw.last;
+  return out;
+}
+function merge(a, b){
+  var o = cleanState(a), r = cleanState(b), k;
+  for(k in r.done) o.done[k] = true;
+  for(k in r.gates) o.gates[k] = true;
+  for(k in r.cards) o.cards[k] = true;
+  for(k in r.week) o.week[k] = true;
+  for(k in r.lab){ if(!(k in o.lab)) o.lab[k] = r.lab[k]; }
+  if(!o.tracker) o.tracker = r.tracker;
+  for(k in r.answers){ if(!o.answers[k]) o.answers[k] = r.answers[k]; else { for(var j=0;j<4;j++){ if(o.answers[k][j] === null) o.answers[k][j] = r.answers[k][j]; } } }
+  for(k in r.notes){ if(!o.notes[k] || r.notes[k].length > o.notes[k].length) o.notes[k] = r.notes[k]; }
+  if(o.last === null) o.last = r.last;
+  return o;
+}
+function loadLocal(){ try{ var t = localStorage.getItem(KEY); if(t) return cleanState(JSON.parse(t)); }catch(e){} return null; }
+function saveLocal(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function queueSave(){
+  saveLocal();
+  if(!docRef || !dbReady) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try{ docRef.set(JSON.parse(JSON.stringify(state))).catch(function(){}); }catch(e){}
+  }, 800);
+}
+
+function doneCount(){ var n=0; for(var i=0;i<L.length;i++){ if(state.done[i]) n++; } return n; }
+function updateHeader(){
+  var n = doneCount();
+  $("count").textContent = n + " of " + L.length + " done";
+  $("bar-fill").style.width = Math.round(100*n/L.length) + "%";
+}
+function nextIndex(){ for(var j=0;j<ORDER.length;j++){ if(!state.done[ORDER[j]]) return ORDER[j]; } return null; }
+function go(h){ location.hash = h; }
+function route(){
+  var h = location.hash.replace(/^#/,"");
+  var m = /^lesson-(\d+)$/.exec(h);
+  if(m){ var n = parseInt(m[1],10); if(n>=0 && n<L.length) return {v:"lesson", n:n}; }
+  if(h === "glossary" || h === "resources" || h === "gates" || h === "review" || h === "lab") return {v:h};
+  return {v:"home"};
+}
+function linksHtml(list){
+  var h = "";
+  for(var i=0;i<list.length;i++){
+    var k = list[i];
+    if(!/^https:\/\//.test(k.u)) continue;
+    h += '<a class="res" href="' + esc(k.u) + '" target="_blank" rel="noopener"><b>' + esc(k.t) + '</b><span>' + esc(k.n) + '</span></a>';
+  }
+  return h;
+}
+
+function renderHome(){
+  var n = doneCount(), nx = nextIndex();
+  var html = '<section class="hero"><h1>Prop trading mastery</h1>';
+  html += '<p>' + L.length + ' lessons in five stages, from the odds and the rules to a tested plan and a funded-phase playbook. Each lesson has a read, a quiz, a task and linked free resources. Work at your pace.</p>';
+  if(nx === null){ html += '<p><strong>All lessons done.</strong> Check the Gates tab and your Scorecard before you spend real money.</p>'; }
+  else { html += '<button class="btn" id="cont" type="button">' + esc(n === 0 ? "Start lesson 1" : "Continue: " + L[nx].t) + '</button>'; }
+  html += '</section>';
+  var cur = 0;
+  for(var oi=0;oi<ORDER.length;oi++){
+    var i = ORDER[oi];
+    var m = L[i];
+    if(m.s !== cur){ cur = m.s; var st = STAGES[cur-1]; html += '<h2 class="block-title">' + esc(st.t) + '</h2><p class="block-sub">' + esc(st.s) + '</p>'; }
+    html += '<button class="row' + (state.done[i] ? ' done' : '') + '" type="button" data-i="' + i + '">';
+    html += '<span class="num">' + (state.done[i] ? '&#10003;' : (oi+1)) + '</span>';
+    html += '<span class="t"><b>' + esc(m.t) + '</b><span>' + m.min + ' min' + (state.done[i] ? ' &middot; done' : '') + '</span></span></button>';
+  }
+  if(state.tracker){
+    html += '<a class="res" style="margin-top:24px" href="' + esc(state.tracker) + '" target="_blank" rel="noopener"><b>Open my tracker</b><span>Plan, Firm Check, Journal, Sim Days and Scorecard</span></a><button class="back" id="trkchg" type="button">Change tracker link</button>';
+  }else{
+    html += '<section class="panel" style="margin-top:24px"><h2>My tracker</h2><p class="score">Paste the link to your own tracker spreadsheet. Each person keeps their own tracker and journal. The link is saved for you only.</p><div class="fld"><label for="trkin">Tracker link (https)</label><input id="trkin" type="text" inputmode="url" placeholder="https://claude.ai/artifact/..."></div><div class="btns"><button class="btn" id="trksave" type="button">Save link</button></div><p class="msg" id="trkmsg" role="status"></p></section>';
+  }
+  html += '<p class="disc">Education only. Not financial, legal or tax advice. Most people who buy prop firm challenges lose the fee. Your progress, quiz answers and notes are kept for you only: on this device, and across your devices when you are signed in.</p>';
+  $("app").innerHTML = html;
+  var c = $("cont"); if(c) c.addEventListener("click", function(){ go("lesson-" + nx); });
+  var tc = $("trkchg"); if(tc) tc.addEventListener("click", function(){ state.tracker = ""; queueSave(); renderHome(); });
+  var ts = $("trksave"); if(ts) ts.addEventListener("click", function(){
+    var v = String($("trkin").value || "").trim(), ok = false;
+    try{ var u = new URL(v); ok = (u.protocol === "https:" && v.length <= 300); }catch(e){}
+    if(!ok){ $("trkmsg").textContent = "Enter a full link that starts with https://"; return; }
+    state.tracker = v; queueSave(); renderHome();
+  });
+  var rows = $("app").querySelectorAll(".row");
+  for(var k=0;k<rows.length;k++){ rows[k].addEventListener("click", function(ev){ go("lesson-" + ev.currentTarget.getAttribute("data-i")); }); }
+}
+
+function renderLesson(i){
+  var m = L[i];
+  state.last = i; queueSave();
+  var html = '<button class="back" id="back" type="button">&larr; All lessons</button><article class="lesson">';
+  html += '<h1>' + esc(m.t) + '</h1><div class="meta">LESSON ' + (ORDER.indexOf(i)+1) + ' OF ' + L.length + ' &middot; ' + m.min + ' MIN &middot; STAGE ' + m.s + '</div>';
+  html += '<div class="goal"><strong>Goal:</strong> ' + esc(m.goal) + '</div>';
+  for(var s=0;s<m.secs.length;s++){
+    var sec = m.secs[s];
+    html += '<section class="sec"><h2>' + esc(sec.h) + '</h2>';
+    if(sec.p){ for(var p=0;p<sec.p.length;p++){ html += '<p>' + fmt(sec.p[p]) + '</p>'; } }
+    if(sec.ex){ html += '<div class="num-ex">' + esc(sec.ex) + '</div>'; }
+    if(sec.ul){ html += '<ul>'; for(var u=0;u<sec.ul.length;u++){ html += '<li>' + fmt(sec.ul[u]) + '</li>'; } html += '</ul>'; }
+    if(sec.call){ html += '<div class="callout' + (sec.risk ? ' risk' : '') + '">' + fmt(sec.call) + '</div>'; }
+    html += '</section>';
+  }
+  html += '<section class="panel"><h2>Quick check</h2><div class="score" id="score"></div>';
+  for(var q=0;q<m.quiz.length;q++){
+    var Q = m.quiz[q];
+    html += '<div class="q" data-q="' + q + '"><p>' + (q+1) + '. ' + esc(Q.q) + '</p>';
+    for(var o=0;o<Q.o.length;o++){ html += '<button class="opt" type="button" data-o="' + o + '">' + esc(Q.o[o]) + '</button>'; }
+    html += '<div class="why" hidden></div></div>';
+  }
+  html += '</section>';
+  html += '<section class="panel task"><h2>Your task</h2><p>' + esc(m.task) + '</p>';
+  html += '<label for="notes" class="score">Your notes</label><textarea class="notes" id="notes" maxlength="4000" placeholder="Write answers, rules and ideas here"></textarea>';
+  html += '<p class="save-note" style="margin-top:12px"></p>';
+  html += '<button class="btn" id="finish" type="button">' + (state.done[i] ? 'Marked done. Tap to undo' : 'Mark lesson done') + '</button></section>';
+  if(m.links && m.links.length){ html += '<section class="panel"><h2>Go deeper (free)</h2>' + linksHtml(m.links) + '</section>'; }
+  html += '<div class="nav">';
+  html += (ORDER.indexOf(i) > 0 ? '<button class="btn ghost" id="prev" type="button">Previous</button>' : '');
+  html += (ORDER.indexOf(i) < L.length-1 ? '<button class="btn ghost" id="next" type="button">Next</button>' : '');
+  html += '</div><p class="disc">Education only. Not financial, legal or tax advice.</p></article>';
+  $("app").innerHTML = html;
+  window.scrollTo(0,0);
+  $("back").addEventListener("click", function(){ go(""); });
+  var pv = $("prev"); if(pv) pv.addEventListener("click", function(){ go("lesson-" + ORDER[ORDER.indexOf(i)-1]); });
+  var nxb = $("next"); if(nxb) nxb.addEventListener("click", function(){ go("lesson-" + ORDER[ORDER.indexOf(i)+1]); });
+  var ta = $("notes"); ta.value = state.notes[i] || "";
+  ta.addEventListener("input", function(){ var v = ta.value; if(v) state.notes[i] = v; else delete state.notes[i]; queueSave(); });
+  $("finish").addEventListener("click", function(){
+    if(state.done[i]){ delete state.done[i]; } else { state.done[i] = true; }
+    queueSave(); updateHeader();
+    $("finish").textContent = state.done[i] ? "Marked done. Tap to undo" : "Mark lesson done";
+  });
+  var qs = $("app").querySelectorAll(".q");
+  for(var a=0;a<qs.length;a++){ paintQuestion(i, a, qs[a]); }
+  paintScore(i);
+  var opts = $("app").querySelectorAll(".opt");
+  for(var b=0;b<opts.length;b++){
+    opts[b].addEventListener("click", function(ev){
+      var btn = ev.currentTarget, box = btn.closest(".q");
+      var qi = parseInt(box.getAttribute("data-q"),10), oi = parseInt(btn.getAttribute("data-o"),10);
+      if(!state.answers[i]) state.answers[i] = [null,null,null,null];
+      if(state.answers[i][qi] !== null) return;
+      state.answers[i][qi] = oi;
+      queueSave(); paintQuestion(i, qi, box); paintScore(i);
+    });
+  }
+}
+function paintScore(i){
+  var ans = state.answers[i], right = 0, tot = 0, n = L[i].quiz.length;
+  if(ans){ for(var k=0;k<n;k++){ if(ans[k] !== null){ tot++; if(ans[k] === L[i].quiz[k].a) right++; } } }
+  $("score").textContent = tot === 0 ? "Answer each question once. You see the reason right after." : (right + " correct of " + tot + " answered" + (tot === n ? " (all done)" : ""));
+}
+function paintQuestion(i, qi, box){
+  var Q = L[i].quiz[qi];
+  var chosen = state.answers[i] ? state.answers[i][qi] : null;
+  var opts = box.querySelectorAll(".opt"), why = box.querySelector(".why");
+  for(var o=0;o<opts.length;o++){
+    opts[o].classList.remove("right","wrong");
+    if(chosen !== null){ if(o === Q.a) opts[o].classList.add("right"); else if(o === chosen) opts[o].classList.add("wrong"); }
+  }
+  if(chosen !== null){ why.hidden = false; why.textContent = (chosen === Q.a ? "Correct. " : "Not quite. ") + Q.why; }
+  else { why.hidden = true; }
+}
+
+
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function labNum(k, d){ var v = parseFloat(String(state.lab[k] || "").replace(",", ".")); return isFinite(v) ? v : d; }
+function simRow(P, T, w, N){
+  var rnd = mulberry32(20261216), winD = P.risk * T / P.stop, lossD = P.risk;
+  var pass = 0, breach = 0, out = 0, counts = [];
+  for(var s = 0; s < N; s++){
+    var bal = 0, peak = 0, n = 0, st = 0;
+    for(var d = 0; d < P.days && !st; d++){
+      var dayPL = 0, dayLoss = 0;
+      for(var t = 0; t < P.tpd; t++){
+        if(P.stopn > 0 && dayLoss >= P.stopn) break;
+        var win = rnd() < w, pl = (win ? winD : -lossD) - P.cost;
+        bal += pl; dayPL += pl; n++; if(!win) dayLoss++;
+        if(P.ddtype === "intra" && bal > peak) peak = bal;
+        var floor = -P.dd;
+        if(P.ddtype !== "static"){ floor = peak - P.dd; if(P.cap && floor > 0) floor = 0; }
+        if(bal >= P.tgt){ st = 1; break; }
+        if(bal <= floor){ st = 2; break; }
+        if(P.dll > 0 && dayPL <= -P.dll){ st = 2; break; }
+      }
+      if(!st && P.ddtype === "eod" && bal > peak) peak = bal;
+    }
+    if(st === 1){ pass++; counts.push(n); } else if(st === 2){ breach++; } else { out++; }
+  }
+  counts.sort(function(a,b){ return a - b; });
+  return { pass: pass / N, breach: breach / N, out: out / N, med: counts.length ? counts[Math.floor(counts.length / 2)] : null };
+}
+function pct(x){ return (x * 100).toFixed(x < 0.1 ? 1 : 0) + "%"; }
+function fld(k, label, ph){
+  return '<div class="fld"><label for="lab_' + k + '">' + esc(label) + '</label><input id="lab_' + k + '" data-k="' + k + '" type="text" inputmode="decimal" placeholder="' + esc(ph) + '" value="' + esc(state.lab[k] || "") + '"></div>';
+}
+function renderLab(){
+  var l = state.lab;
+  var html = '<h1 class="page-h">Challenge Lab</h1><p class="lead">Test how take-profit size, drawdown type and daily limits affect your chance of passing. It simulates 4,000 challenges per row with the same random numbers each time, so results are repeatable. It is a model of your inputs, not a forecast.</p>';
+  html += '<section class="panel"><h2>1. Account rules</h2><div class="grid">';
+  html += fld("tgt","Profit target ($)","3000") + fld("dd","Max drawdown ($)","2000");
+  html += '<div class="fld"><label for="lab_ddtype">Drawdown type</label><select id="lab_ddtype" data-k="ddtype">';
+  [["static","Static"],["eod","End-of-day trailing"],["intra","Intraday trailing (per trade)"]].forEach(function(o){ html += '<option value="' + o[0] + '"' + ((l.ddtype || "static") === o[0] ? " selected" : "") + '>' + o[1] + '</option>'; });
+  html += '</select></div>';
+  html += '<div class="fld"><label for="lab_cap">Trailing floor stops at start balance?</label><select id="lab_cap" data-k="cap"><option value="1"' + ((l.cap || "1") === "1" ? " selected" : "") + '>Yes</option><option value="0"' + (l.cap === "0" ? " selected" : "") + '>No</option></select></div>';
+  html += fld("dll","Firm daily loss limit ($, 0 = none)","1000") + fld("days","Days allowed","30");
+  html += fld("tpd","Trades per day","3") + fld("stopn","My stop after N losses a day (0 = none)","3");
+  html += fld("fee","Challenge fee ($, optional)","150");
+  html += '</div></section>';
+  html += '<section class="panel"><h2>2. Your trade setup</h2><div class="grid">' + fld("stop","Stop distance (points)","25") + fld("risk","Risk per trade ($)","100") + fld("cost","Cost per trade ($)","8") + '</div></section>';
+  html += '<section class="panel"><h2>3. Take-profit options</h2><p class="score">Win rate at each take-profit size, from your own journal or backtest. Trades behind it is optional but sets the uncertainty range.</p>';
+  for(var r = 0; r < 5; r++){
+    html += '<div class="rowg">' + fld("tp" + r, r === 0 ? "Take-profit (pts)" : "TP (pts)", r === 0 ? "25" : "") + fld("wr" + r, r === 0 ? "Win rate (%)" : "Win %", r === 0 ? "50" : "") + fld("n" + r, r === 0 ? "Trades behind it" : "Trades", r === 0 ? "100" : "") + '</div>';
+  }
+  html += '<div class="btns"><button class="btn" id="labrun" type="button">Run simulation</button><button class="btn ghost" id="labex" type="button">Fill example</button><button class="btn ghost" id="labfair" type="button">No-edge win rates</button><button class="btn ghost" id="labclr" type="button">Clear</button></div>';
+  html += '<p class="msg" id="labmsg" role="status"></p></section><div id="labout"></div>';
+  html += '<p class="disc">The example numbers are illustrative, not real results. Not modeled: consistency rules, minimum trading days, news restrictions, open profit inside a trade, streaks and changing markets. Not financial advice.</p>';
+  $("app").innerHTML = html;
+  var ins = $("app").querySelectorAll("[data-k]");
+  for(var i = 0; i < ins.length; i++){
+    var h = function(ev){ var e = ev.currentTarget; state.lab[e.getAttribute("data-k")] = String(e.value).slice(0,12); queueSave(); };
+    ins[i].addEventListener("input", h); ins[i].addEventListener("change", h);
+  }
+  $("labrun").addEventListener("click", runLab);
+  $("labclr").addEventListener("click", function(){ state.lab = {}; queueSave(); renderLab(); });
+  $("labex").addEventListener("click", function(){
+    state.lab = {tgt:"3000",dd:"2000",ddtype:"static",cap:"1",dll:"1000",days:"30",tpd:"3",stopn:"3",fee:"150",stop:"25",risk:"100",cost:"8",tp0:"25",wr0:"52",n0:"100",tp1:"50",wr1:"40",n1:"100",tp2:"100",wr2:"24",n2:"100"};
+    queueSave(); renderLab();
+  });
+  $("labfair").addEventListener("click", function(){
+    var S = labNum("stop", 0);
+    if(S <= 0){ $("labmsg").textContent = "Enter a stop distance first."; return; }
+    for(var r = 0; r < 5; r++){ var T = labNum("tp" + r, 0); if(T > 0){ state.lab["wr" + r] = String(Math.round(S / (S + T) * 1000) / 10); } }
+    queueSave(); renderLab();
+  });
+}
+function runLab(){
+  var msg = $("labmsg"), out = $("labout");
+  var P = { tgt: labNum("tgt",0), dd: labNum("dd",0), ddtype: state.lab.ddtype || "static", cap: (state.lab.cap || "1") === "1",
+    dll: labNum("dll",0), days: Math.max(1, Math.floor(labNum("days",30))), tpd: Math.max(1, Math.floor(labNum("tpd",3))), stopn: Math.max(0, Math.floor(labNum("stopn",0))),
+    stop: labNum("stop",0), risk: labNum("risk",0), cost: Math.max(0, labNum("cost",0)), fee: labNum("fee",0) };
+  if(!(P.tgt > 0 && P.dd > 0 && P.stop > 0 && P.risk > 0)){ msg.textContent = "Fill in the profit target, max drawdown, stop distance and risk per trade."; out.innerHTML = ""; return; }
+  var rows = [];
+  for(var r = 0; r < 5; r++){
+    var T = labNum("tp" + r, 0), w = labNum("wr" + r, -1) / 100;
+    if(T > 0 && w > 0 && w < 1){ rows.push({ T: T, w: w, n: labNum("n" + r, 0) }); }
+  }
+  if(!rows.length){ msg.textContent = "Add at least one row with a take-profit and a win rate between 1 and 99."; out.innerHTML = ""; return; }
+  msg.textContent = "";
+  var N = 4000, res = [];
+  rows.forEach(function(row){
+    var d = row.n > 0 ? 1.96 * Math.sqrt(row.w * (1 - row.w) / row.n) : 0.05;
+    var lo = Math.max(0.01, row.w - d), hi = Math.min(0.99, row.w + d);
+    var c = P.cost / P.risk, rr = row.T / P.stop;
+    res.push({ T: row.T, w: row.w, lo: lo, hi: hi, n: row.n, mid: simRow(P, row.T, row.w, N), a: simRow(P, row.T, lo, N), b: simRow(P, row.T, hi, N),
+      ev: row.w * rr - (1 - row.w) - c, be: (1 + c) / (rr + 1) });
+  });
+  var best = 0;
+  for(var i = 1; i < res.length; i++){ if(res[i].mid.pass > res[best].mid.pass) best = i; }
+  var overlap = [];
+  for(var j = 0; j < res.length; j++){ if(j !== best && res[j].b.pass >= res[best].a.pass) overlap.push(res[j].T); }
+  var html = '<h2 class="block-title">Results</h2>';
+  html += '<div class="callout' + (overlap.length ? ' risk' : '') + '">';
+  if(res.length === 1){ html += 'Only one take-profit entered. Add more rows to compare.'; }
+  else if(overlap.length){ html += '<strong>No clear winner.</strong> The best middle estimate is ' + res[best].T + ' pts, but the pass range overlaps with ' + overlap.join(', ') + ' pts. Treat these as similar and decide on other grounds, or get more trades behind your win rates.'; }
+  else { html += '<strong>' + res[best].T + ' pts leads</strong> and its pass range stays above the others under these inputs. Check that your win rates are backed by enough trades before you rely on it.'; }
+  html += '</div>';
+  res.forEach(function(x, idx){
+    html += '<div class="rcard' + (idx === best && res.length > 1 ? ' good' : '') + '"><b>Take-profit ' + x.T + ' pts</b> <span class="score">win rate ' + (x.w * 100).toFixed(1) + '%</span>';
+    html += '<div class="big">' + pct(x.mid.pass) + ' pass</div><div class="score">Range ' + pct(x.a.pass) + ' to ' + pct(x.b.pass) + ' if win rate is ' + (x.lo * 100).toFixed(0) + '% to ' + (x.hi * 100).toFixed(0) + '%</div><ul>';
+    html += '<li>Breach (drawdown or daily limit): ' + pct(x.mid.breach) + '</li><li>Ran out of days: ' + pct(x.mid.out) + '</li>';
+    html += '<li>Expectancy after costs: ' + (x.ev >= 0 ? '+' : '') + x.ev.toFixed(2) + 'R per trade. Break-even win rate: ' + (x.be * 100).toFixed(0) + '%</li>';
+    html += '<li>Typical trades to pass: ' + (x.mid.med === null ? 'n/a' : x.mid.med) + '</li>';
+    if(P.fee > 0){ html += '<li>Fee per funded account: ' + (x.mid.pass >= 0.01 ? '$' + Math.round(P.fee / x.mid.pass).toLocaleString("en-US") : 'over $' + Math.round(P.fee / 0.01).toLocaleString("en-US") + ' (pass chance under 1%)') + '</li>'; }
+    html += '</ul></div>';
+  });
+  html += '<p class="disc">Same random numbers every run, so results do not change unless inputs do. Ranges come from the trade counts you entered, or plus or minus 5 points if blank.</p>';
+  out.innerHTML = html;
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+var cardQueue = [], cardShown = false;
+function buildQueue(){ cardQueue = []; for(var i=0;i<CARDS.length;i++){ if(!state.cards[i]) cardQueue.push(i); } cardShown = false; }
+function renderReview(){
+  var wd = 0, k;
+  for(k=0;k<WEEK.length;k++){ if(state.week[k]) wd++; }
+  var html = '<h1 class="page-h">Review</h1><p class="lead">A weekly checklist and a flashcard deck for spaced practice.</p>';
+  html += '<h2 class="block-title">Weekly review (30 minutes)</h2><p class="block-sub">' + wd + ' of ' + WEEK.length + ' done this week</p>';
+  for(k=0;k<WEEK.length;k++){
+    html += '<button class="gate' + (state.week[k] ? ' on' : '') + '" type="button" data-w="' + k + '" aria-pressed="' + (state.week[k] ? 'true' : 'false') + '"><span class="box">' + (state.week[k] ? '&#10003;' : '') + '</span><span>' + esc(WEEK[k]) + '</span></button>';
+  }
+  html += '<button class="btn ghost" id="wreset" type="button">Start a new week</button>';
+  html += '<h2 class="block-title">Flashcards</h2><div id="cards"></div>';
+  $("app").innerHTML = html;
+  var ws = $("app").querySelectorAll("[data-w]");
+  for(var j=0;j<ws.length;j++){
+    ws[j].addEventListener("click", function(ev){
+      var idx = parseInt(ev.currentTarget.getAttribute("data-w"),10);
+      if(state.week[idx]) delete state.week[idx]; else state.week[idx] = true;
+      queueSave(); renderReview();
+    });
+  }
+  $("wreset").addEventListener("click", function(){ state.week = {}; queueSave(); renderReview(); });
+  buildQueue(); drawCard();
+}
+function drawCard(){
+  var el = $("cards"); if(!el) return;
+  var known = 0; for(var k=0;k<CARDS.length;k++){ if(state.cards[k]) known++; }
+  var h = '<p class="score">' + known + ' of ' + CARDS.length + ' known</p>';
+  if(!cardQueue.length){
+    h += '<div class="panel"><h2>Deck complete</h2><p>Every card is marked known. Reset to run it again.</p></div>';
+  }else{
+    var c = CARDS[cardQueue[0]];
+    h += '<div class="panel"><p class="score">Question</p><p style="font-weight:500;margin:0 0 12px">' + esc(c[0]) + '</p>';
+    if(cardShown){ h += '<div class="callout">' + esc(c[1]) + '</div><div class="nav"><button class="btn ghost" id="again" type="button">Again</button><button class="btn" id="got" type="button">Got it</button></div>'; }
+    else { h += '<button class="btn" id="show" type="button" style="width:100%">Show answer</button>'; }
+    h += '</div>';
+  }
+  h += '<button class="btn ghost" id="creset" type="button">Reset deck</button>';
+  el.innerHTML = h;
+  var sh = $("show"); if(sh) sh.addEventListener("click", function(){ cardShown = true; drawCard(); });
+  var ag = $("again"); if(ag) ag.addEventListener("click", function(){ cardQueue.push(cardQueue.shift()); cardShown = false; drawCard(); });
+  var gt = $("got"); if(gt) gt.addEventListener("click", function(){ state.cards[cardQueue.shift()] = true; cardShown = false; queueSave(); drawCard(); });
+  $("creset").addEventListener("click", function(){ state.cards = {}; queueSave(); buildQueue(); drawCard(); });
+}
+
+function renderGates(){
+  var done = 0, k;
+  for(k=0;k<GATES.length;k++){ if(state.gates[k]) done++; }
+  var html = '<h1 class="page-h">Mastery gates</h1><p class="lead">' + done + ' of ' + GATES.length + ' passed. Tick a gate only when you can show the evidence. Do not buy a challenge before the Stage 1 to 3 gates are done.</p>';
+  var cur = 0;
+  for(var gi=0;gi<GORDER.length;gi++){
+    k = GORDER[gi]; var g = GATES[k];
+    if(g.s !== cur){ cur = g.s; html += '<h2 class="block-title">' + esc(STAGES[cur-1].t) + '</h2>'; }
+    html += '<button class="gate' + (state.gates[k] ? ' on' : '') + '" type="button" data-g="' + k + '" aria-pressed="' + (state.gates[k] ? 'true' : 'false') + '"><span class="box">' + (state.gates[k] ? '&#10003;' : '') + '</span><span><b>' + esc(g.t) + '</b><small>' + esc(g.d) + '</small></span></button>';
+  }
+  html += '<p class="disc">Passing every gate shows you followed a plan and tested it. It does not guarantee a funded account or income.</p>';
+  $("app").innerHTML = html;
+  var bs = $("app").querySelectorAll(".gate");
+  for(var j=0;j<bs.length;j++){
+    bs[j].addEventListener("click", function(ev){
+      var idx = parseInt(ev.currentTarget.getAttribute("data-g"),10);
+      if(state.gates[idx]) delete state.gates[idx]; else state.gates[idx] = true;
+      queueSave(); renderGates();
+    });
+  }
+}
+function renderResources(){
+  var html = '<h1 class="page-h">Resources</h1><p class="lead">Free places to learn, practice and check facts. I confirmed these through search on Dec 16, 2026, except the Federal Reserve, IRS and TradingView links, which are well-known pages I did not open. Sites change, so tell me if a link fails.</p>';
+  for(var g=0;g<RES.length;g++){ html += '<h2 class="block-title">' + esc(RES[g].g) + '</h2>' + linksHtml(RES[g].i); }
+  html += '<h2 class="block-title">Books</h2><p>' + esc(BOOKS) + '</p>';
+  html += '<p class="disc">Links leave this page. None of these are endorsements of any prop firm.</p>';
+  $("app").innerHTML = html;
+}
+function renderGlossary(){
+  var html = '<h1 class="page-h">Glossary</h1><p class="lead">Plain-English terms used in the lessons.</p><input class="search" id="gq" type="search" placeholder="Search terms" aria-label="Search terms"><div id="gl"></div>';
+  $("app").innerHTML = html;
+  function draw(q){
+    q = (q||"").toLowerCase(); var out = "";
+    for(var i=0;i<GLOSS.length;i++){
+      var t = GLOSS[i];
+      if(q && (t[0] + " " + t[1]).toLowerCase().indexOf(q) < 0) continue;
+      out += '<div class="term"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div>';
+    }
+    $("gl").innerHTML = out || '<p class="lead">No match.</p>';
+  }
+  draw("");
+  $("gq").addEventListener("input", function(e){ draw(e.target.value); });
+}
+
+function render(){
+  updateHeader();
+  var r = route();
+  var tabs = document.querySelectorAll(".tab");
+  for(var i=0;i<tabs.length;i++){
+    var tg = tabs[i].getAttribute("data-go");
+    var cur = (r.v === "home" || r.v === "lesson") ? "" : r.v;
+    if(tg === cur) tabs[i].setAttribute("aria-current","page"); else tabs[i].removeAttribute("aria-current");
+  }
+  if(r.v === "lesson") renderLesson(r.n);
+  else if(r.v === "gates") renderGates();
+  else if(r.v === "review"){ renderReview(); window.scrollTo(0,0); }
+  else if(r.v === "lab"){ renderLab(); window.scrollTo(0,0); }
+  else if(r.v === "resources"){ renderResources(); window.scrollTo(0,0); }
+  else if(r.v === "glossary"){ renderGlossary(); window.scrollTo(0,0); }
+  else renderHome();
+}
+
+$("home-btn").addEventListener("click", function(){ go(""); });
+var tb = document.querySelectorAll(".tab");
+for(var ti=0;ti<tb.length;ti++){ tb[ti].addEventListener("click", function(e){ go(e.currentTarget.getAttribute("data-go")); }); }
+window.addEventListener("hashchange", render);
+
+(function boot(){
+  var local = loadLocal();
+  if(local) state = local;
+  render();
+  var hot = window.claude && window.claude.hot;
+  if(hot && hot.ready){ hot.ready(function(d){ if(d && d.state){ state = merge(state, d.state); render(); } }); }
+  if(hot && hot.snapshot){ hot.snapshot(function(){ return { state: state }; }); }
+  if(window.claude && window.claude.use){
+    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function(r){
+      var d = r[0], u = r[1];
+      if(!d || !u) return null;
+      return u.id().then(function(id){ if(!id) return null; db = d; docRef = d.doc("data/users/" + id + "/progress"); return docRef.get(); });
+    }).then(function(snap){
+      if(!snap || !docRef) return;
+      if(snap.exists){
+        state = merge(state, snap.data()); saveLocal(); dbReady = true;
+        var ae = document.activeElement;
+        if(!(ae && (ae.tagName === "TEXTAREA" || ae.tagName === "INPUT"))) render();
+        queueSave();
+      } else if(!(snap.metadata && snap.metadata.fromCache)){
+        dbReady = true; queueSave();
+      }
+    }).catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
