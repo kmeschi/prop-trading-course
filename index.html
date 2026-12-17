@@ -702,6 +702,25 @@ var L = [
   ],
   task:"Take your journal. Count your trades and compute your win rate. Then compute the standard error and the 95 percent range. Does the range sit clearly above your break-even win rate? Write down how many more trades you need before it would.",
   links:[]
+},
+{ s:2, t:"One instrument, one time frame, one setup", min:12,
+  goal:"Narrow your trading to one market, one chart time frame and one setup until you have enough trades to judge it, and know when to retire it.",
+  secs:[
+   {h:"The idea", p:["Early on, trade one instrument (for example one futures contract), on one chart time frame (for example the 5-minute chart), using one setup you can write on a single page. Nothing else until you have 100 or more journaled trades on it.","This is common advice among traders, and it is good advice for a beginner. It is not proof of what every successful trader does. We mostly hear from the people it worked for."]},
+   {h:"Why it helps", ul:["**It reaches a usable sample sooner.** 100 trades on one setup tells you something. 100 trades spread over five markets and three setups gives you about seven per combination, which tells you nothing.","**It keeps the test clean.** The Lab and your break-even math need one win rate for one set of rules.","**It cuts mistakes.** You learn how one market behaves around its open, its quiet hours and its news times.","**Your journal becomes readable.** When results are bad you can find the cause."]},
+   {h:"Write the three choices down", ul:["**Instrument:** which one, and why (cost per trade, hours, volatility you can afford).","**Time frame:** which chart you decide on. Pick it before you trade and do not switch mid-trade.","**Setup:** the exact entry, stop, target and the conditions to skip. One page, specific enough that another trader could follow it."]},
+   {h:"The limits of the idea", ul:["**Setups can stop working.** Markets change. Published studies often show an edge shrinking over the years.","**Concentration is risk.** One market means one place where a bad run or a news gap can hit your daily loss limit or drawdown.","**Some traders diversify on purpose,** because one market's good results can be luck. Both approaches can work. For learning, narrow is easier to measure."]},
+   {h:"Write a retirement rule before you start", p:["A setup needs an exit plan too. An example: after every 50 trades, check your average result per trade after costs. If it is below break-even, stop trading real money on that setup and review it in the simulator.","Decide the rule now, while you are calm. Changing the rule after a bad stretch is how people fool themselves."]},
+   {h:"Widening later", p:["Once you have a good sample on one setup, add one new thing at a time: a second instrument, or a second setup, not both. Treat it as a new test with its own 100 trades. Keep the original running so you can compare."]}
+  ],
+  quiz:[
+   {q:"Why is one setup better than five when you are learning?", o:["Five is too many to read","You reach a usable sample of trades per setup sooner","One always wins","Firms require it"], a:1, why:"A sample of 100 trades on each setup takes much longer when you split your trading."},
+   {q:"Which is a real downside of trading only one market?", o:["Fewer trades","Concentrated risk, so one bad run or gap can hit your limits","You learn less","Higher costs"], a:1, why:"All your risk sits in one place."},
+   {q:"When should you set your rule for retiring a setup?", o:["After a losing streak","Before you start, while calm","Never","After your first payout"], a:1, why:"A rule made after a bad stretch can be bent to fit your feelings."},
+   {q:"Is it proven that all top traders use one instrument and one setup?", o:["Yes","No, it is common advice but we mostly hear from those it worked for","Yes, in every study","Only in futures"], a:1, why:"Survivorship bias means the evidence is one-sided, and some successful traders diversify."}
+  ],
+  task:"Fill in the three choices on one page: instrument, time frame, setup. Add your retirement rule and your risk per trade in dollars. Freeze it for your next 100 simulator trades. Do not change it until you reach 100.",
+  links:[]
 }
 ];
 
@@ -724,7 +743,8 @@ var GATES = [
  {s:5, t:"200 trades with positive expectancy", d:"After costs, one frozen rule set."},
  {s:2, t:"Edge hypothesis written", d:"Why it should work, who is on the other side, cost per trade in R."},
  {s:3, t:"30 trades with a pre-trade bias card", d:"Bias, invalidation, confidence logged before entry."},
- {s:5, t:"Ran the Lab on my account rules", d:"Used my own win rates and checked the range."}
+ {s:5, t:"Ran the Lab on my account rules", d:"Used my own win rates and checked the range."},
+ {s:2, t:"One instrument, one time frame, one setup frozen", d:"Written on one page with a retirement rule, held for 100 trades."}
 ];
 
 var GLOSS = [
