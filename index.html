@@ -649,7 +649,7 @@ var L = [
   goal:"Use the Lab tab to compare take-profit sizes for a specific account's rules, and read the result honestly.",
   secs:[
    {h:"What the Lab does", p:["The Lab runs a **Monte Carlo simulation**. It replays your account's rules thousands of times. Each trade wins or loses at random, using the win rate you give it. Then it counts how often you pass, how often you breach, and how often you run out of days.","It is a model of your assumptions. It is not a forecast of your future."]},
-   {h:"What to feed it", ul:["The firm's target, max drawdown, drawdown type and daily loss limit, from your Firm Check tab.","Your stop size, dollar risk per trade and cost per trade.","Your **win rate at each take-profit size**, from your own journal or backtest, plus how many trades sit behind each number.","How many trades you take per day and how many days the challenge allows."]},
+   {h:"What to feed it", ul:["The firm's target, max drawdown, drawdown type and daily loss limit, from your Firm Check tab.","Your stop size, dollar risk per trade and cost per trade.","Your **win rate at each take-profit size**, from your own journal or backtest, plus how many trades sit behind each number.","How many trades you take per day and how many days the challenge allows.","Optional: the fee, your average payout when you are paid, and the chance a passed account pays out. The Lab then shows the expected result per account and how many passed accounts must pay out for you to break even. Use your own payout history, not a hope."]},
    {h:"Why the best target changes by account", ul:["**Wider targets** need fewer winning trades, so they pay fewer costs and fit a time limit better. They also win less often.","**Trailing drawdown** punishes giving back open profit, so it usually favors targets you actually reach.","**A daily loss limit or your own stop rule** changes how many tries you get.","**A time limit** can make a slow, small-target plan fail by running out of days."], ex:"My test (illustrative): 25-pt stop, $100 risk, $3,000 target, $2,000 drawdown,\n2-pt costs, no edge, 300-trade cap\nTake-profit 25: 0.4% pass   50: 5%   100: 16% (static drawdown)\nWith a small real edge: 25: 2%   50: 17%   100: 39%"},
    {h:"How to read the result", ul:["Look at the **range**, not the middle number. The Lab reruns each row with your win rate a little lower and a little higher, based on how many trades you logged.","If two take-profits have overlapping ranges, you cannot tell them apart. Do not pick on this alone.","Prefer a **zone** that works across the range, not one exact winner.","If a target only wins under a win rate you cannot back with data, the result is wishful.","About 100 or more trades per take-profit size are needed before a win rate means much."], call:"Choosing a target because it won on the same data you tuned on is overfitting. Pick the rule, then forward test it.", risk:true},
    {h:"Matching targets to accounts", p:["This is the idea from the video: each firm account has different rules, so its best target can differ. Run the Lab once per account with that account's rules. Change one input at a time. Write each result in a table: account, rules, take-profit zone, range."]},
@@ -912,7 +912,7 @@ var CARDS = [
  ["Rule for AI doing math?","Ask it to use code, show inputs and formula, and spot-check one number yourself."]
 ];
 
-var LABKEYS = ["tgt","dd","ddtype","cap","dll","stopn","tpd","days","stop","risk","cost","fee"];
+var LABKEYS = ["tgt","dd","ddtype","cap","dll","stopn","tpd","days","stop","risk","cost","fee","pay","pchance"];
 for(var lr=0;lr<5;lr++){ LABKEYS.push("tp"+lr,"wr"+lr,"n"+lr); }
 
 var KEY = "prop-course-v2";
@@ -1148,7 +1148,8 @@ function renderLab(){
   html += fld("dll","Firm daily loss limit ($, 0 = none)","1000") + fld("days","Days allowed","30");
   html += fld("tpd","Trades per day","3") + fld("stopn","My stop after N losses a day (0 = none)","3");
   html += fld("fee","Challenge fee ($, optional)","150");
-  html += '</div></section>';
+  html += fld("pay","Average payout when paid ($, optional)","1500") + fld("pchance","Chance a passed account pays out (%)","40");
+  html += '</div><p class="score">The last two boxes turn the fee into an expected result per account. Use your own payout history, or leave them blank. Resets, data fees and monthly fees are not included, so add them to the fee.</p></section>';
   html += '<section class="panel"><h2>2. Your trade setup</h2><div class="grid">' + fld("stop","Stop distance (points)","25") + fld("risk","Risk per trade ($)","100") + fld("cost","Cost per trade ($)","8") + '</div></section>';
   html += '<section class="panel"><h2>3. Take-profit options</h2><p class="score">Win rate at each take-profit size, from your own journal or backtest. Trades behind it is optional but sets the uncertainty range.</p>';
   for(var r = 0; r < 5; r++){
@@ -1166,7 +1167,7 @@ function renderLab(){
   $("labrun").addEventListener("click", runLab);
   $("labclr").addEventListener("click", function(){ state.lab = {}; queueSave(); renderLab(); });
   $("labex").addEventListener("click", function(){
-    state.lab = {tgt:"3000",dd:"2000",ddtype:"static",cap:"1",dll:"1000",days:"30",tpd:"3",stopn:"3",fee:"150",stop:"25",risk:"100",cost:"8",tp0:"25",wr0:"52",n0:"100",tp1:"50",wr1:"40",n1:"100",tp2:"100",wr2:"24",n2:"100"};
+    state.lab = {tgt:"3000",dd:"2000",ddtype:"static",cap:"1",dll:"1000",days:"30",tpd:"3",stopn:"3",fee:"150",pay:"1500",pchance:"40",stop:"25",risk:"100",cost:"8",tp0:"25",wr0:"52",n0:"100",tp1:"50",wr1:"40",n1:"100",tp2:"100",wr2:"24",n2:"100"};
     queueSave(); renderLab();
   });
   $("labfair").addEventListener("click", function(){
@@ -1180,7 +1181,7 @@ function runLab(){
   var msg = $("labmsg"), out = $("labout");
   var P = { tgt: labNum("tgt",0), dd: labNum("dd",0), ddtype: state.lab.ddtype || "static", cap: (state.lab.cap || "1") === "1",
     dll: labNum("dll",0), days: Math.max(1, Math.floor(labNum("days",30))), tpd: Math.max(1, Math.floor(labNum("tpd",3))), stopn: Math.max(0, Math.floor(labNum("stopn",0))),
-    stop: labNum("stop",0), risk: labNum("risk",0), cost: Math.max(0, labNum("cost",0)), fee: labNum("fee",0) };
+    stop: labNum("stop",0), risk: labNum("risk",0), cost: Math.max(0, labNum("cost",0)), fee: labNum("fee",0), pay: Math.max(0, labNum("pay",0)), pch: Math.min(1, Math.max(0, labNum("pchance",100) / 100)) };
   if(!(P.tgt > 0 && P.dd > 0 && P.stop > 0 && P.risk > 0)){ msg.textContent = "Fill in the profit target, max drawdown, stop distance and risk per trade."; out.innerHTML = ""; return; }
   var rows = [];
   for(var r = 0; r < 5; r++){
@@ -1214,8 +1215,15 @@ function runLab(){
     html += '<li>Expectancy after costs: ' + (x.ev >= 0 ? '+' : '') + x.ev.toFixed(2) + 'R per trade. Break-even win rate: ' + (x.be * 100).toFixed(0) + '%</li>';
     html += '<li>Typical trades to pass: ' + (x.mid.med === null ? 'n/a' : x.mid.med) + '</li>';
     if(P.fee > 0){ html += '<li>Fee per funded account: ' + (x.mid.pass >= 0.01 ? '$' + Math.round(P.fee / x.mid.pass).toLocaleString("en-US") : 'over $' + Math.round(P.fee / 0.01).toLocaleString("en-US") + ' (pass chance under 1%)') + '</li>'; }
+    if(P.fee > 0 && P.pay > 0){
+      var ev1 = function(ps){ return ps * P.pch * P.pay - P.fee; };
+      var fm = function(v){ return (v < 0 ? '-$' : '+$') + Math.abs(Math.round(v)).toLocaleString("en-US"); };
+      var need = P.fee / (Math.max(x.mid.pass, 0.0001) * P.pay);
+      html += '<li><strong>Expected result per account: ' + fm(ev1(x.mid.pass)) + '</strong> (range ' + fm(ev1(x.a.pass)) + ' to ' + fm(ev1(x.b.pass)) + '). Break-even needs ' + (need > 1 ? 'more than 100% of passed accounts to pay out, so it loses at these inputs' : (need * 100).toFixed(0) + '% of passed accounts to pay out') + '.</li>';
+    }
     html += '</ul></div>';
   });
+  if(P.fee > 0 && P.pay > 0){ html += '<p class="disc">Expected result = pass chance x payout chance x average payout, minus the fee. It treats each account as a priced bet. It assumes your win rates hold after you are funded, and it ignores resets and firms that change rules or refuse payouts.</p>'; }
   html += '<p class="disc">Same random numbers every run, so results do not change unless inputs do. Ranges come from the trade counts you entered, or plus or minus 5 points if blank.</p>';
   out.innerHTML = html;
   out.scrollIntoView({ behavior: "smooth", block: "start" });
