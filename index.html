@@ -780,6 +780,25 @@ var L = [
   ],
   task:"Take one trading idea you have heard. List every soft word in it. Replace each with a number or a clear rule. Write the entry, stop, target and cost per trade on one page. Which words could you not replace?",
   links:[]
+},
+{ s:2, t:"Candlestick patterns: a vocabulary, not a signal", min:15,
+  goal:"Read candlestick patterns as descriptions of what price just did, know what the research says, and test one honestly before you trust it.",
+  secs:[
+   {h:"What a candle tells you", p:["A candle shows the open, high, low and close for one period. The body is the distance between open and close. The wicks (shadows) show how far price went beyond that. Patterns are names for common shapes of one, two or three candles."]},
+   {h:"Common patterns, in plain words", ul:["**Hammer:** small body near the top, a long lower wick, after a decline. Sellers pushed down and buyers pushed back. (Its mirror after a rise is a shooting star.)","**Doji:** open and close nearly equal. Neither side won that period.","**Engulfing:** one candle's body covers the whole body of the one before it, in the opposite direction.","**Marubozu:** a full body with little or no wick. One side controlled the period.","**Tweezer top:** two candles after a rise with nearly equal highs. Price failed at the same level twice.","**Three white soldiers:** three bullish candles in a row, each closing higher.","**Morning star:** a long bearish candle, a small one, then a strong bullish candle. Selling fades and buying takes over.","**Three inside down:** a bullish candle, a smaller bearish one inside its body, then another bearish candle that closes lower. Definitions vary a little by source."]},
+   {h:"The trap: names are not edges", p:["Posts and videos often say a pattern is a high-probability reversal or continuation, with no numbers behind it. Studies of candlestick patterns have mixed results. Some find little predictive power on certain markets or time frames, some find a few patterns do something in specific markets, and many find the effect small. I have not re-checked every paper, so treat this as a reason to test, not as a verdict.","Even a small effect can disappear once you pay costs. A pattern on its own tells you very little. Where it forms matters more: the trend, a level, the time of day."]},
+   {h:"Soft words to watch for", ul:["**At support:** which level? How close counts as at?","**Long wick:** how long, as a multiple of the body?","**Strong candle:** how big compared with recent candles?","**In a downtrend:** defined how?"]},
+   {h:"How to test a pattern", ul:["Write the rule in numbers: body size, wick size, the trend before it, the level it forms at.","Write the entry, stop, target and your real cost per trade.","Log every time the pattern appears in the simulator or on past charts, including the ones you skip.","Compare with a control: the same conditions with no pattern. If the pattern trades no better than the control, the pattern adds nothing.","Look for 100 or more trades before judging. Check the result after costs and as a range, not one number."]},
+   {h:"Using the vocabulary well", p:["Patterns are a handy way to describe what just happened: sellers pushed, buyers rejected it. Use that to notice context and plan. Do not treat any name as a reason to enter on its own."]}
+  ],
+  quiz:[
+   {q:"What does a hammer show?", o:["Price fell, then buyers pushed back","A guaranteed reversal","Equal open and close","No trading happened"], a:0, why:"It describes a long lower wick: sellers pushed down and buyers pushed back. It does not guarantee anything."},
+   {q:"What is a good control when testing a pattern?", o:["No control is needed","The same conditions where the pattern does not appear","A different market","A bigger stop"], a:1, why:"A control shows whether the pattern adds anything beyond the context."},
+   {q:"Which phrase is too soft to test?", o:["Hammer forming at support","Lower wick at least twice the body, after 5 down candles","Entry on the next open","Stop 10 points below the low"], a:0, why:"At support does not say which level or how close."},
+   {q:"Studies of candlestick patterns generally found...", o:["Strong, reliable profits","Mixed and often small results, so test before trusting","They never work in any market","They always work on daily charts"], a:1, why:"Results vary by pattern, market and period, and costs can erase small effects."}
+  ],
+  task:"Pick one pattern. Write its rule in numbers, plus entry, stop, target and cost. Mark 30 examples on past charts and write each result in R. Then mark 30 control cases where the same conditions held but the pattern did not appear. Does the pattern beat the control?",
+  links:[]
 }
 ];
 
