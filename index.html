@@ -760,6 +760,26 @@ var L = [
   ],
   task:"Open the Lab. Enter your account's real rules and your real cost per trade. Find the risk per trade that keeps your worst day under the daily limit and your best day under half the target. Then compare the pass chance at that size and at double it.",
   links:[]
+},
+{ s:1, t:"Turning a trader's description into testable rules", min:15,
+  goal:"Take a loose trading idea you heard or read and turn it into rules another person could follow, so you can test it honestly.",
+  secs:[
+   {h:"Why this matters", p:["Traders often describe their method in words that feel clear but cannot be tested: obvious, sharp, relatively equal, any of them. If two people would mark different trades from the same chart, there is nothing to test yet. Your first job is to turn the idea into rules, or to find out that it cannot be."]},
+   {h:"A worked example", p:["Here is the kind of description you hear: price runs above a high, or above highs that are about equal, and gets rejected. Price then moves sharply toward a level on the other side. When it trades back into a gap between candles, enter, risk 5 points, and aim for that opposite level."]},
+   {h:"Find the soft words", ul:["**Run above a high:** how far above, in points or ticks? Which high?","**Relatively equal highs:** how close is equal? Within how many points?","**Rejected:** how many candles back below it, and does a candle have to close below?","**Opposing level:** which one exactly? Yesterday's low? The session low? The nearest swing low?","**Sharply:** how big a candle or how fast, written as a number?","**A gap between candles:** define it as three candles where candle 1 and candle 3 do not overlap, and say which candle sizes count.","**Any of them:** which one? The first? The largest?"]},
+   {h:"Write the rules as numbers", ul:["Chart, instrument and session window.","Setup: the exact conditions, each with a number.","Entry: the exact trigger, such as the first touch of the gap.","Stop: in points, and where it sits.","Target: a rule, not a hope.","Skip rules: news days, wide candles, late in the session.","Cost per trade, in R."]},
+   {h:"The cost check", p:["A 5-point stop is small. On a micro Nasdaq contract it is about $10 of risk, because a point is $2. If a round trip costs $2.50, that is 0.25R per trade before anything goes wrong. With a 3 to 1 target, the break-even win rate rises from 25 percent to about 31 percent from costs alone. Fast moves add slippage. Also check how big your candles normally are. If a normal candle is bigger than your stop, noise will hit it."]},
+   {h:"If you cannot write it down", p:["If you reach a word you cannot turn into a number, that part is a judgment call. That is not always bad. But it means you cannot backtest it, and your results will drift with your mood. Either find a number that comes close, or treat the idea as a guide and not as a strategy."]},
+   {h:"Then test it", ul:["Run the rules on the simulator for 100 trades. Log every signal, including the ones you skip.","Use your real cost per trade in the Lab.","Compare your win rate and average R with the break-even numbers.","Do not change a rule until you have at least 25 trades, and change one at a time."]}
+  ],
+  quiz:[
+   {q:"What makes a phrase like relatively equal highs untestable?", o:["It is too long","Two people could mark different trades from the same chart","It uses the word highs","It has no price"], a:1, why:"A rule must give the same answer to anyone."},
+   {q:"A 5-point stop on a micro Nasdaq contract, $2 per point, risks about...", o:["$2","$10","$50","$100"], a:1, why:"5 points x $2 = $10."},
+   {q:"With $2.50 round-trip cost and $10 risk, what is the cost in R?", o:["0.025R","0.25R","2.5R","0.5R"], a:1, why:"2.50 divided by 10 is 0.25."},
+   {q:"You cannot turn a word in the idea into a number. What should you do?", o:["Ignore it and trade","Find a number that comes close, or treat it as a guide and not a strategy","Add more indicators","Trade bigger"], a:1, why:"A part you cannot define cannot be tested."}
+  ],
+  task:"Take one trading idea you have heard. List every soft word in it. Replace each with a number or a clear rule. Write the entry, stop, target and cost per trade on one page. Which words could you not replace?",
+  links:[]
 }
 ];
 
