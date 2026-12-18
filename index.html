@@ -740,6 +740,26 @@ var L = [
   ],
   task:"Take one pitch you have seen. Write the account rules, the trade in dollars and the win rate it needs. Then run the Lab with a real fee and your own payout numbers. Does the result stay positive if the win rate is 10 points lower?",
   links:[]
+},
+{ s:2, t:"Sizing for the account's rules", min:15,
+  goal:"Pick a risk per trade that keeps the account's rules from ever deciding the outcome, and see what costs do to a small edge.",
+  secs:[
+   {h:"Size is the biggest lever", p:["On a challenge, how much you risk per trade usually matters more than which setup you trade. Take a $50,000 example: $3,000 target, $2,000 drawdown. A trader with a small edge can pass most of the time at a small size, and about half the time or worse at a large one. The trades are the same. Only the size changes."]},
+   {h:"Three quick checks", ul:["**Room.** Losses of room = drawdown divided by risk per trade. Risk $250 on a $2,000 drawdown and you have 8 losses of room. Risk $1,000 and you have 2. Aim for about 8 to 10.","**Worst day.** Trades per day times risk per trade must stay under the daily loss limit. 3 trades x $250 = $750, under a $1,000 limit. 3 trades x $500 = $1,500, over it.","**Best day.** If there is a consistency rule, trades per day times your win per trade must stay under half the target. 3 x $250 = $750 is fine against a $1,500 cap. 3 x $750 is not."]},
+   {h:"What the Lab shows for a small edge", p:["These are runs of the Lab tab for a 55 percent win rate at 1 to 1, up to 3 trades a day, with no costs. They are a model, not a promise:"], ul:["At $250 risk, static drawdown passes about 81 percent, end-of-day trailing about 64 percent, and intraday trailing about 61 percent. Same trader, same trades.","At $1,000 risk with end-of-day trailing, the same edge passes less than half the time, about 44 percent.","A hard daily limit of $1,000 with $500 risk cuts the pass rate to about 27 percent, because three losses in a day would break it.","With no edge at all (50 percent), the pass rate is still about 26 percent. Passing is not proof of skill."]},
+   {h:"Pick the account first", p:["If you can choose, prefer static drawdown, then end-of-day trailing, and avoid hard daily limits when you take several trades a day. At a small size the daily limit and the consistency rule mostly stop mattering. The drawdown type still does."]},
+   {h:"Trades per day and time", ul:["More trades a day mostly adds speed, not edge. Moving from 1 to 5 trades a day changes the pass rate only a few points, and it changes how close your worst and best days get to the rules.","Smaller size is safer but slower. At $250 risk, expect on the order of 20 or more trading days. Do not size up to go faster."]},
+   {h:"Costs can erase a small edge", p:["The runs above had no costs. Add real costs and the picture changes. In the same Lab setup at $250 risk with end-of-day trailing, a cost of $15 per trade dropped the pass rate from 64 percent to about 43 percent. A cost of $25 dropped it to about 28 percent. Always put your real cost per trade into the Lab."]},
+   {h:"What a model like this cannot tell you", ul:["Your real edge. A small edge needs hundreds of trades to confirm.","Streaks. Real losses cluster more than independent trades do.","Funded-account rules and payouts. Passing is not the same as being paid.","Rule changes. Firms change targets, limits and fees."]}
+  ],
+  quiz:[
+   {q:"Risk per trade is $250 and the drawdown is $2,000. How many losses of room do you have?", o:["4","8","10 percent","2"], a:1, why:"2,000 divided by 250 is 8."},
+   {q:"You take 3 trades a day and the daily loss limit is $1,000. Which risk per trade keeps the limit from binding?", o:["$500","$250","$400","$1,000"], a:1, why:"3 x $250 = $750 is under $1,000. The others are $1,200 or more."},
+   {q:"Which drawdown type is the most forgiving?", o:["Intraday trailing","End-of-day trailing","Static","They are the same"], a:2, why:"A static floor never moves up."},
+   {q:"What can happen if you add realistic costs to a small edge?", o:["Nothing","The pass chance can fall a lot","It always rises","The drawdown disappears"], a:1, why:"A small edge can be mostly or fully cancelled by costs."}
+  ],
+  task:"Open the Lab. Enter your account's real rules and your real cost per trade. Find the risk per trade that keeps your worst day under the daily limit and your best day under half the target. Then compare the pass chance at that size and at double it.",
+  links:[]
 }
 ];
 
