@@ -721,6 +721,25 @@ var L = [
   ],
   task:"Fill in the three choices on one page: instrument, time frame, setup. Add your retirement rule and your risk per trade in dollars. Freeze it for your next 100 simulator trades. Do not change it until you reach 100.",
   links:[]
+},
+{ s:4, t:"The prop firm math pitch: what holds and what breaks", min:15,
+  goal:"Check a claim like buy many accounts and you cannot lose, by running the real numbers and finding the hidden assumptions.",
+  secs:[
+   {h:"The pitch", p:["A popular pitch says: buy many cheap accounts, risk the whole drawdown on each trade, and with a high win rate you profit on the accounts even if the same trade would not work on a personal account. Some versions call it no downside risk. Treat that last phrase as a warning sign, then run the numbers."]},
+   {h:"An example, with made-up inputs", ul:["Account rules: profit target $3,000, max drawdown $2,000, no single day over half the target.","Each trade risks $2,000 to make $1,500, so reward is 0.75 per 1 risked.","To pass you need 2 winning trades in a row. A loss blows the account.","Once funded, 1 more win makes $1,500, and you withdraw half, $750.","Chance of getting paid = win rate cubed (win, win, win)."]},
+   {h:"What the numbers say", p:["The break-even win rate for this trade is 1 divided by 1.75, which is about 57 percent. Results per account, after a fee:"], ul:["70 percent win rate: +0.225R per trade. With a $30 fee, about +$227 per account. With a $150 fee, about +$107.","60 percent: +0.05R per trade. About +$132 at a $30 fee, about +$12 at $150.","50 percent: -0.125R per trade. About +$64 at $30, but about -$56 at $150.","40 percent: -0.30R per trade. About +$18 at $30, about -$102 at $150."]},
+   {h:"What is true", p:["A prop account is a priced bet. Your loss is capped at the fee, and the payout can be many times the fee. With a very low fee, even a trader with no edge can come out ahead on average. That is a feature of the pricing, not of skill, and firms know it."]},
+   {h:"What breaks", ul:["**No downside risk is false.** You always lose the fees, and a full-price fee can turn the result negative, as the table shows.","**Many accounts are not many tries.** If you put the same trade on 50 accounts, they all win or all lose together. At a 70 percent win rate there is a 51 percent chance that no account passes and you lose every fee at once. The expected counts only show up if trades are independent, which takes different trades on different accounts.","**Rules can block it.** Many firms ban copy trading across accounts, cap how many accounts you hold, or deny payouts for all-in styles. Read the firm's written rules before buying.","**The win rate is a guess.** A 70 percent figure from 40 trades has an honest range of about 57 to 85 percent, and the bottom is break-even. Livestream wins are chosen evidence.","**Watch who gains.** If the person pitching it earns a code or commission when you buy accounts, they gain whether or not you profit."]},
+   {h:"How to test a pitch like this", ul:["Write the rules and the trade in dollars.","Compute the chance of getting paid and the expected payout per account.","Subtract the full fee, resets and fees you will really pay.","Ask whether the accounts are independent or the same trade repeated.","Use the Lab's payout boxes with your own payout history.","Start with one account before you buy more."]}
+  ],
+  quiz:[
+   {q:"You place the same trade on 50 accounts. What does that do to the odds?", o:["Spreads the risk evenly","All the accounts win or lose together, so it behaves like one bet","Guarantees 70 percent pass","Lowers the fees"], a:1, why:"Identical trades are not independent, so the averages do not smooth out."},
+   {q:"What does a very low fee do to the math?", o:["Nothing","It can make a no-edge trader positive on average, because the loss is capped at the fee","It guarantees profit","It removes the drawdown"], a:1, why:"Capped loss plus a larger payout means a small chance of payout can cover the fee."},
+   {q:"The break-even win rate for a 0.75 reward to 1 risk trade is about...", o:["43 percent","57 percent","75 percent","50 percent"], a:1, why:"1 divided by 1.75 is about 57 percent."},
+   {q:"Why is no downside risk wrong here?", o:["Fees are always lost on accounts that fail, and full-price fees can make the total negative","Firms refund fees","Payouts are guaranteed","Drawdowns do not matter"], a:0, why:"Fees are the real cost, and the odds of reaching a payout can be below break-even."}
+  ],
+  task:"Take one pitch you have seen. Write the account rules, the trade in dollars and the win rate it needs. Then run the Lab with a real fee and your own payout numbers. Does the result stay positive if the win rate is 10 points lower?",
+  links:[]
 }
 ];
 
