@@ -857,6 +857,25 @@ var L = [
   ],
   task:"Take any strategy you have tested. Write down how many versions, settings, markets and time frames you tried before the one you like. Rerun it with double the cost per trade and on a different period. Does it still look good? Would you trust it, knowing the try count?",
   links:[]
+},
+{ s:4, t:"Tracking prop firm rule changes", min:14,
+  goal:"Keep a dated rules sheet for each firm, work out what fees and payout waiting days really cost, and notice when a rule change breaks your plan.",
+  secs:[
+   {h:"Why rules need dates", p:["Firms change purchase limits, payout requirements, fees and copy-trading rules, sometimes with only weeks of notice. A plan that works under last month's rules can fail under this month's. A rule with no date next to it is a guess."]},
+   {h:"Example changes from one December 2026 post", p:["An account that sells discount codes posted five rule changes in one week. I did not check them against the firms' own pages, so treat them as examples of the kind of change to watch for, not as facts. Always confirm on the firm's site."], ul:["**Purchase caps.** One firm was reported to limit monthly purchases of evaluations. That would cap a plan that relies on buying dozens of evaluations a month.","**Extra days before a payout.** One firm was reported to require four more profitable days to get a higher split. A higher split is worth less if it delays the first payout.","**Withdrawal fees.** One firm was reported to raise a percentage fee from 1.5 to 3 percent for some customers and to keep a flat $50 fee for others.","**Minimums.** One firm was reported to have a minimum withdrawal that differs from the minimum reward request. Being paid and getting the money out can be two separate steps.","**Copying trades.** One firm was reported to allow copying your own trades across accounts at different firms, with conditions. Many firms do not. Each firm's rule decides."]},
+   {h:"Fee math with examples", ul:["**Percentage fee:** an average payout of $2,670 at 1.5 percent costs about $40. At 3 percent it costs about $80.","**Flat fee:** $50 on a $2,670 payout is about 1.9 percent. $50 on a $100 payout is 50 percent. Flat fees hurt small payouts most.","**Split vs waiting days (made-up numbers):** on $2,000 of profit, an 80 percent split pays $1,600 and a 90 percent split pays $1,800. The extra $200 is only worth it if the added profitable days do not cost you more than that in risk, time, or a failed account.","**Minimums:** if the minimum withdrawal is above your balance, the money sits. Count it as not yet earned."]},
+   {h:"The rules sheet", p:["Make one row per firm and write the date you last checked each item:"], ul:["Price of the evaluation, and any activation fee or monthly fee.","Profit target, daily loss limit, drawdown type, consistency rule.","Cap on evaluations you can buy, and on funded accounts you can hold.","Payout: minimum request, minimum profitable days, split, how long it takes, and any withdrawal fee or minimum.","Copy trading: allowed, banned, or allowed only for your own accounts. Link to the exact rule page.","Date last checked, and where you checked."]},
+   {h:"When a rule changes", ul:["Re-run the numbers in the Challenge Lab with the new fee, payout and payout chance. Check the break-even payout rate.","Ask whether the change hits your plan: size, number of accounts, payout timing, or same-trade copying.","If the plan only works under the old rule, do not buy more under the new one.","Check again before each batch you buy, not once a year."]},
+   {h:"Where news about rule changes comes from", p:["Coupon and affiliate accounts often summarize rule changes, and they may earn money when you buy. Their summaries can still point you to real changes, but read the firm's own terms before you act. The firm's terms are what a payout dispute will be decided on."]}
+  ],
+  quiz:[
+   {q:"A flat $50 withdrawal fee takes what share of a $100 payout?", o:["5 percent","About 1.9 percent","50 percent","Nothing"], a:2, why:"50 divided by 100 is 50 percent. Flat fees hurt small payouts most."},
+   {q:"Why check a firm's rules before each batch?", o:["Rules never change","Rules change, sometimes on short notice, and your plan can depend on them","Fees fall over time","Firms must tell you personally"], a:1, why:"A plan that works under last month's rules can fail under this month's."},
+   {q:"A firm allows copying your own trades across its accounts. What does that tell you about other firms?", o:["They allow it too","Nothing, each firm's rule decides","They ban it all","They require it"], a:1, why:"Rules differ between firms, so read each one."},
+   {q:"Where should the final word on a rule come from?", o:["A coupon account's thread","The firm's own terms and rules page","A friend's memory","A video's description"], a:1, why:"The firm's terms are what a payout dispute is decided on."}
+  ],
+  task:"Pick two firms. Make a sheet with the items above for each, with the date you checked and the page you used. Then enter each firm's fee, payout and payout chance in the Lab and compare the break-even payout rates. Which firm needs the least from the payout side?",
+  links:[]
 }
 ];
 
@@ -880,7 +899,8 @@ var GATES = [
  {s:2, t:"Edge hypothesis written", d:"Why it should work, who is on the other side, cost per trade in R."},
  {s:3, t:"30 trades with a pre-trade bias card", d:"Bias, invalidation, confidence logged before entry."},
  {s:5, t:"Ran the Lab on my account rules", d:"Used my own win rates and checked the range."},
- {s:2, t:"One instrument, one time frame, one setup frozen", d:"Written on one page with a retirement rule, held for 100 trades."}
+ {s:2, t:"One instrument, one time frame, one setup frozen", d:"Written on one page with a retirement rule, held for 100 trades."},
+ {s:4, t:"Firm rules sheet with check dates", d:"Caps, payout days, fees and copy rules for each firm, dated."}
 ];
 
 var GLOSS = [
