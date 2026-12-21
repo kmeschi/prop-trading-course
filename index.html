@@ -1064,7 +1064,17 @@ var BOOKS = "Books I would look up at a library or store (titles from my general
 })();
 
 
-var ORDER = L.map(function(_,i){ return i; }).sort(function(a,b){ return (L[a].s - L[b].s) || (a - b); });
+var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35], 3:[34,12,13,14,23,15], 4:[16,17,29,33,38,39,37,36,18], 5:[19,20,24,21]};
+var CORE = {0:1,1:1,4:1,6:1,7:1,8:1,9:1,22:1,25:1,11:1,14:1,17:1,20:1};
+var ORDER = [];
+(function(){
+  var seen = {}, ok = true, st, j;
+  for(st = 1; st <= 5; st++){ for(j = 0; j < PLAN[st].length; j++){ var ix = PLAN[st][j]; if(ix < 0 || ix >= L.length || seen[ix]){ ok = false; } seen[ix] = 1; } }
+  for(j = 0; j < L.length; j++){ if(!seen[j]) ok = false; }
+  if(ok){ for(st = 1; st <= 5; st++){ PLAN[st].forEach(function(ix){ L[ix].s = st; ORDER.push(ix); }); } }
+  else { ORDER = L.map(function(_,i){ return i; }).sort(function(a,b){ return (L[a].s - L[b].s) || (a - b); }); CORE = {}; }
+})();
+function coreList(){ return ORDER.filter(function(i){ return CORE[i]; }); }
 var GORDER = GATES.map(function(_,i){ return i; }).sort(function(a,b){ return (GATES[a].s - GATES[b].s) || (a - b); });
 GLOSS.sort(function(a,b){ return a[0].localeCompare(b[0]); });
 var WEEK = [
@@ -1210,9 +1220,13 @@ function linksHtml(list){
 function renderHome(){
   var n = doneCount(), nx = nextIndex();
   var html = '<section class="hero"><h1>Prop trading mastery</h1>';
+  var cl = coreList(), cmin = 0, cdone = 0, cnext = null;
+  cl.forEach(function(i){ cmin += L[i].min; if(state.done[i]) cdone++; else if(cnext === null) cnext = i; });
   html += '<p>' + L.length + ' lessons in five stages, from the odds and the rules to a tested plan and a funded-phase playbook. Each lesson has a read, a quiz, a task and linked free resources. Work at your pace.</p>';
+  if(cl.length){ html += '<p><strong>New here? Do the Start here path first:</strong> ' + cl.length + ' lessons, about ' + (Math.round(cmin / 30) / 2) + ' hours. The other lessons are a reference shelf. Start here progress: ' + cdone + ' of ' + cl.length + '.</p>'; }
   if(nx === null){ html += '<p><strong>All lessons done.</strong> Check the Gates tab and your Scorecard before you spend real money.</p>'; }
   else { html += '<button class="btn" id="cont" type="button">' + esc(n === 0 ? "Start lesson 1" : "Continue: " + L[nx].t) + '</button>'; }
+  if(nx !== null && cnext !== null && cnext !== nx){ html += ' <button class="btn ghost" id="contcore" type="button">' + esc("Next on Start here: " + L[cnext].t) + '</button>'; }
   html += '</section>';
   var cur = 0;
   for(var oi=0;oi<ORDER.length;oi++){
@@ -1221,7 +1235,7 @@ function renderHome(){
     if(m.s !== cur){ cur = m.s; var st = STAGES[cur-1]; html += '<h2 class="block-title">' + esc(st.t) + '</h2><p class="block-sub">' + esc(st.s) + '</p>'; }
     html += '<button class="row' + (state.done[i] ? ' done' : '') + '" type="button" data-i="' + i + '">';
     html += '<span class="num">' + (state.done[i] ? '&#10003;' : (oi+1)) + '</span>';
-    html += '<span class="t"><b>' + esc(m.t) + '</b><span>' + m.min + ' min' + (state.done[i] ? ' &middot; done' : '') + '</span></span></button>';
+    html += '<span class="t"><b>' + esc(m.t) + '</b><span>' + m.min + ' min' + (CORE[i] ? ' &middot; Start here' : '') + (state.done[i] ? ' &middot; done' : '') + '</span></span></button>';
   }
   if(state.tracker){
     html += '<a class="res" style="margin-top:24px" href="' + esc(state.tracker) + '" target="_blank" rel="noopener"><b>Open my tracker</b><span>Plan, Firm Check, Journal, Sim Days and Scorecard</span></a><button class="back" id="trkchg" type="button">Change tracker link</button>';
@@ -1231,6 +1245,7 @@ function renderHome(){
   html += '<p class="disc">Education only. Not financial, legal or tax advice. Most people who buy prop firm challenges lose the fee. Your progress, quiz answers and notes are kept for you only: on this device, and across your devices when you are signed in.</p>';
   $("app").innerHTML = html;
   var c = $("cont"); if(c) c.addEventListener("click", function(){ go("lesson-" + nx); });
+  var cc = $("contcore"); if(cc) cc.addEventListener("click", function(){ go("lesson-" + cnext); });
   var tc = $("trkchg"); if(tc) tc.addEventListener("click", function(){ state.tracker = ""; queueSave(); renderHome(); });
   var ts = $("trksave"); if(ts) ts.addEventListener("click", function(){
     var v = String($("trkin").value || "").trim(), ok = false;
@@ -1246,7 +1261,7 @@ function renderLesson(i){
   var m = L[i];
   state.last = i; queueSave();
   var html = '<button class="back" id="back" type="button">&larr; All lessons</button><article class="lesson">';
-  html += '<h1>' + esc(m.t) + '</h1><div class="meta">LESSON ' + (ORDER.indexOf(i)+1) + ' OF ' + L.length + ' &middot; ' + m.min + ' MIN &middot; STAGE ' + m.s + '</div>';
+  html += '<h1>' + esc(m.t) + '</h1><div class="meta">LESSON ' + (ORDER.indexOf(i)+1) + ' OF ' + L.length + ' &middot; ' + m.min + ' MIN &middot; STAGE ' + m.s + (CORE[i] ? ' &middot; START HERE' : '') + '</div>';
   html += '<div class="goal"><strong>Goal:</strong> ' + esc(m.goal) + '</div>';
   for(var s=0;s<m.secs.length;s++){
     var sec = m.secs[s];
