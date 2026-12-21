@@ -876,6 +876,25 @@ var L = [
   ],
   task:"Pick two firms. Make a sheet with the items above for each, with the date you checked and the page you used. Then enter each firm's fee, payout and payout chance in the Lab and compare the break-even payout rates. Which firm needs the least from the payout side?",
   links:[]
+},
+{ s:4, t:"Ranking firms for your own numbers", min:15,
+  goal:"Understand what ROI means for a prop account, why a top three list depends on the trader, and compare firms in the Lab using your own numbers.",
+  secs:[
+   {h:"What ROI means here", p:["For an evaluation, ROI is what you expect back for each dollar of fees. Expected result per account is pass chance x payout chance x average payout, minus the fee. Divide that by the fee to get the result per dollar. Pass chance comes from your trading and the firm's rules. Payout chance and size come from the firm and your history."]},
+   {h:"Why a list of the best firms depends on the trader", ul:["A firm with a tight trailing drawdown may be fine for someone who risks small and trades once a day, and brutal for someone who swings for big days.","A daily loss limit hurts a trader with several trades a day more than one with a single trade.","A firm's payout rules matter only if you reach them. Pass chance comes first.","A list with no win rate, risk size, or style behind it ranks the firms for nobody in particular."]},
+   {h:"ROI per dollar vs dollars per account (made-up numbers)", p:["Say a $100 fee, 30 percent pass chance, 40 percent payout chance, and a $2,000 average payout. Expected result: 0.30 x 0.40 x 2,000 = $240, minus the $100 fee, is +$140, or +$1.40 per fee dollar. Now a cheaper small account: $60 fee, 40 percent pass, 40 percent payout chance, $1,000 payout. That is $160 minus $60, or +$100, which is +$1.67 per fee dollar. The small account looks better per dollar but pays less per account. If firms cap how many accounts you can hold, the dollars per account may matter more."]},
+   {h:"Using the Lab to compare firms", ul:["Fill in your trade setup (stop, risk, cost) and your first take-profit row with a win rate from your own journal.","In section 4, enter each firm's target, drawdown, drawdown type, daily loss limit, total fees, average payout and chance a passed account pays. Take the rules from the firm's own page and note the date.","Press Compare firms. The Lab shows expected result per account, the range, pass chance, fee per funded account, and the break-even payout rate.","If the ranges overlap, it says there is no clear winner. Decide on other grounds, such as payout rules, fee clarity and support.","Try a lower win rate and a higher cost per trade. A ranking that flips under a small change is not a strong ranking."]},
+   {h:"What the comparison leaves out", ul:["Consistency rules, minimum trading days and news restrictions are not modeled.","Activation fees, monthly fees and resets must be added to the fee box yourself.","Payout chance is a guess unless you have real payout history.","Firms change rules. Put a date on every number."]},
+   {h:"Reading posts that rank firms", p:["A post that lists a top three may be honest, may earn referral money, or both. A reply that says the ranking matches its own simulations tells you little unless the assumptions are shown. Use a ranking as a list of names to test with your own numbers, not as an answer."]}
+  ],
+  quiz:[
+   {q:"What is expected result per account?", o:["Pass chance x payout chance x average payout, minus the fee","The fee divided by the payout","The profit target minus the drawdown","The monthly price"], a:0, why:"It treats the account as a priced bet: chance of passing, chance of being paid, and size of the payout, less the fee."},
+   {q:"Why can a cheaper small account look better per dollar yet worse overall?", o:["It always pays more","It can return more per fee dollar but pay fewer dollars per account","Fees do not matter","Small accounts never pass"], a:1, why:"ROI per dollar hides how much each account pays. If accounts are capped, dollars per account matters too."},
+   {q:"Why does a top three list depend on the trader?", o:["Firms treat everyone the same","Pass chance depends on your risk, trades per day and the firm's drawdown and daily limit","Lists are always random","Only the fee matters"], a:1, why:"The same firm can be easy for one style and brutal for another."},
+   {q:"The Lab says no clear winner between two firms. What should you do?", o:["Pick the cheaper one blindly","Decide on other grounds, or get more trades behind your win rate","Ignore the Lab","Buy both without checking rules"], a:1, why:"Overlapping ranges mean the inputs cannot separate them."}
+  ],
+  task:"Pick up to three firms. Write each firm's rules and fees from its own page, with the date. Fill in your trade setup in the Lab, then use section 4 to compare them. Lower your win rate by 5 points and raise the cost per trade. Did the ranking change? Which firm would you test with ten tickets?",
+  links:[]
 }
 ];
 
@@ -1070,6 +1089,7 @@ var CARDS = [
 
 var LABKEYS = ["tgt","dd","ddtype","cap","dll","stopn","tpd","days","stop","risk","cost","fee","pay","pchance"];
 for(var lr=0;lr<5;lr++){ LABKEYS.push("tp"+lr,"wr"+lr,"n"+lr); }
+for(var fr=0;fr<3;fr++){ LABKEYS.push("f"+fr+"n","f"+fr+"t","f"+fr+"d","f"+fr+"y","f"+fr+"l","f"+fr+"f","f"+fr+"p","f"+fr+"c"); }
 
 var KEY = "prop-course-v2";
 var state = { done:{}, answers:{}, gates:{}, notes:{}, cards:{}, week:{}, lab:{}, tracker:'', last:null };
@@ -1313,6 +1333,15 @@ function renderLab(){
   }
   html += '<div class="btns"><button class="btn" id="labrun" type="button">Run simulation</button><button class="btn ghost" id="labex" type="button">Fill example</button><button class="btn ghost" id="labfair" type="button">No-edge win rates</button><button class="btn ghost" id="labclr" type="button">Clear</button></div>';
   html += '<p class="msg" id="labmsg" role="status"></p></section><div id="labout"></div>';
+  html += '<section class="panel"><h2>4. Compare firms (optional)</h2><p class="score">Uses your trade setup and your first take-profit row above. Enter each firm\'s own rules and numbers from its rules page. Leave a firm blank to skip it.</p>';
+  for(var fi = 0; fi < 3; fi++){
+    var fk = "f" + fi, fy = l[fk + "y"] || "static";
+    html += '<h3 class="block-sub">Firm ' + (fi + 1) + '</h3><div class="grid">' + fld(fk + "n","Name",["Firm A","Firm B","Firm C"][fi]) + fld(fk + "t","Profit target ($)","3000") + fld(fk + "d","Max drawdown ($)","2000");
+    html += '<div class="fld"><label for="lab_' + fk + 'y">Drawdown type</label><select id="lab_' + fk + 'y" data-k="' + fk + 'y">';
+    [["static","Static"],["eod","End-of-day trailing"],["intra","Intraday trailing"]].forEach(function(o){ html += '<option value="' + o[0] + '"' + (fy === o[0] ? " selected" : "") + '>' + o[1] + '</option>'; });
+    html += '</select></div>' + fld(fk + "l","Daily loss limit ($, 0 = none)","0") + fld(fk + "f","Total fees ($)","150") + fld(fk + "p","Average payout when paid ($)","1500") + fld(fk + "c","Chance a passed account pays (%)","40") + '</div>';
+  }
+  html += '<div class="btns"><button class="btn" id="firmrun" type="button">Compare firms</button></div><p class="msg" id="firmmsg" role="status"></p></section><div id="firmout"></div>';
   html += '<p class="disc">The example numbers are illustrative, not real results. Not modeled: consistency rules, minimum trading days, news restrictions, open profit inside a trade, streaks and changing markets. Not financial advice.</p>';
   $("app").innerHTML = html;
   var ins = $("app").querySelectorAll("[data-k]");
@@ -1321,9 +1350,10 @@ function renderLab(){
     ins[i].addEventListener("input", h); ins[i].addEventListener("change", h);
   }
   $("labrun").addEventListener("click", runLab);
+  $("firmrun").addEventListener("click", runFirms);
   $("labclr").addEventListener("click", function(){ state.lab = {}; queueSave(); renderLab(); });
   $("labex").addEventListener("click", function(){
-    state.lab = {tgt:"3000",dd:"2000",ddtype:"static",cap:"1",dll:"1000",days:"30",tpd:"3",stopn:"3",fee:"150",pay:"1500",pchance:"40",stop:"25",risk:"100",cost:"8",tp0:"25",wr0:"52",n0:"100",tp1:"50",wr1:"40",n1:"100",tp2:"100",wr2:"24",n2:"100"};
+    state.lab = {tgt:"3000",dd:"2000",ddtype:"static",cap:"1",dll:"1000",days:"30",tpd:"3",stopn:"3",fee:"150",pay:"1500",pchance:"40",stop:"25",risk:"250",cost:"8",tp0:"25",wr0:"55",n0:"100",tp1:"50",wr1:"40",n1:"100",tp2:"100",wr2:"24",n2:"100",f0n:"Firm A",f0t:"3000",f0d:"2000",f0y:"eod",f0l:"0",f0f:"150",f0p:"1500",f0c:"40",f1n:"Firm B",f1t:"3000",f1d:"1500",f1y:"static",f1l:"0",f1f:"80",f1p:"1000",f1c:"40",f2n:"Firm C",f2t:"4000",f2d:"2500",f2y:"intra",f2l:"1000",f2f:"200",f2p:"2000",f2c:"40"};
     queueSave(); renderLab();
   });
   $("labfair").addEventListener("click", function(){
@@ -1332,6 +1362,48 @@ function renderLab(){
     for(var r = 0; r < 5; r++){ var T = labNum("tp" + r, 0); if(T > 0){ state.lab["wr" + r] = String(Math.round(S / (S + T) * 1000) / 10); } }
     queueSave(); renderLab();
   });
+}
+function runFirms(){
+  var msg = $("firmmsg"), out = $("firmout");
+  var B = { cap: (state.lab.cap || "1") === "1", days: Math.max(1, Math.floor(labNum("days",30))), tpd: Math.max(1, Math.floor(labNum("tpd",3))), stopn: Math.max(0, Math.floor(labNum("stopn",0))),
+    stop: labNum("stop",0), risk: labNum("risk",0), cost: Math.max(0, labNum("cost",0)) };
+  var row = null;
+  for(var r = 0; r < 5 && !row; r++){
+    var T = labNum("tp" + r, 0), w = labNum("wr" + r, -1) / 100;
+    if(T > 0 && w > 0 && w < 1){ row = { T: T, w: w, n: labNum("n" + r, 0) }; }
+  }
+  if(!(B.stop > 0 && B.risk > 0) || !row){ msg.textContent = "Fill in the stop distance, risk per trade and at least one take-profit row with a win rate first."; out.innerHTML = ""; return; }
+  var d = row.n > 0 ? 1.96 * Math.sqrt(row.w * (1 - row.w) / row.n) : 0.05;
+  var lo = Math.max(0.01, row.w - d), hi = Math.min(0.99, row.w + d), N = 4000, list = [];
+  for(var i = 0; i < 3; i++){
+    var k = "f" + i, tg = labNum(k + "t", 0), dd = labNum(k + "d", 0), fee = labNum(k + "f", 0), pay = labNum(k + "p", 0);
+    if(!(tg > 0 && dd > 0 && fee > 0 && pay > 0)) continue;
+    var P = { tgt: tg, dd: dd, ddtype: state.lab[k + "y"] || "static", cap: B.cap, dll: Math.max(0, labNum(k + "l", 0)), days: B.days, tpd: B.tpd, stopn: B.stopn, stop: B.stop, risk: B.risk, cost: B.cost };
+    var pch = Math.min(1, Math.max(0, labNum(k + "c", 100) / 100));
+    var m = simRow(P, row.T, row.w, N).pass, a = simRow(P, row.T, lo, N).pass, b = simRow(P, row.T, hi, N).pass;
+    var ev = function(ps){ return ps * pch * pay - fee; };
+    list.push({ name: (state.lab[k + "n"] || "Firm " + (i + 1)), fee: fee, pay: pay, pch: pch, pass: m, ev: ev(m), evLo: ev(a), evHi: ev(b), roi: ev(m) / fee, need: fee / (Math.max(m, 0.0001) * pay), ddtype: P.ddtype });
+  }
+  if(!list.length){ msg.textContent = "Enter at least one firm with a target, drawdown, fee and payout."; out.innerHTML = ""; return; }
+  msg.textContent = "";
+  list.sort(function(x, y){ return y.roi - x.roi; });
+  var fm = function(v){ return (v < 0 ? "-$" : "+$") + Math.abs(Math.round(v)).toLocaleString("en-US"); };
+  var html = '<h2 class="block-title">Firm comparison</h2><div class="callout' + (list[0].pass >= 0.01 && list.length > 1 && list.slice(1).some(function(z){ return z.evHi >= list[0].evLo; }) ? ' risk' : '') + '">';
+  if(list[0].pass < 0.01){ html += '<strong>No ranking.</strong> Every firm has under a 1 percent pass chance for this trade setup, so every account loses its fee. Change the setup or the win rate first.'; }
+  else if(list.length === 1){ html += 'Only one firm entered. Add another to compare.'; }
+  else if(list.slice(1).some(function(z){ return z.evHi >= list[0].evLo; })){ html += '<strong>No clear winner.</strong> ' + esc(list[0].name) + ' has the best middle estimate per dollar of fees, but the ranges overlap. Treat them as similar and decide on other grounds, such as payout rules and fees you left out.'; }
+  else { html += '<strong>' + esc(list[0].name) + ' ranks first</strong> on expected result per dollar of fees, and its range stays above the others under these inputs.'; }
+  html += '</div>';
+  list.forEach(function(x, idx){
+    html += '<div class="rcard' + (idx === 0 && list.length > 1 ? ' good' : '') + '"><b>' + esc(x.name) + '</b> <span class="score">' + (x.ddtype === "static" ? "static" : x.ddtype === "eod" ? "end-of-day trailing" : "intraday trailing") + ' drawdown</span>';
+    html += '<div class="big">' + fm(x.ev) + ' per account</div><div class="score">Range ' + fm(x.evLo) + ' to ' + fm(x.evHi) + ' if the win rate is ' + (lo * 100).toFixed(0) + '% to ' + (hi * 100).toFixed(0) + '%</div><ul>';
+    html += '<li>Pass chance: ' + pct(x.pass) + '</li><li>Result per $1 of fees: ' + (x.roi >= 0 ? '+' : '-') + '$' + Math.abs(x.roi).toFixed(2) + '</li>';
+    html += '<li>Fee per funded account: ' + (x.pass >= 0.01 ? '$' + Math.round(x.fee / x.pass).toLocaleString("en-US") : 'over $' + Math.round(x.fee / 0.01).toLocaleString("en-US")) + '</li>';
+    html += '<li>Break-even needs ' + (x.need > 1 ? 'more than 100% of passed accounts to pay out, so it loses at these inputs' : (x.need * 100).toFixed(0) + '% of passed accounts to pay out') + '</li></ul></div>';
+  });
+  html += '<p class="disc">Ranked by expected result per dollar of fees. Compare the dollars per account too, since firms cap how many accounts you can hold. It uses your trade setup and first take-profit row for every firm, and only the rules you typed. It does not model consistency rules, minimum days, activation fees you left out, or rule changes. The numbers in the example are made up. Not financial advice.</p>';
+  out.innerHTML = html;
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function runLab(){
   var msg = $("labmsg"), out = $("labout");
