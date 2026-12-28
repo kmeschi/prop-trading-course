@@ -1076,6 +1076,28 @@ var L = [
   ],
   task:"Write the frozen rules in your own numbers on one page. Use replay to mark the first 20 days: for each day, the yesterday levels, whether a trade fired, the R result, and a fake level touch for comparison. Do not change a rule until you have logged at least 50 trades.",
   links:[]
+},
+{
+  s:2, t:"A market maker's advice and a prop account: what carries over and what does not", min:16,
+  goal:"Separate the useful part of a famous trader's advice, that size is the real control, from the parts that fail under a prop firm's loss limits, and read sponsored interviews with care.",
+  secs:[
+   {h:"What the interview said", p:["A December 2026 interview with a former floor market maker, who later co-founded two trading platforms, argued several things. Price is random and charts do not help. Every indicator his research group tested came out random. Nobody should use a stop loss, and the only protection is trade size and allocation. Win often rather than win big. Get out of a trade when you are uncomfortable. The video also carried a sponsor message for a prop firm, with claims such as no rules and the top firm in payouts."]},
+   {h:"What carries over", ul:["**Size is the main control.** Too big is how most accounts die, from small accounts to large ones. This matches everything in the course about risk per trade.","**Costs matter.** Futures are cheap to trade compared with many things, so a small edge can survive costs, but only if you measure it.","**You can lose without being wrong.** He sells options, where you can be right and still lose or wrong and still win. The same is true of any trade with a stop and target."]},
+   {h:"Where it fails on a prop account: the firm's limit is your stop", p:["He can hold a position through a drop, add to it or trim it, because his capital is large and his positions are small compared with it. A prop account has a max drawdown, often $2,000 on a 50K, and a daily loss limit on many plans. When the account hits the floor it is closed. So there is always a stop, and the firm sets it. Skipping your own stop only means the firm's stop is the one that triggers, and it triggers at the worst point.","Example with NQ at 20 dollars a point. Two contracts and a 50 point move against you is 50 x 20 x 2 = $2,000, which is the whole drawdown on a 50K. Five MNQ contracts at 2 dollars a point and the same move is 50 x 2 x 5 = $500."]},
+   {h:"Win often, win small: the math", p:["With an average win of W and an average loss of L, the break-even win rate is L / (W + L). If you win $100 eighty percent of the time and lose $400 twenty percent of the time, the break-even win rate is 400 / 500 = 80 percent. You win 80 percent of the time and make nothing, before costs. After costs you lose.","This shape, many small wins and a rare large loss, feels great for weeks. It also fits a drawdown limit badly. In 25 trades at a 20 percent loss rate you expect about 5 losses, and 5 x $400 = $2,000, the whole drawdown on a 50K. The expected count is not a worst case, so a worse run is not rare."]},
+   {h:"Claims with no data", ul:["**All indicators are random.** He shows no tests. It is a claim. It agrees with the advice to test against random entries, but it is not a result you can reuse.","**Get out when you are uncomfortable.** A feeling is not a rule you can test or repeat.","**Absolutes:** never, nobody, always. Real markets have exceptions. A strategy that works for a firm with a huge account is not the same as one that works for a small prop account.","**The richest traders built businesses.** That is true of many, but it tells you nothing about the odds for a trader who stays a trader."]},
+   {h:"How to read a sponsored interview", ul:["**Who is paying?** A sponsor message inside the video can change which claims get stressed.","**Does the guest sell something?** Software, subscriptions, a firm.","**Are claims checkable?** Rules, prices, payout numbers should come from the firm's own page. No rules cannot be true of a prop firm, because every one has loss limits.","**Does it fit your account?** Check the limits of your own plan before you copy a style from a person with different limits.","**Comments are weak evidence either way.** Skeptical comments can be right or wrong, and so can fans."]},
+   {h:"The rule to take", p:["Before entering, write the dollar loss you accept on this trade and the most you will lose today. Size the trade from that number and the stop distance. Then the firm's floor is far away and your own limit comes first."]}
+  ],
+  quiz:[
+   {q:"You win $100 on 80 percent of trades and lose $400 on 20 percent. What is the result before costs?", o:["About zero","A steady profit","A steady loss of $100 a trade","A profit of $400 a trade"], a:0, why:"0.8 x 100 minus 0.2 x 400 is 80 minus 80, which is zero."},
+   {q:"On a 50K account with a $2,000 drawdown, you take 2 NQ contracts and price moves 50 points against you. What is the loss?", o:["$2,000","$500","$200","$1,000"], a:0, why:"50 points x $20 x 2 contracts is $2,000, the whole drawdown."},
+   {q:"What is the break-even win rate when your average win is W and your average loss is L?", o:["L / (W + L)","W / (W + L)","50 percent always","W / L"], a:0, why:"You need wins times W to equal losses times L. That gives a win rate of L / (W + L)."},
+   {q:"The interview says every indicator tested was random, with no data shown. What is the right reading?", o:["An unproven claim, so test your own rule against random","A proven result","Proof that rules cannot work","Proof the guest is right about everything"], a:0, why:"A claim without data is a reason to test, not a result you can cite."},
+   {q:"Why is not using a stop a different thing on a prop account?", o:["The firm's loss limit closes the account, so a stop exists anyway","Prop accounts have no limits","Stops are banned","Stops always trigger too early"], a:0, why:"The max drawdown and daily loss limit are hard stops that you do not control."}
+  ],
+  task:"For the account you would use, write the dollar loss you accept per trade and per day. Then for one instrument and one stop distance, work out how many contracts that allows. Finally take any interview or video you watched this week and list who pays for it, what the guest sells and which claims came with data.",
+  links:[]
 }
 ];
 
@@ -1179,7 +1201,9 @@ var GLOSS = [
 ["High volume node","A peak in a volume profile where a lot of volume traded. A profile can have several, so define one in numbers."],
 ["Low volume node","A thin stretch in a volume profile where little traded. Price is said to move through it quickly."],
 ["Swing high","A candle whose high is above the highs on each side of it."],
-["Market structure shift","A candle closing beyond the last swing point. Define it in numbers before you test it."]
+["Market structure shift","A candle closing beyond the last swing point. Define it in numbers before you test it."],
+["Break-even win rate","The win rate where results are zero: average loss divided by average win plus average loss."],
+["Negative skew","Many small wins and a rare large loss. Feels good until the loss comes."]
 ];
 
 var RES = [
@@ -1226,7 +1250,7 @@ var BOOKS = "Books I would look up at a library or store (titles from my general
 })();
 
 
-var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35,41,42,43,44,45,46], 3:[34,12,13,14,23,15], 4:[16,17,29,33,40,38,39,37,36,18], 5:[19,20,24,21]};
+var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35,41,42,43,44,45,46,47], 3:[34,12,13,14,23,15], 4:[16,17,29,33,40,38,39,37,36,18], 5:[19,20,24,21]};
 var CORE = {0:1,1:1,4:1,6:1,7:1,8:1,9:1,22:1,25:1,11:1,14:1,17:1,20:1};
 var ORDER = [];
 (function(){
@@ -1254,6 +1278,8 @@ var WEEK = [
  "Send the week's summary to one person who will ask hard questions"
 ];
 var CARDS = [
+ ["Break-even win rate with average win W and average loss L?","L divided by (W plus L)."],
+ ["On a prop account, is there a stop if you place none?","Yes. The max drawdown and daily loss limit close the account."],
  ["Break-even win rate at a 2 to 1 target?","About 33 percent, before costs."],
  ["Test order for a level-based strategy?","Level first against fake levels, then the entry, then costs."],
  ["Why test yesterday's volume levels, not today's profile?","They are fixed before the session. Today's busiest price keeps shifting."],
