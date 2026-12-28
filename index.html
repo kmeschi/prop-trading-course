@@ -1055,6 +1055,27 @@ var L = [
   ],
   task:"For 10 trading days, write down yesterday's point of control, value area high and value area low before the open, and add one fake level each day. Log every touch with bounce or break using your written rule. After 10 days, count the real and fake bounce rates and write down whether the gap is bigger than the noise.",
   links:[]
+},
+{
+  s:2, t:"A value area strategy as testable rules (the slingshot)", min:18,
+  goal:"Take a popular value area entry method, fix its loose parts into numbers, and test the level first and the entry second.",
+  secs:[
+   {h:"The method as a popular video describes it", p:["A June 2026 video called volume profile the most powerful indicator and taught a beginner entry it called the slingshot. The steps:"], ul:["Use the 5 minute chart on ES or NQ. Draw yesterday's value area from the 9:30 to 4:00 New York session.","If price opens above that value area, look only for longs. If below, only for shorts.","Wait for price to pull back into the value area. Then drop to the 2 minute chart.","Wait for a swing high to be broken by a candle body closing above it (for longs). Enter when that candle closes.","Stop at the most recent opposite pivot. Target 2 times the stop.","Skip the day if price runs through the whole value area with no reaction, or keeps failing to hold outside it.","The video showed two winning trades as examples and said plainly that it does not win every time."]},
+   {h:"What is loose in it", p:["As described, a few things are left to judgment, and each one can change the result:"], ul:["**Pullback into the value area:** does touching the edge count, or must price go partway in?","**Which swing high:** when there are several, which one must break?","**Stop distance:** the last pivot can be 8 points away or 40. A wide stop changes your risk per trade and your contract count.","**Skip rules:** no reaction or a slow reaction is a judgment you can only see afterward.","**Time:** how long after 9:30 can you still enter? One trade a day or many?","**Session:** the profile uses the stock market hours, not the full futures day. That is a choice. Settings matter too: one viewer reported a profile starting an hour late from a time zone setting."]},
+   {h:"The same method as frozen rules", p:["These numbers are examples to show the form. Pick your own and freeze them before you look at results."], ul:["**Levels:** yesterday's regular hours value area high and low, from one platform, written before the open.","**Direction:** open above the value area high means long only. Below the value area low means short only. Inside means no trade.","**Pullback:** price trades at least 3 points into the value area.","**Trigger (2 minute):** the swing high is the highest high with a lower high on each side. A candle closes above it. Enter at the next candle open.","**Stop:** the lowest low since the pullback began. Skip the trade if that is more than 25 points.","**Target:** 2 times the stop.","**Cutoffs:** no entries after 11:30, one trade a day, flat at 3:55.","**No reaction skip, written as a rule:** skip the day if price closes a 5 minute candle fully through the value area to the far side before any swing high forms.","**Costs:** your real round trip cost, converted to R."]},
+   {h:"Test the level first, the entry second", ul:["**Step one, the level:** does price react to yesterday's value area edges more than to random levels? Use the touch, bounce and fake level method. If the edges do no better than fake ones, the entry on top of them is the only thing carrying the strategy.","**Step two, the entry:** log every trade the frozen rules produce, including the ones you would have been tempted to skip. Record R, not dollars.","**Step three, costs:** subtract them in R on every trade.","**Step four, a fair baseline:** run the same entry and exit at random points in the same time window, and compare."]},
+   {h:"The math you can check now", p:["A 2 to 1 target breaks even at 1 / (1 + 2), about 33 percent wins, before costs. The expectancy at win rate p is p x 2 minus (1 minus p). At 40 percent that is 0.8 minus 0.6, or +0.2R. Add a cost of 0.1R per trade and it is +0.1R. At 35 percent it is 0.7 minus 0.65, or +0.05R, and a cost of 0.1R turns it negative.","Sample size is slow at one trade a day. 100 trades is about five months of trading days. Use a replay tool to get through more days faster, but keep the same frozen rules and mark every trade, not only the good ones."]},
+   {h:"Sizing from the stop", p:["A 20 point stop on NQ at 20 dollars a point is 400 dollars per contract. On MNQ at 2 dollars a point it is 40 dollars. If your risk per trade is 100 dollars, that is 2 MNQ contracts at that stop (80 dollars) and not even one NQ contract. A video that shows a 2,100 dollar risk is using a size, not a rule. Work out size from your own account limits."]}
+  ],
+  quiz:[
+   {q:"A 2 to 1 target needs about what win rate to break even before costs?", o:["33 percent","50 percent","67 percent","25 percent"], a:0, why:"1 / (1 + 2) is about 0.33."},
+   {q:"Win rate is 35 percent at 2 to 1, and costs are 0.1R per trade. Expectancy is about...", o:["-0.05R","+0.05R","+0.1R","+0.7R"], a:0, why:"0.35 x 2 minus 0.65 is +0.05R before costs. Minus 0.1R costs leaves -0.05R."},
+   {q:"Which part of the video's method is hindsight until you write it as a rule?", o:["Skip the day if there is no reaction","Use the 5 minute chart","Target 2 times the stop","Trade ES or NQ"], a:0, why:"No reaction or a slow reaction can only be judged after the fact, unless you define it in numbers."},
+   {q:"You take one trade a day. About how long to log 100 trades?", o:["About five months of trading days","About one week","About two days","About one year"], a:0, why:"There are about 21 trading days a month, so 100 trades is a bit under five months."},
+   {q:"Why test the value area edges against fake levels before testing the entry?", o:["To see whether the level adds anything, or the entry is doing all the work","Because fake levels are free","To skip logging trades","Because fake levels always lose"], a:0, why:"If random levels do as well as the edges, the value area is not what makes the strategy work."}
+  ],
+  task:"Write the frozen rules in your own numbers on one page. Use replay to mark the first 20 days: for each day, the yesterday levels, whether a trade fired, the R result, and a fake level touch for comparison. Do not change a rule until you have logged at least 50 trades.",
+  links:[]
 }
 ];
 
@@ -1156,7 +1177,9 @@ var GLOSS = [
 ["0DTE","An option that expires the same day. A large share of index option volume."],
 ["Confluence","Several signals pointing the same way. Useful only if they carry different information."],
 ["High volume node","A peak in a volume profile where a lot of volume traded. A profile can have several, so define one in numbers."],
-["Low volume node","A thin stretch in a volume profile where little traded. Price is said to move through it quickly."]
+["Low volume node","A thin stretch in a volume profile where little traded. Price is said to move through it quickly."],
+["Swing high","A candle whose high is above the highs on each side of it."],
+["Market structure shift","A candle closing beyond the last swing point. Define it in numbers before you test it."]
 ];
 
 var RES = [
@@ -1203,7 +1226,7 @@ var BOOKS = "Books I would look up at a library or store (titles from my general
 })();
 
 
-var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35,41,42,43,44,45], 3:[34,12,13,14,23,15], 4:[16,17,29,33,40,38,39,37,36,18], 5:[19,20,24,21]};
+var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35,41,42,43,44,45,46], 3:[34,12,13,14,23,15], 4:[16,17,29,33,40,38,39,37,36,18], 5:[19,20,24,21]};
 var CORE = {0:1,1:1,4:1,6:1,7:1,8:1,9:1,22:1,25:1,11:1,14:1,17:1,20:1};
 var ORDER = [];
 (function(){
@@ -1231,6 +1254,8 @@ var WEEK = [
  "Send the week's summary to one person who will ask hard questions"
 ];
 var CARDS = [
+ ["Break-even win rate at a 2 to 1 target?","About 33 percent, before costs."],
+ ["Test order for a level-based strategy?","Level first against fake levels, then the entry, then costs."],
  ["Why test yesterday's volume levels, not today's profile?","They are fixed before the session. Today's busiest price keeps shifting."],
  ["What is a control level?","A fake level at a random distance, run through the same rule, to see what chance alone gives."],
  ["Can an indicator see the future?","No. It is a formula on past price or volume."],
