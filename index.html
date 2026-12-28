@@ -1031,6 +1031,26 @@ var L = [
   ],
   task:"Take a rule you wrote earlier. Add exactly one filter from a different kind of information, such as time of day or volatility. Record the trade count, average R and worst losing streak with and without it on the same data, and write down whether the gain is bigger than the noise.",
   links:[]
+},
+{
+  s:2, t:"Fair price, volume nodes and how to test them day by day", min:15,
+  goal:"Turn the observation that high volume marks a fair price into a rule you can test with levels drawn before the open.",
+  secs:[
+   {h:"What the high volume area shows", p:["When a lot of volume trades at one price, buyers and sellers kept agreeing to trade there. Traders call that price fair, or accepted. A volume profile draws it as the longest bar, and the point of control marks it. A value area, about 70 percent of the volume, shows the range around it.","The observation is real. The problem is that on a finished day the high volume area is easy to see, because the volume already happened. The question for a trader is different: if you draw the level before price gets there, does price react to it?"]},
+   {h:"The trap: today's profile versus yesterday's", ul:["**Today's profile moves while you watch.** The busiest price early in the session often shifts later. A level that was obvious at the close was not obvious at 10 a.m.","**Use levels that were fixed before the open:** yesterday's point of control, value area high and value area low. Write them down, or draw them, before the session starts.","**Pick one session definition** and keep it, such as the regular trading hours or the full futures day. Different definitions give different levels, and so do different platforms."]},
+   {h:"Define a reaction in numbers", p:["Before you look, write what counts as a touch and a reaction. For example, on a 5 minute chart:"], ul:["**Touch:** price trades within 2 points of the level.","**Bounce:** after the touch, price moves 6 points away from the level before it moves 6 points through it.","**Break:** it moves 6 points through first.","**Skip:** if neither happens within 12 candles, count it as no result."]},
+   {h:"Add a control group", p:["On the same day, draw a fake level at a random distance from price, such as the open plus or minus a random number. Apply the same touch and bounce rules. Fake levels still get touched and still get bounces, because price moves around. If real levels do not beat fake ones, the real levels add nothing."]},
+   {h:"Log it", ul:["For each touch, write: date, level type (point of control, value area high, value area low, or fake), direction of approach, bounce or break, and points of the move.","Keep real and fake in separate columns so you can count each.","Count honestly. With 60 touches, a measured bounce rate has noise of about 6 points either way. A gap of 5 points between real and fake is inside that. You need many more touches, or a much bigger gap, before it means anything.","If you find a gap, test it on a later set of days you did not use to define the rule before you risk money on it."]},
+   {h:"Then turn it into a trade rule", p:["Only after the logs show something do you write entry, stop and target. For example: enter on a bounce candle at yesterday's value area edge, stop 6 points beyond the level, target 1.5 times the stop, costs in R. Then run the full test from the first indicator lesson. If the logs show nothing, you saved yourself an account fee."]}
+  ],
+  quiz:[
+   {q:"Why use yesterday's levels instead of today's profile when testing?", o:["Yesterday's levels are fixed before the session, so they are not hindsight","Yesterday's volume is higher","Today's volume is not recorded","Platforms only show yesterday"], a:0, why:"Today's busiest price keeps changing. A level you can write down before the open is the only fair one to test."},
+   {q:"Real levels bounce 36 of 60 touches (60 percent). Fake levels bounce 33 of 60 (55 percent). What do you conclude?", o:["No clear difference: the gap is inside the noise","Real levels clearly work","Fake levels work better","The test proves an edge"], a:0, why:"With 60 touches each, the noise is about 6 points. A 5 point gap is not evidence."},
+   {q:"Why include fake levels at all?", o:["Price bounces and breaks anywhere, so you need a baseline","To get more trades","Because real levels are secret","To make the log longer"], a:0, why:"If random levels bounce as often as real ones, real levels add nothing."},
+   {q:"What should you do before looking at any touches?", o:["Write down what counts as a touch and a bounce","Pick the best looking days","Move the stop after each loss","Delete the fake levels"], a:0, why:"Defining touch and bounce in advance keeps hindsight out of the count."}
+  ],
+  task:"For 10 trading days, write down yesterday's point of control, value area high and value area low before the open, and add one fake level each day. Log every touch with bounce or break using your written rule. After 10 days, count the real and fake bounce rates and write down whether the gap is bigger than the noise.",
+  links:[]
 }
 ];
 
@@ -1177,7 +1197,7 @@ var BOOKS = "Books I would look up at a library or store (titles from my general
 })();
 
 
-var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35,41,42,43,44], 3:[34,12,13,14,23,15], 4:[16,17,29,33,40,38,39,37,36,18], 5:[19,20,24,21]};
+var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35,41,42,43,44,45], 3:[34,12,13,14,23,15], 4:[16,17,29,33,40,38,39,37,36,18], 5:[19,20,24,21]};
 var CORE = {0:1,1:1,4:1,6:1,7:1,8:1,9:1,22:1,25:1,11:1,14:1,17:1,20:1};
 var ORDER = [];
 (function(){
@@ -1205,6 +1225,8 @@ var WEEK = [
  "Send the week's summary to one person who will ask hard questions"
 ];
 var CARDS = [
+ ["Why test yesterday's volume levels, not today's profile?","They are fixed before the session. Today's busiest price keeps shifting."],
+ ["What is a control level?","A fake level at a random distance, run through the same rule, to see what chance alone gives."],
  ["Can an indicator see the future?","No. It is a formula on past price or volume."],
  ["What baseline should you test an indicator against?","Random entries with the same stop, target and direction mix."],
  ["What does VWAP weight by?","Volume. Price times volume, divided by total volume."],
