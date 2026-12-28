@@ -956,6 +956,81 @@ var L = [
   ],
   task:"Take one firm. Work out its target to drawdown ratio and the no-edge pass chance, static and trailing. Work out the fee per funded account at that pass chance. Then take the payout rate you are assuming and compare it with the firm's breakeven: how many times better than the average buyer must you be? What would you need to see in your own trade log to believe it?",
   links:[]
+},
+{
+  s:2, t:"What an indicator is, and how to test one", min:14,
+  goal:"Know what an indicator can and cannot tell you, and test any indicator against random entries before you trust it.",
+  secs:[
+   {h:"An indicator is a formula on data that already printed", p:["Every indicator takes prices and volumes that have already happened and turns them into a line, a band or a number. None of them can see the next candle. What they can do is describe the recent past in a compact way, so you do not have to eyeball it.","They fall into a few families:"], ul:["**Smoothing price:** moving averages. They hide noise and lag behind price.","**Speed of price:** RSI, MACD, stochastics. They compare recent gains with recent losses.","**Size of the range:** ATR and Bollinger bands. They tell you how much price has been moving.","**Using volume:** VWAP and volume profile. They tell you where trading actually happened.","**Using outside data:** gamma exposure (GEX) uses options data. The gamma exposure lesson covers it."]},
+   {h:"What an indicator can do, and what it cannot", ul:["**Can:** describe the state of the market, such as trending or quiet. Mark a reference level. Set the size of a stop in a way that adapts to the market.","**Cannot:** tell you what happens next, or turn a bad setup into a good one. An indicator that agrees with your trade adds comfort, not edge.","**Careful:** most indicators are built from the same few numbers, the recent closes. Several of them together are often one signal counted many times. The stacking lesson covers that."]},
+   {h:"How to test any indicator", p:["Use the same method you use for a strategy. The key addition is a random baseline, because an indicator can look useful just by sitting on a market that happened to go up."], ul:["**1. Write the rule in numbers.** For example: long when price closes above the 20 period average and the 14 period RSI is above 55. Stop, target and time of day are written too.","**2. One instrument and one time frame.** Do not shop across markets until one works.","**3. Build a random baseline.** Take the same number of entries at random times, in the same direction mix, with the same stop and target. Run it many times.","**4. Compare.** If the indicator's average R is not clearly better than the random baseline, with the gap bigger than the noise from your trade count, the indicator added nothing.","**5. Include costs** in R, every trade.","**6. Check sensitivity.** Change the period a little, such as 14 to 12 and 16. If results swing, you found noise.","**7. Test on data you did not use to choose the settings.**"]},
+   {h:"Defaults are conventions, not discoveries", p:["The 14 in RSI and the 20 in a moving average are habits from the days when traders did the math by hand. They are not special. If you search settings until the backtest looks good, you are in the situation the optimizers lesson describes: the best of many tries looks like skill when it is noise. Pick a setting before you look, write it down, and change it only with a reason."]}
+  ],
+  quiz:[
+   {q:"What does an indicator use as its input?", o:["Prices and volumes that already printed","Next candle's price","Orders the big banks plan","Only the news calendar"], a:0, why:"Every indicator is a formula on past data. Some use outside data, but none see the future."},
+   {q:"You test a moving-average rule and it earns 0.15R per trade. A random-entry baseline with the same stop and target earns 0.12R. What do you conclude?", o:["Not much: the indicator barely beats random","The indicator has a strong edge","Random entries cannot earn money","The test must be wrong"], a:0, why:"The gap of 0.03R is probably smaller than the noise. Much of the result came from the market, not the indicator."},
+   {q:"Why check RSI 12 and RSI 16 when your rule uses RSI 14?", o:["To see whether the result holds or was a lucky setting","Because 14 is wrong","To get more trades","Because platforms require it"], a:0, why:"If a small change in the setting flips the result, you likely fitted noise."},
+   {q:"Which is a fair use of an indicator?", o:["Setting a stop as a multiple of ATR","Predicting tomorrow's close","Guaranteeing a win rate","Removing the need for a stop"], a:0, why:"ATR describes recent range, which is a good way to size a stop that adapts to the market."}
+  ],
+  task:"Pick one indicator you have seen in a post or video. Write a rule that uses it, in numbers. Mark 30 past setups on a replay chart where the rule fires. Then mark 30 random entries in the same direction with the same stop and target. Compare the average R of each group and write down whether the indicator beat random.",
+  links:[]
+},
+{
+  s:2, t:"The few worth knowing: VWAP, moving averages, ATR and volume profile", min:16,
+  goal:"Say in plain words what each of the four common futures tools measures, how it is calculated, and how it is usually misused.",
+  secs:[
+   {h:"VWAP: the average price people actually paid", p:["VWAP is the volume weighted average price. Add up price times volume for every trade since the start, divide by total volume. Heavy trading at a price pulls the VWAP toward it.","It restarts at the start of a session. Which session matters: a chart that restarts at the futures day start and a chart that restarts at the stock market open will show different lines. Pick one and keep it."], ul:["**Used for:** a reference level for the day. Many traders treat price far above or below VWAP as stretched, and price near it as fair.","**Misuse:** treating VWAP as a guaranteed bounce level. It is a reference, not a wall. Test it like any rule.","**Check:** the volume must be real exchange volume. On some charts the volume is a broker's tick count, which can differ."]},
+   {h:"Moving averages: smoothed price that lags", p:["A simple average adds the last N closes and divides by N. An exponential average (EMA) gives recent closes more weight, so it turns sooner. Both lag, because they are built from the past. A shorter period follows price closely and gives more false turns. A longer one is smoother and later."], ul:["**Used for:** a trend filter, such as only taking longs when the faster average is above the slower.","**Misuse:** counting crossovers as signals in a sideways market, where they flip back and forth and each flip costs you."]},
+   {h:"ATR: how far price has been moving", p:["ATR is the average true range over N bars. True range for a bar is the biggest of: high minus low, high minus the previous close, previous close minus low. ATR is the average of those. It is a number in points."], ul:["**Used for:** sizing stops that fit the market. A quiet day gets a tighter stop, a wild day a wider one.","**Example with made up numbers:** the 14 bar ATR on a 5 minute NQ chart reads 12 points. A stop of 1.5 times ATR is 18 points. One point is worth $20 on NQ, so that is $360 per contract, or $36 on MNQ at $2 a point. Divide your dollar risk by that to get the number of contracts.","**Misuse:** using one fixed ATR multiple for every setup without testing, or forgetting that a wider stop means fewer contracts for the same dollar risk."]},
+   {h:"Volume profile: volume by price, not by time", p:["A normal volume bar shows how much traded in a time slice. A volume profile turns it sideways and shows how much traded at each price over a chosen period. Three terms come up:"], ul:["**Point of control (POC):** the price with the most volume.","**Value area:** the price range that holds about 70 percent of the volume, with a high (VAH) and low (VAL).","**High and low volume nodes:** peaks where price spent time, and thin spots where it moved through quickly.","**Use:** prior session POC, VAH and VAL are popular reference levels. Platforms calculate the value area a little differently, so the same session can give slightly different edges on two charts. Pick one platform for your levels.","**Misuse:** drawing profiles on a data feed without real exchange volume, or assuming a thin spot guarantees a fast move."]},
+   {h:"A fair way to test any of these", p:["Mark the level or the filter, write the entry, stop and target in numbers, and run the random baseline from the first indicator lesson. A level that price merely touches often is not a level that pays. The test is whether trades off the level beat trades at random places."]}
+  ],
+  quiz:[
+   {q:"What does VWAP weight each price by?", o:["Volume traded","Time of day","Distance from the open","The size of the candle body"], a:0, why:"Volume weighted average price: price times volume, divided by total volume."},
+   {q:"An NQ chart shows ATR of 10 points. You use a stop of 2 times ATR. What is the stop in dollars for one NQ contract at $20 a point?", o:["$400","$200","$40","$20"], a:0, why:"2 x 10 = 20 points. 20 points x $20 = $400."},
+   {q:"On the same stop, how does risk per MNQ contract compare with NQ?", o:["One tenth","The same","Half","Ten times"], a:0, why:"MNQ is $2 a point, NQ is $20 a point. The same points mean one tenth the dollars."},
+   {q:"What is the value area in a volume profile?", o:["The price range holding about 70 percent of the volume","The highest price of the day","The average of the open and close","The price with the least volume"], a:0, why:"The point of control is the single busiest price. The value area is the range around it that holds about 70 percent of volume."}
+  ],
+  task:"On one chart you use, add VWAP, one moving average and ATR. Write one sentence for each in your own words: what it measures and what it cannot tell you. Then use ATR to set a stop for a made up trade and work out the dollar risk for one micro contract.",
+  links:[]
+},
+{
+  s:2, t:"GEX and options levels on index futures: what is known and what is a guess", min:20,
+  goal:"Explain how gamma exposure is supposed to affect ES and NQ, which parts are estimated, what the research does and does not show, and how to test GEX levels yourself.",
+  secs:[
+   {h:"The idea in plain words", p:["Options dealers (market makers) take the other side of many option trades. To avoid betting on direction, they hedge by buying or selling the underlying, often futures. Gamma measures how fast an option's delta changes as price moves. So the more gamma a dealer holds, the more hedging they must do when price moves.","The claim has two halves:"], ul:["**Dealers long gamma:** they sell when price rises and buy when it falls. Their hedging leans against the move, which tends to calm the market.","**Dealers short gamma:** they buy when price rises and sell when it falls. Their hedging pushes with the move, which tends to make the market jumpier.","**Gamma exposure (GEX)** is an estimate of the dollars of hedging flow for a 1 percent move. Vendors describe it as a measure of how sensitive the market is to hedging, not as a direction signal."]},
+   {h:"What is estimated, not known", ul:["**Nobody sees the dealer book.** Public open interest does not say who owns each contract, so vendors assume a sign convention, such as dealers being long calls and short puts. That is an assumption, and vendors disagree.","**Open interest is a daily snapshot.** A large share of index option volume now expires the same day (Cboe reported same-day options at about 59 percent of SPX volume in 2025), so positions that opened and closed during the session do not show up in the morning numbers.","**Models differ.** Free charts, paid platforms and indicator scripts can show different levels for the same day. Compare two sources if you use one.","**Levels move during the day.** A level printed before the open is a morning estimate."]},
+   {h:"The levels people draw", ul:["**Gamma flip or zero gamma:** the price where the modeled dealer book changes from long to short gamma. Above it the market is meant to be calmer, below it jumpier.","**Call wall:** the strike with the most call gamma, often drawn as resistance.","**Put wall:** the strike with the most put gamma, often drawn as support.","**Futures conversion:** these levels are in index points (SPX or NDX), while you trade ES or NQ. Futures trade at a different price from the index, and the gap changes. Check today's gap before you draw a level on a futures chart."]},
+   {h:"What the research shows", p:["The research is mostly about how big moves are, not which way they go. A data service's early study found that days with strongly positive modeled gamma had smaller price swings, and the largest moves came on days with negative gamma. A practitioner from an options data firm said volatility has been highest when dealer gamma is near zero, not only when it is negative. A May 2026 paper from the same firm found dealer gamma helped forecast overnight gap size in calm markets and not in stressed ones. An older academic study found little earlier evidence that option hedging moves the price of the underlying, apart from around expiration.","Put together: there is a plausible mechanism and some support for the volatility side. There is not a well established result that call walls and put walls act as support and resistance you can trade for profit after costs. Several of these sources are vendors, who sell the product."]},
+   {h:"How to test GEX levels yourself", ul:["**Save the levels every morning before the open,** with the source and the time. You cannot honestly backfill them later, because a vendor's history is a model too.","**Write the rule in numbers.** For example: price comes within 3 points of the level, a 5 minute candle closes back away from it, enter on the next open, stop 6 points beyond the level, target 1.5 times the stop.","**Add a control.** For each real level, draw a fake one at a random distance from price and run the identical rule. If real levels do not beat fake ones by more than the noise, they add nothing.","**Count trades honestly.** 30 trades tell you very little. Log at least 100 before you judge.","**Use GEX as a mood filter too:** test whether your own setup does better or worse on positive versus negative gamma days. That uses the volatility result, which has more support than the wall idea.","**Watch the money.** Most GEX tools are paid subscriptions and many reviews and posts carry affiliate links. Free daily charts exist. Start free."]}
+  ],
+  quiz:[
+   {q:"When dealers are long gamma, what is their hedging expected to do?", o:["Lean against price moves and calm the market","Push with price moves and speed them up","Stop all trading","Fix the price at a strike"], a:0, why:"Long gamma means selling rallies and buying dips, which dampens moves."},
+   {q:"Why is every public GEX number partly a guess?", o:["Open interest does not say who owns each contract","The formula is secret in law","Options do not have gamma","Exchanges do not publish option volume"], a:0, why:"Vendors must assume which side dealers are on, and different assumptions give different levels."},
+   {q:"Which result does the research support best?", o:["Gamma relates to how large moves are","Call walls always stop rallies","Put walls always hold","Gamma tells you tomorrow's direction"], a:0, why:"The better supported claims are about volatility size. Direction and exact levels are much weaker."},
+   {q:"What is the most important part of testing a GEX level rule?", o:["A control group of random levels run through the same rule","Using the paid vendor","Trading it live right away","Using the narrowest stop"], a:0, why:"If real levels do not beat random ones by more than noise, the levels are not adding anything."},
+   {q:"Why save the levels each morning instead of looking them up later?", o:["A later lookup is a model of the past, not what you could see then","Old levels are free","Platforms delete them","It makes the stop wider"], a:0, why:"You need what you actually saw at the time. Vendor history is built after the fact."}
+  ],
+  task:"For 20 trading days, write down the free zero gamma, call wall and put wall for the index before the open, with the source. Convert them to ES or NQ using that day's gap. After each day, note whether price reacted at each level and mark a fake level at a random distance and note whether it reacted too. At the end compare the real and fake counts.",
+  links:[]
+},
+{
+  s:2, t:"Stacking indicators: one signal counted five times", min:12,
+  goal:"Understand why adding indicators rarely adds information, and how to test whether a new filter helps.",
+  secs:[
+   {h:"Many indicators, one input", p:["RSI, MACD, stochastics and a moving average cross are all built from the same recent closes. When they agree, you often have one fact, that price rose lately, written five ways. Seeing five green lights feels like confirmation. It is mostly the same light reflected in five mirrors."]},
+   {h:"Each filter cuts your trades", p:["Suppose each filter lets 40 percent of setups through. Three filters leave 0.4 x 0.4 x 0.4, about 6.4 percent. To log 100 trades you would need about 1,560 raw setups. Four filters at 50 percent leave about 6 percent, so 100 trades needs about 1,600 setups. Fewer trades means a wider margin of error, and a result built on a few trades can be luck.","Filters also invite fitting: each setting you tune on the same data raises the chance you are fitting noise (see the optimizers lesson)."]},
+   {h:"How to test a new filter", ul:["Freeze your base rule and record its results on the data.","Add one filter. Do not change anything else.","Compare average R, trade count and the worst losing streak, with and without the filter.","Keep it only if it improves the result by more than the noise, and it holds on data you did not use to choose it.","If it only improves the result by removing a few big losers, treat that as luck until proven otherwise."]},
+   {h:"What confluence can honestly mean", p:["Confluence is useful when the pieces carry different information. A volume level, a time of day, and a volatility regime are different facts. Two momentum lines are not. When you notice you are adding a filter after a loss, stop: that is adding a rule to explain one trade, which is a form of hindsight."]}
+  ],
+  quiz:[
+   {q:"Each of 3 filters lets 40 percent of setups through. About what share remains?", o:["6.4 percent","40 percent","12 percent","1.2 percent"], a:0, why:"0.4 x 0.4 x 0.4 = 0.064."},
+   {q:"About how many raw setups give 100 trades after those 3 filters?", o:["About 1,560","About 300","About 640","About 100"], a:0, why:"100 divided by 0.064 is about 1,560."},
+   {q:"RSI, MACD and stochastics all agree. What does that most likely show?", o:["The same recent price move written three ways","Three separate confirmations","A guaranteed trade","An error in the platform"], a:0, why:"They come from the same recent closes, so they carry mostly the same information."},
+   {q:"You add a filter right after a loss to avoid that trade. What is this?", o:["Fitting a rule to one trade, a form of hindsight","A normal improvement","A required risk rule","A way to raise the sample"], a:0, why:"A rule added to explain one result is built from hindsight and rarely holds."}
+  ],
+  task:"Take a rule you wrote earlier. Add exactly one filter from a different kind of information, such as time of day or volatility. Record the trade count, average R and worst losing streak with and without it on the same data, and write down whether the gain is bigger than the noise.",
+  links:[]
 }
 ];
 
@@ -980,7 +1055,9 @@ var GATES = [
  {s:3, t:"30 trades with a pre-trade bias card", d:"Bias, invalidation, confidence logged before entry."},
  {s:5, t:"Ran the Lab on my account rules", d:"Used my own win rates and checked the range."},
  {s:2, t:"One instrument, one time frame, one setup frozen", d:"Written on one page with a retirement rule, held for 100 trades."},
- {s:4, t:"Firm rules sheet with check dates", d:"Caps, payout days, fees and copy rules for each firm, dated."}
+ {s:4, t:"Firm rules sheet with check dates", d:"Caps, payout days, fees and copy rules for each firm, dated."},
+ {s:2, t:"One indicator tested against random entries", d:"Same stop and target, same direction mix, gap compared with the noise."},
+ {s:3, t:"20 days of GEX levels logged with a random-level control", d:"Levels saved before the open, real and fake counts compared."}
 ];
 
 var GLOSS = [
@@ -1040,7 +1117,20 @@ var GLOSS = [
 ["Out-of-sample","Data not used to design or tune the rules."],
 ["Standard error","A measure of how much an average could move by chance. Shrinks with more trades."],
 ["Monte Carlo simulation","Replaying a process many times with random outcomes to see how often each result happens."],
-["Sensitivity check","Rerunning with slightly different inputs to see if the answer holds."]
+["Sensitivity check","Rerunning with slightly different inputs to see if the answer holds."],
+["Indicator","A formula on past price or volume. It describes the past and cannot see the next candle."],
+["VWAP","Volume weighted average price: price times volume, summed, divided by total volume, restarting each session."],
+["EMA","Exponential moving average. A moving average that weights recent closes more."],
+["ATR","Average true range. The average size of recent bars in points, used to size stops."],
+["Point of control","The price with the most traded volume in a volume profile."],
+["Value area","The price range holding about 70 percent of the volume, with a high and a low."],
+["Volume profile","A sideways histogram of volume traded at each price over a chosen period."],
+["Gamma","How fast an option's delta changes as the underlying moves."],
+["GEX","Gamma exposure. An estimate of dealer hedging flow per 1 percent move. Built on assumptions, since dealer positions are not public."],
+["Zero gamma or gamma flip","The modeled price where dealers switch from long to short gamma. A vendor estimate."],
+["Call wall and put wall","The strikes with the most call or put gamma. Often drawn as resistance and support. Not proven to work."],
+["0DTE","An option that expires the same day. A large share of index option volume."],
+["Confluence","Several signals pointing the same way. Useful only if they carry different information."]
 ];
 
 var RES = [
@@ -1087,7 +1177,7 @@ var BOOKS = "Books I would look up at a library or store (titles from my general
 })();
 
 
-var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35], 3:[34,12,13,14,23,15], 4:[16,17,29,33,40,38,39,37,36,18], 5:[19,20,24,21]};
+var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35,41,42,43,44], 3:[34,12,13,14,23,15], 4:[16,17,29,33,40,38,39,37,36,18], 5:[19,20,24,21]};
 var CORE = {0:1,1:1,4:1,6:1,7:1,8:1,9:1,22:1,25:1,11:1,14:1,17:1,20:1};
 var ORDER = [];
 (function(){
@@ -1115,6 +1205,15 @@ var WEEK = [
  "Send the week's summary to one person who will ask hard questions"
 ];
 var CARDS = [
+ ["Can an indicator see the future?","No. It is a formula on past price or volume."],
+ ["What baseline should you test an indicator against?","Random entries with the same stop, target and direction mix."],
+ ["What does VWAP weight by?","Volume. Price times volume, divided by total volume."],
+ ["What does ATR measure?","The average size of recent bars, in points. Used to size stops."],
+ ["Value area?","The price range holding about 70 percent of the volume."],
+ ["Dealers long gamma: what is their hedging expected to do?","Lean against moves and calm the market."],
+ ["Dealers short gamma?","Push with moves and make the market jumpier."],
+ ["Why is GEX partly a guess?","Public open interest does not say who owns each contract."],
+ ["Three filters pass 40 percent each. What is left?","About 6.4 percent of setups."],
  ["Static drawdown?","The loss floor never moves."],
  ["End-of-day trailing drawdown?","The floor rises with your highest end-of-day balance."],
  ["Intraday trailing drawdown?","The floor rises with your highest balance at any moment, including open profit. The strictest type."],
