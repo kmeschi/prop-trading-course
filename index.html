@@ -933,6 +933,27 @@ var L = [
   ],
   task:"Take any rules graphic or card you have seen. Fill in each item in the checklist. Mark every blank, then fill the blanks from the firm's own page and note the date. Enter the numbers in the Lab and compare fee per funded account at two different risk sizes.",
   links:[]
+},
+{ s:4, t:"Quick formulas for pass rate, bankroll and the firm's breakeven", min:18,
+  goal:"Use a handful of short formulas to estimate pass chances, how big a bankroll you need to buy evaluations, and how many payouts a firm can afford, and know when each formula stops applying.",
+  secs:[
+   {h:"Where these come from", p:["These formulas come from a set of 20 math cards I read in December 2026. I re-ran the key numbers in my own simulations and by hand, and they held. They are estimates for a zero-edge trader unless I say otherwise. Treat them as quick checks, then use the Lab for your own rules."]},
+   {h:"Pass chance with no edge", ul:["**Static drawdown:** pass chance = D / (D + T), where D is the drawdown and T is the target. $2,000 and $3,000 gives 2,000 / 5,000 = 40 percent. $1,500 and $3,000 gives 33 percent.","**By ratio (target divided by drawdown):** 1 to 1 is 50 percent, 1.5 to 1 is 40, 2 to 1 is 33, 3 to 1 is 25. Check the ratio before the price or the discount code.","**Trailing drawdown with tiny bets:** pass chance = e^(-T/D). $3,000 and $2,000 gives e^(-1.5), about 22 percent.","**Trailing with real bet sizes (my simulation):** $1,000 bets pass about 29 percent, $250 bets about 25, $100 bets about 24. If the floor stops at the starting balance, add about 1 to 2 points.","These are before costs, and they assume a fair coin flip each trade."]},
+   {h:"Bigger bets or smaller bets?", p:["With no edge, a few large bets reach the target before the rules can catch you, so bigger bets pass more often. With a real edge it flips: smaller bets pass more. In one of my simulations with a 55 percent win rate at 1 to 1 on a small account, $100 of risk passed about 70 percent and $300 about 50 percent. So the advice to bet big is a zero-edge result. Which one applies to you depends on whether you have an edge, and that takes hundreds of trades to know."]},
+   {h:"How long it takes", ul:["Trades to finish, static drawdown, 1 to 1 bets: about (T x D) / risk squared. With $3,000 and $2,000: $1,000 risk is about 6 trades, $250 is about 96, $100 is about 600.","More trades means more commission and slippage, and more chances for the rules to catch you."]},
+   {h:"Cost, dry spells and bankroll", ul:["**Cost per funded account** = fee / pass chance. $100 at 25 percent is $400. At a $60 fee it is $240.","**Dry spells:** chance of k evaluations in a row with no payout = (1 - p) to the power k. If 1 evaluation in 10 pays, 20 in a row with nothing happens 12 percent of the time, 30 in a row 4 percent, 50 in a row 0.5 percent. At $100 each, 50 in a row is $5,000 spent before the first payout.","**Kelly for evaluations:** f = p - (1 - p) / b, where b is the net payoff per dollar staked. Stake $100 to net $1,700 with p = 0.10: b = 17, f = 0.10 - 0.90 / 17, about 4.7 percent. That suggests a bankroll of at least about $2,100 for $100 evaluations. The inputs are guesses, so many people use half Kelly, about $4,200.","**Sample size:** the chance of no passes in n evaluations at a 25 percent pass rate is 0.75 to the power n: 4 evaluations 32 percent, 10 about 6 percent, 20 about 0.3 percent."]},
+   {h:"The firm's breakeven", p:["A firm is paid by evaluation fees, and payouts come out of that pool. Breakeven payouts = buyers x fee / average payout. 1,000 buyers at $100 is $100,000. At an average payout of $2,857 the pool is gone after about 35 payouts, which is 3.5 percent of buyers. That is before the firm's own costs. Rules like trailing drawdowns, consistency rules, payout caps and minimum days exist to keep the number of payouts near or below that."]},
+   {h:"The catch: check the example against the firm's math", ul:["The cards give a trader an example of +$80 per $100 evaluation, using a 25 percent pass chance and 40 percent of funded accounts paid. That means 10 in every 100 evaluations get paid $1,800 each.","For 1,000 buyers that is 100 payouts, or $180,000 out against $100,000 in. The firm could not survive if every buyer did this.","So the example only works for someone about three times better than the average buyer. That takes a proven edge, not a formula.","The 24 percent win rate used in the cards is self-reported. At 1 to 4, break-even is 20 percent, so the edge is small. To pin a 24 percent win rate to within 4 points takes about 440 trades. At 100 trades it is within 8 points, which includes break-even."]},
+   {h:"When a formula stops applying", ul:["It assumes each trade is independent with the same odds. Real markets change.","Costs, daily loss limits, consistency rules, minimum days and payout waits are not in these formulas. Use the Lab for some of them.","The trailing formula assumes the floor keeps rising. Many firms stop it at the starting balance.","Copying one trade to ten accounts multiplies the swings by 10. Rotating different trades across them multiplies the swings by about 3.2 (the square root of 10), but each account then gets fewer trades."]}
+  ],
+  quiz:[
+   {q:"A firm has a $1,500 static drawdown and a $3,000 target. With no edge, about what chance of passing?", o:["33 percent","50 percent","25 percent","67 percent"], a:0, why:"D / (D + T) = 1,500 / 4,500, about 33 percent."},
+   {q:"If 1 evaluation in 10 pays, about how often do 20 in a row pay nothing?", o:["About 12 percent","About 90 percent","About 2 percent","About 50 percent"], a:0, why:"0.9 to the power 20 is about 0.12."},
+   {q:"A $100 evaluation has a 10 percent chance to net $1,700. Full Kelly suggests a bankroll of at least about...", o:["$2,100","$100","$17,000","$210"], a:0, why:"f = 0.10 - 0.90 / 17, about 4.7 percent. $100 divided by 0.047 is about $2,100."},
+   {q:"Which statement about bet size is right?", o:["Bigger bets always pass more","With no edge bigger bets pass more, with a real edge smaller bets pass more","Bet size does not matter","Smaller bets always pass more"], a:1, why:"Bold play is a zero-edge result. With an edge, fewer risky trades throw it away."}
+  ],
+  task:"Take one firm. Work out its target to drawdown ratio and the no-edge pass chance, static and trailing. Work out the fee per funded account at that pass chance. Then take the payout rate you are assuming and compare it with the firm's breakeven: how many times better than the average buyer must you be? What would you need to see in your own trade log to believe it?",
+  links:[]
 }
 ];
 
@@ -1064,7 +1085,7 @@ var BOOKS = "Books I would look up at a library or store (titles from my general
 })();
 
 
-var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35], 3:[34,12,13,14,23,15], 4:[16,17,29,33,38,39,37,36,18], 5:[19,20,24,21]};
+var PLAN = {1:[0,1,2,3,4,5,31,6], 2:[7,8,27,9,30,25,22,28,32,10,11,26,35], 3:[34,12,13,14,23,15], 4:[16,17,29,33,40,38,39,37,36,18], 5:[19,20,24,21]};
 var CORE = {0:1,1:1,4:1,6:1,7:1,8:1,9:1,22:1,25:1,11:1,14:1,17:1,20:1};
 var ORDER = [];
 (function(){
